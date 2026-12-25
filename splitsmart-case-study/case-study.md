@@ -1,8 +1,10 @@
-## CASE STUDY · SPLITSMART · 2026
+## CASE STUDY · SPLITSMART · ORIGINAL PROJECT 2024 · REDESIGN 2026
 
 # SplitSmart
 
-**Role** Sole UX/UI Designer · **Team** Team of 4 · **Timeline** 4-week design phase — May 2026 · **Type** Product
+**Role** Sole UX/UI Designer · **Original project** Chingu team project, 2024 · **Redesign** Independent redesign and further development, 2026 (2 months) · **Type** Product
+
+The original SplitSmart project was a Chingu team collaboration in 2024. In 2026, I independently redesigned and further developed the product with AI assistance.
 
 ---
 

@@ -1,8 +1,10 @@
-## CASE STUDY · DINO STUDIO · 2026
+## CASE STUDY · DINO STUDIO · ORIGINAL PROJECT 2024 · REDESIGN 2026
 
 # Dino Studio
 
-**Role** Lead Product Designer (sole designer) · **Team** 4 developers + 1 voyage guide · **Timeline** 6-week Chingu voyage · **Type** Team project
+**Role** Sole UX/UI Designer · **Original project** Chingu team project, 2024 (6 weeks) · **Redesign** Independent redesign and further development, 2026 · **Type** Responsive web app
+
+The original Dino Studio project was a Chingu team collaboration in 2024. In 2026, I independently redesigned and further developed the website with AI assistance.
 
 ---
 
