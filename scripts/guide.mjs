@@ -79,7 +79,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
 <section id="color"><h2>01 &nbsp; Website palette · ${theme}</h2><p>Use <code>--accent-text</code> for labels and links on light backgrounds. Reserve <code>--accent-display</code> for large text and <code>--accent-indicator</code> for controls on light backgrounds. Use <code>--accent-on-dark</code> on ink. Pair fills with <code>--on-accent</code>. The accent generator edits the default palette only. Preview a replacement with <code>npm run theme:accent -- "#126ac5" --dry-run</code>. Remove <code>--dry-run</code> to update the palette. Change typefaces in <code>src/styles/fonts.mjs</code>.</p>
 <div class="grid">${swatches}</div>
-<p>Product interfaces keep their own colors. Each project card also has a background chosen for its image. Those colors stay with the project.</p>
+<p>Product interfaces keep their own colors. Edit card artwork, order and next links in <code>src/projects.mjs</code>. Those colors stay with the project.</p>
 <details><summary>Supporting interface colors</summary><p>Additional neutrals, navigation states, form feedback and the image viewer have specific uses. Find their values in the token inventory below.</p></details></section>
 <section id="type"><h2>02 &nbsp; Typography</h2>
 <p>Article headings use ${resolveToken('--type-article-heading')} on desktop and ${resolveToken('--type-article-heading-small')} up to 700px. Use ${family('caption')} at ${resolveToken('--type-caption')} for captions and ${family('label')} at ${resolveToken('--type-label')} for labels.</p>
@@ -92,6 +92,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <h3>Case study openings</h3>
 <p>CaseOpening uses balanced titles up to ${resolveToken('--case-title-width')}. The gap before the cover is ${resolveToken('--case-cover-gap')} on desktop and ${resolveToken('--case-cover-gap-small')} up to 700px. Keep short names together with .keep and desktop phrases with .keep-wide.</p>
 <h3>Case study media</h3>
+<p>Use <code>CaseFigure</code> for a single image or embed and <code>CaseGallery</code> for slides with shared controls.</p>
 <p>Use ${resolveToken('--radius-media')} corners and ${resolveToken('--media-space')} around media groups, reduced to ${resolveToken('--media-space-small')} at 600px and below. Leave ${resolveToken('--caption-gap')} above captions. Align with the image edge and centre gallery captions under controls.</p>
 <p>Select an image or press Enter to inspect it in PhotoSwipe. Drag to pan, pinch or scroll to zoom, and press Escape to return. The build generates responsive previews. PhotoSwipe opens the original. Gallery markers use --gallery-dot inside --gallery-target hit areas.</p>
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
@@ -101,6 +102,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
 <div id="samples">${dock}${preview}${article}${evidence}${cards}${footer}</div></section>
 <section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
+<p>Gallery transitions take ${resolveToken('--duration-gallery')}. The viewer opens in ${resolveToken('--duration-viewer-in')} and closes in ${resolveToken('--duration-viewer-out')}. Edit the duration tokens to change these across all projects.</p>
 <p>Reduced motion keeps skills static, stops pin and status pulses and skips animated navigation. Check the skills pause button with motion enabled. Check the dialog with Tab and Escape from each contact link.</p></section>
 <section id="tokens"><h2>06 &nbsp; Token inventory</h2><input aria-label="Filter tokens" placeholder="Find a name or value"><div class="list">${inventory}</div></section>
 <script>

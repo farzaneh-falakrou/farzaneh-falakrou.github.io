@@ -120,4 +120,12 @@
   --duration-control: 0.2s;
   --duration-dock: 0.3s;
   --duration-brand: 480ms;
+  --duration-card: 250ms;
+  --duration-gallery: 450ms;
+  --duration-viewer-in: 170ms;
+  --duration-viewer-out: 150ms;
+  --duration-zoom: 333ms;
+  --duration-status: 2s;
+  --duration-pin: 2.2s;
+  --duration-marquee: 36s;
 }

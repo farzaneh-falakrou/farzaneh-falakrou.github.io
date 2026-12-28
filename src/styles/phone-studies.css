@@ -1,3 +1,8 @@
+@import 'devices.css/dist/devices.min.css';
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+@import 'swiper/css/a11y';
+
 /* Shared device frames, galleries and research figures for Homelon and Top-notch. */
 .case-study .phone-mock { position: relative; overflow: hidden; display: inline-block; filter: drop-shadow(0 20px 40px rgba(26,22,18,0.25)); }
 .case-study .phone-mock .device { transform-origin: top left; }
@@ -84,3 +89,12 @@
 @media (max-width: 420px) {
   .case-study .b-meta { grid-template-columns: 1fr 1fr; }
 }
+
+/* Coverflow phone gallery — flat screenshot cards slide coverflow-style;
+   the bezel is a separate fixed overlay with a transparent screen hole,
+   so only whichever card is centered appears to sit inside a real phone. */
+.case-study .phone-slide-sharp { position: absolute; z-index: 2; pointer-events: none; box-shadow: none; visibility: hidden; }
+
+/* Persona / journey sheets: one full-width sheet per slide, same controls as the phone sliders */
+.case-study .sheet-slider { margin: var(--media-space) 0; }
+.case-study .sheet-slider .swiper { overflow: hidden; margin-bottom: var(--space-44); }

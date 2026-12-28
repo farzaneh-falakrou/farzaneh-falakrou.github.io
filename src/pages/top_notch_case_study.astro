@@ -1,9 +1,10 @@
 ---
 import ResearchCard from '../components/ResearchCard.astro';
 import StoryCard from '../components/StoryCard.astro';
+import CaseGallery from '../components/CaseGallery.astro';
+import CaseFigure from '../components/CaseFigure.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import CaseOpening from '../components/CaseOpening.astro';
-import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/top.css';
 
@@ -32,8 +33,6 @@ const sections = {
 ---
 
 <Layout title="Top-notch Beauty — Case Study">
-  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devices.css@0.2.0/dist/devices.min.css">
-  <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
 <CaseStudy id="hb" metadata={metadata} sections={sections} reflection="hb-conclusion">
   <CaseOpening slot="opening"
     eyebrow="Case study · Top-notch Beauty · 2023"
@@ -58,10 +57,11 @@ const sections = {
 
   <Fragment slot="hb-process">
     <p>The project followed the full design process, from research through definition and ideation to prototyping and two rounds of testing, with iteration between each step.</p>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/design_process_01.png" alt="Design process diagram: research, define, ideate, prototype, test">
-      <figcaption>The design process, start to finish.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/design_process_01.png"
+      alt="Design process diagram: research, define, ideate, prototype, test"
+      caption={"The design process, start to finish."}
+    />
   </Fragment>
 
   <Fragment slot="hb-competition">
@@ -81,10 +81,11 @@ const sections = {
 
   <Fragment slot="hb-interviews">
     <p>From online comments and the competitor research, I defined the target audience as people aged 18 to 45, mostly middle class. They want expert-approved products, value honesty over influencer ads, and are too busy to get advice in person. I interviewed 6 people aged 25–45, full-time employees or students, who matched that profile.</p>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/insights_01.png" alt="Key insights from the user interviews">
-      <figcaption>Key insights from the interviews.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/insights_01.png"
+      alt="Key insights from the user interviews"
+      caption={"Key insights from the interviews."}
+    />
     <blockquote class="b-quote">“Product reviews are often based on one person's characteristics and might not match with my skin or hair color.”</blockquote>
   </Fragment>
 
@@ -100,89 +101,62 @@ const sections = {
       </StoryCard>
     </div>
     <p>For each of them I wrote a full persona: background, goals and frustrations.</p>
-    <div class="sheet-slider" data-sheet-slider>
-      <div class="swiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide" data-caption="Persona: Amalia."><img src="visuals/amalia_02.png?v=2" alt="Persona sheet for Amalia, budget-conscious makeup seeker"></div>
-          <div class="swiper-slide" data-caption="Persona: Jessica."><img src="visuals/jessica_02.png?v=2" alt="Persona sheet for Jessica, sustainable skincare advocate"></div>
-        </div>
-      </div>
-      <div class="phone-slider-controls">
-        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
-      </div>
-      <p class="phone-slider-caption" data-slider-caption>Persona: Amalia.</p>
-    </div>
+    <CaseGallery slides={[
+      { src: "visuals/amalia_02.png?v=2", alt: "Persona sheet for Amalia, budget-conscious makeup seeker", caption: "Persona: Amalia." },
+      { src: "visuals/jessica_02.png?v=2", alt: "Persona sheet for Jessica, sustainable skincare advocate", caption: "Persona: Jessica." },
+    ]} />
     <h3>User journeys</h3>
     <p>I mapped a user journey for each persona to understand the users' perspective and behaviour: what shapes their decisions, how they feel at each step, and where they struggle, get frustrated or drop off. Pinpointing those moments showed me what to improve and what to keep.</p>
-    <div class="sheet-slider" data-sheet-slider>
-      <div class="swiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide" data-caption="Amalia's journey, with the pain points marked."><img src="visuals/amalia_03.png?v=2" alt="User journey map for Amalia showing steps, thoughts, emotions and opportunities"></div>
-          <div class="swiper-slide" data-caption="Jessica's journey, with the pain points marked."><img src="visuals/jessica_03.png?v=2" alt="User journey map for Jessica showing steps, thoughts, emotions and opportunities"></div>
-        </div>
-      </div>
-      <div class="phone-slider-controls">
-        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
-      </div>
-      <p class="phone-slider-caption" data-slider-caption>Amalia's journey, with the pain points marked.</p>
-    </div>
+    <CaseGallery slides={[
+      { src: "visuals/amalia_03.png?v=2", alt: "User journey map for Amalia showing steps, thoughts, emotions and opportunities", caption: "Amalia's journey, with the pain points marked." },
+      { src: "visuals/jessica_03.png?v=2", alt: "User journey map for Jessica showing steps, thoughts, emotions and opportunities", caption: "Jessica's journey, with the pain points marked." },
+    ]} />
   </Fragment>
 
   <Fragment slot="hb-flows">
     <p>With Amalia and Jessica in mind, I mapped how each of them would use the app, step by step.</p>
-    <h3 data-slider-title>Amalia: try makeup on virtually</h3>
-    <p data-slider-text><strong>Objective:</strong> Amalia wants to try makeup before buying it, to make sure the colours match her skin. <strong>Success:</strong> she can try products virtually and save the ones she likes.</p>
-    <div class="sheet-slider" data-sheet-slider data-auto-height>
-      <div class="swiper">
-        <div class="swiper-wrapper">
-          <div class="swiper-slide" data-caption="Open try-on → camera or photo → category → colour → save or share." data-title="Amalia: try makeup on virtually" data-text="&lt;strong&gt;Objective:&lt;/strong&gt; Amalia wants to try makeup before buying it, to make sure the colours match her skin. &lt;strong&gt;Success:&lt;/strong&gt; she can try products virtually and save the ones she likes."><img src="visuals/userflow_amalia_01.svg" alt="User flow for Amalia: open Virtual Makeup, turn on camera or upload a picture, choose category, adjust colour, save or share the look"></div>
-          <div class="swiper-slide" data-caption="Create an account → log in → find an expert → pay → connect." data-title="Jessica: talk to a dermatologist" data-text="&lt;strong&gt;Objective:&lt;/strong&gt; Jessica wants advice on organic products from a dermatologist, so the products she adds to her routine won&#x27;t harm her skin. &lt;strong&gt;Success:&lt;/strong&gt; she can talk to a dermatologist and get personal advice."><img src="visuals/userflow_jessica_01.svg" alt="User flow for Jessica: create an account, log in, search for an expert, pay for the session, connect with the expert"></div>
-        </div>
-      </div>
-      <div class="phone-slider-controls">
-        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
-      </div>
-      <p class="phone-slider-caption" data-slider-caption>Open try-on → camera or photo → category → colour → save or share.</p>
-    </div>
+    <CaseGallery autoHeight slides={[
+      { src: "visuals/userflow_amalia_01.svg", alt: "User flow for Amalia: open Virtual Makeup, turn on camera or upload a picture, choose category, adjust colour, save or share the look", caption: "Open try-on → camera or photo → category → colour → save or share.", title: "Amalia: try makeup on virtually", objective: "Amalia wants to try makeup before buying it, to make sure the colours match her skin.", success: "she can try products virtually and save the ones she likes." },
+      { src: "visuals/userflow_jessica_01.svg", alt: "User flow for Jessica: create an account, log in, search for an expert, pay for the session, connect with the expert", caption: "Create an account → log in → find an expert → pay → connect.", title: "Jessica: talk to a dermatologist", objective: "Jessica wants advice on organic products from a dermatologist, so the products she adds to her routine won't harm her skin.", success: "she can talk to a dermatologist and get personal advice." },
+    ]} />
   </Fragment>
 
   <Fragment slot="hb-sitemap">
     <p>To build the sitemap, I ran an open card sort with five users and 20 terms. An open sort let people group the terms the way they think about them, so the structure follows their mental models rather than mine.</p>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/similarity.png" alt="Card sort similarity matrix">
-      <figcaption>Card sort similarity matrix.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/similarity.png"
+      alt="Card sort similarity matrix"
+      caption={"Card sort similarity matrix."}
+    />
     <p>The matrix shows how often participants put two cards in the same group. Clear groups emerged, like makeup products and experts, and they became the sections of the sitemap. A few cards, such as favourite product, blogger and mission, had no clear place: participants put them in different groups, so I placed them where most people expected them.</p>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/sitemap_01.svg" alt="Top-notch Beauty sitemap">
-      <figcaption>The resulting sitemap.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/sitemap_01.svg"
+      alt="Top-notch Beauty sitemap"
+      caption={"The resulting sitemap."}
+    />
   </Fragment>
 
   <Fragment slot="hb-wireframes">
     <h2>From paper to <em>pixels</em>.</h2>
     <p>I started by sketching on paper to explore many concepts quickly. Basic wireframes then kept the focus on the main features and how they work, which came out of the competitor analysis and user research. Following the sitemap and user flows, I set the layout first and only then added colour, images and buttons.</p>
     <h3>Home screen evolution</h3>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/home_screen_evo.png" alt="Home screen evolving from sketch to low-fidelity, mid-fidelity and high-fidelity">
-      <figcaption>Home screen, sketch to high fidelity.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/home_screen_evo.png"
+      alt="Home screen evolving from sketch to low-fidelity, mid-fidelity and high-fidelity"
+      caption={"Home screen, sketch to high fidelity."}
+    />
     <h3>Expert screen evolution</h3>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/expert_screen_evo.png" alt="Expert profile screen evolving from sketch to high fidelity">
-      <figcaption>Expert screen, sketch to high fidelity.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/expert_screen_evo.png"
+      alt="Expert profile screen evolving from sketch to high fidelity"
+      caption={"Expert screen, sketch to high fidelity."}
+    />
     <h3>Try-on screen evolution</h3>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/tryon_screen_evo.png" alt="Virtual try-on screen evolving from sketch to high fidelity">
-      <figcaption>Try-on screen, sketch to high fidelity.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/tryon_screen_evo.png"
+      alt="Virtual try-on screen evolving from sketch to high fidelity"
+      caption={"Try-on screen, sketch to high fidelity."}
+    />
   </Fragment>
 
   <Fragment slot="hb-testing">
@@ -197,138 +171,79 @@ const sections = {
       </ResearchCard>
     </div>
     <p>I turned the interview notes into affinity maps to find patterns in observations, errors, and positive and negative quotes. These fed a rainbow spreadsheet, where I rated each issue on Jakob Nielsen's severity scale. That surfaced the biggest problems and told me which fixes to prioritise.</p>
-    <figure class="b-figure">
+    <CaseFigure
+      caption={"The six participants. Each has a colour, which marks their notes on the affinity map."}
+    >
       <img class="b-img-key" src="visuals/affinity_participants.png?v=2" alt="Six sticky notes, one per test participant, with name, age, gender and job">
-      <figcaption>The six participants. Each has a colour, which marks their notes on the affinity map.</figcaption>
-    </figure>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/affinity_map.png" alt="Affinity map grouping observations, errors, positive and negative quotes">
-      <figcaption>Affinity map from the test sessions.</figcaption>
-    </figure>
+    </CaseFigure>
+    <CaseFigure wide
+      src="visuals/affinity_map.png"
+      alt="Affinity map grouping observations, errors, positive and negative quotes"
+      caption={"Affinity map from the test sessions."}
+    />
     <h3>Mid-fi findings</h3>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/midfi_nav_buttons.png" alt="Before and after: unclear navigation icons replaced with clearer icons and labels">
-      <figcaption>Navigation icons were unclear, so I redrew them and added labels.</figcaption>
-    </figure>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/midfi_nav_calendar.png" alt="Before and after change to the booking calendar">
-      <figcaption>Booking calendar, before and after.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/midfi_nav_buttons.png"
+      alt="Before and after: unclear navigation icons replaced with clearer icons and labels"
+      caption={"Navigation icons were unclear, so I redrew them and added labels."}
+    />
+    <CaseFigure wide
+      src="visuals/midfi_nav_calendar.png"
+      alt="Before and after change to the booking calendar"
+      caption={"Booking calendar, before and after."}
+    />
     <h3>Hi-fi findings</h3>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/hifi_nav_field.png" alt="Before and after change to a navigation field">
-      <figcaption>Navigation field, before and after.</figcaption>
-    </figure>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/hifi_nav_tryon.png" alt="Before and after change to the try-on screen">
-      <figcaption>Try-on screen, before and after.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/hifi_nav_field.png"
+      alt="Before and after change to a navigation field"
+      caption={"Navigation field, before and after."}
+    />
+    <CaseFigure wide
+      src="visuals/hifi_nav_tryon.png"
+      alt="Before and after change to the try-on screen"
+      caption={"Try-on screen, before and after."}
+    />
   </Fragment>
 
   <Fragment slot="hb-ui">
     <h3>Style guide</h3>
-    <figure class="b-figure b-figure-wide">
-      <img src="visuals/style_guide_01.png" alt="Top-notch Beauty style guide: colours, typography, icons and components">
-      <figcaption>Colours, type, icons and components.</figcaption>
-    </figure>
+    <CaseFigure wide
+      src="visuals/style_guide_01.png"
+      alt="Top-notch Beauty style guide: colours, typography, icons and components"
+      caption={"Colours, type, icons and components."}
+    />
     <h3>Final mockups</h3>
     <p>The final screens, grouped by flow. Swipe or use the arrows to move through each one.</p>
     <h4 class="b-flow-title">Onboarding &amp; sign-in</h4>
     <p>Three onboarding screens introduce the app's core features, finding an expert, video calls and virtual try-on, before the user signs in.</p>
-    <div class="phone-slider" data-phone-slider>
-      <div class="phone-coverflow-wrap">
-        <div class="swiper phone-coverflow">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-experts.jpg" alt="Onboarding screen: find an expert" data-caption="Onboarding: find beauty experts."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-video.jpg" alt="Onboarding screen: video call" data-caption="Onboarding: get advice through a video call."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-tryon.jpg" alt="Onboarding screen: try on makeup" data-caption="Onboarding: try makeup on virtually."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/login.jpg" alt="Login screen with email, password and social sign-in" data-caption="Sign in."></div>
-          </div>
-        </div>
-        <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
-          <div class="device device-iphone-x">
-            <div class="device-frame"><div class="device-screen"></div></div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-      <div class="phone-slider-controls">
-        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
-      </div>
-      <p class="phone-slider-caption" data-slider-caption>Onboarding: find beauty experts.</p>
-    </div>
+    <CaseGallery phone sharp slides={[
+      { src: "visuals/screens/2x/onboard-experts.jpg", alt: "Onboarding screen: find an expert", caption: "Onboarding: find beauty experts." },
+      { src: "visuals/screens/2x/onboard-video.jpg", alt: "Onboarding screen: video call", caption: "Onboarding: get advice through a video call." },
+      { src: "visuals/screens/2x/onboard-tryon.jpg", alt: "Onboarding screen: try on makeup", caption: "Onboarding: try makeup on virtually." },
+      { src: "visuals/screens/2x/login.jpg", alt: "Login screen with email, password and social sign-in", caption: "Sign in." },
+    ]} />
     <h4 class="b-flow-title">Find &amp; book an expert</h4>
     <p>From the home screen, users browse experts by category, open a profile, pick a time and pay for the session. Booked sessions are collected in one place, and users can chat with their expert before or after the call.</p>
-    <div class="phone-slider" data-phone-slider>
-      <div class="phone-coverflow-wrap">
-        <div class="swiper phone-coverflow">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/home.jpg" alt="Home screen with upcoming consultations and expert categories" data-caption="Home: upcoming consultations and expert categories."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/find-expert.jpg" alt="Find an expert screen with filters and expert list" data-caption="Find an expert, filtered by type."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/expert-profile.jpg" alt="Expert profile for makeup artist Francesca Moretti" data-caption="The expert's profile, skills and reviews."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/select-date.jpg" alt="Select a date and time screen with duration and available slots" data-caption="Pick a duration, date and slot."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/checkout.jpg" alt="Checkout screen with summary and payment method" data-caption="Checkout."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/payment-success.jpg" alt="Payment successful confirmation" data-caption="Payment confirmed."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/chat.jpg" alt="Chat with makeup artist Francesca" data-caption="Chat with the expert."></div>
-          </div>
-        </div>
-        <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
-          <div class="device device-iphone-x">
-            <div class="device-frame"><div class="device-screen"></div></div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-      <div class="phone-slider-controls">
-        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
-      </div>
-      <p class="phone-slider-caption" data-slider-caption>Home: upcoming consultations and expert categories.</p>
-    </div>
+    <CaseGallery phone sharp slides={[
+      { src: "visuals/screens/2x/home.jpg", alt: "Home screen with upcoming consultations and expert categories", caption: "Home: upcoming consultations and expert categories." },
+      { src: "visuals/screens/2x/find-expert.jpg", alt: "Find an expert screen with filters and expert list", caption: "Find an expert, filtered by type." },
+      { src: "visuals/screens/2x/expert-profile.jpg", alt: "Expert profile for makeup artist Francesca Moretti", caption: "The expert's profile, skills and reviews." },
+      { src: "visuals/screens/2x/select-date.jpg", alt: "Select a date and time screen with duration and available slots", caption: "Pick a duration, date and slot." },
+      { src: "visuals/screens/2x/checkout.jpg", alt: "Checkout screen with summary and payment method", caption: "Checkout." },
+      { src: "visuals/screens/2x/payment-success.jpg", alt: "Payment successful confirmation", caption: "Payment confirmed." },
+      { src: "visuals/screens/2x/chat.jpg", alt: "Chat with makeup artist Francesca", caption: "Chat with the expert." },
+    ]} />
     <h4 class="b-flow-title">Virtual try-on &amp; buy</h4>
     <p>Users take a selfie or pick a photo, try products on, compare before and after, and buy what suits them.</p>
-    <div class="phone-slider" data-phone-slider>
-      <div class="phone-coverflow-wrap">
-        <div class="swiper phone-coverflow">
-          <div class="swiper-wrapper">
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-start.jpg" alt="Virtual try-on start screen: selfie, upload or model" data-caption="Start a try-on: selfie, photo or model."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/select-image.jpg" alt="Select an image from recent photos or gallery" data-caption="Choose a photo."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon.jpg" alt="Try-on screen with lipstick options" data-caption="Try on a lipstick."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-applied.jpg" alt="Try-on screen with lipstick applied" data-caption="The shade applied."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-compare.jpg" alt="Before and after comparison of the try-on" data-caption="Compare before and after."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/search.jpg" alt="Product search with recent and recommended items" data-caption="Search for products."></div>
-            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/buy-product.jpg" alt="Product page for Rouge Drama Matte lipstick" data-caption="Buy the product."></div>
-          </div>
-        </div>
-        <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
-          <div class="device device-iphone-x">
-            <div class="device-frame"><div class="device-screen"></div></div>
-            <div class="device-stripe"></div>
-            <div class="device-header"></div>
-            <div class="device-sensors"></div>
-            <div class="device-btns"></div>
-            <div class="device-power"></div>
-          </div>
-        </div>
-      </div>
-      <div class="phone-slider-controls">
-        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
-        <div class="swiper-pagination"></div>
-        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
-      </div>
-      <p class="phone-slider-caption" data-slider-caption>Start a try-on: selfie, photo or model.</p>
-    </div>
+    <CaseGallery phone sharp slides={[
+      { src: "visuals/screens/2x/tryon-start.jpg", alt: "Virtual try-on start screen: selfie, upload or model", caption: "Start a try-on: selfie, photo or model." },
+      { src: "visuals/screens/2x/select-image.jpg", alt: "Select an image from recent photos or gallery", caption: "Choose a photo." },
+      { src: "visuals/screens/2x/tryon.jpg", alt: "Try-on screen with lipstick options", caption: "Try on a lipstick." },
+      { src: "visuals/screens/2x/tryon-applied.jpg", alt: "Try-on screen with lipstick applied", caption: "The shade applied." },
+      { src: "visuals/screens/2x/tryon-compare.jpg", alt: "Before and after comparison of the try-on", caption: "Compare before and after." },
+      { src: "visuals/screens/2x/search.jpg", alt: "Product search with recent and recommended items", caption: "Search for products." },
+      { src: "visuals/screens/2x/buy-product.jpg", alt: "Product page for Rouge Drama Matte lipstick", caption: "Buy the product." },
+    ]} />
   </Fragment>
 
   <Fragment slot="hb-gaps">
@@ -351,85 +266,4 @@ const sections = {
     <p class="note">This was my first end-to-end project: research, personas, flows, card sorting, wireframes, two rounds of testing and a high-fidelity prototype. Each round of feedback changed the design, and the clearest next step is to hear from the experts themselves.</p>
   </Fragment>
 </CaseStudy>
-
-<CaseFooter project="splitsmart-case-study" name="SplitSmart">Every expense app tracks the group's money. SplitSmart tracks <em>yours</em>.</CaseFooter>
-
-<script is:inline src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-<script is:inline>
-  // Coverflow phone gallery: only the centered screen sits inside the phone
-  // bezel (a fixed overlay with a transparent screen hole); the rest peek at
-  // the sides via Swiper's coverflow effect, iPod-gallery style.
-  (function () {
-    document.querySelectorAll('[data-sheet-slider]').forEach(function (root) {
-      const cap = root.querySelector('[data-slider-caption]');
-      new window.Swiper(root.querySelector('.swiper'), {
-        slidesPerView: 1, spaceBetween: 24, speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450, grabCursor: true, autoHeight: root.hasAttribute('data-auto-height'),
-        pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
-        navigation: { nextEl: root.querySelector('[data-slider-next]'), prevEl: root.querySelector('[data-slider-prev]') },
-        on: { slideChange: function (sw) {
-          const d = sw.slides[sw.activeIndex].dataset;
-          cap.textContent = d.caption;
-          if (d.title) {
-            const sec = root.closest('section');
-            sec.querySelector('[data-slider-title]').textContent = d.title;
-            sec.querySelector('[data-slider-text]').innerHTML = d.text;
-          }
-        } }
-      });
-    });
-    document.querySelectorAll('[data-phone-slider]').forEach(function (root) {
-      const caption = root.querySelector('[data-slider-caption]');
-      const swiper = new window.Swiper(root.querySelector('.phone-coverflow'), {
-        effect: 'coverflow',
-        grabCursor: true,
-        centeredSlides: true,
-        slidesPerView: 'auto',
-        speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450,
-        coverflowEffect: { rotate: 32, stretch: 0, depth: 180, modifier: 1, slideShadows: false },
-        pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
-        navigation: {
-          nextEl: root.querySelector('[data-slider-next]'),
-          prevEl: root.querySelector('[data-slider-prev]'),
-        },
-        on: {
-          slideChangeTransitionStart: function (sw) {
-            const img = sw.slides[sw.activeIndex].querySelector('img');
-            if (img && caption) caption.textContent = img.dataset.caption;
-            sharp.style.visibility = 'hidden';
-            clearTimeout(sharpTimer);
-            sharpTimer = setTimeout(placeSharp, 500);
-          },
-          touchStart: function () { sharp.style.visibility = 'hidden'; },
-          touchEnd: function () { clearTimeout(sharpTimer); sharpTimer = setTimeout(placeSharp, 500); },
-        },
-      });
-      // Chrome resamples images inside the 3D coverflow layer, which blurs small UI text.
-      // While the slider is at rest, lay a plain 2D copy of the centred screen on top,
-      // snapped to whole device pixels, just under the bezel overlay.
-      const wrap = root.querySelector('.phone-coverflow-wrap');
-      let sharpTimer;
-      const sharp = document.createElement('img');
-      sharp.className = 'phone-slide-img phone-slide-sharp';
-      sharp.alt = '';
-      wrap.appendChild(sharp);
-      function placeSharp() {
-        const img = swiper.slides[swiper.activeIndex].querySelector('img');
-        if (!img) return;
-        const r = img.getBoundingClientRect(), w = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1;
-        const snap = v => Math.round(v * d) / d;
-        if (!img.currentSrc) {
-          img.addEventListener('load', placeSharp, { once: true });
-          return;
-        }
-        sharp.src = img.currentSrc;
-        sharp.style.left = snap(r.left) - w.left + 'px';
-        sharp.style.top = snap(r.top) - w.top + 'px';
-        sharp.style.visibility = 'visible';
-      }
-      placeSharp();
-      window.addEventListener('resize', placeSharp);
-    });
-  })();
-
-</script>
 </Layout>

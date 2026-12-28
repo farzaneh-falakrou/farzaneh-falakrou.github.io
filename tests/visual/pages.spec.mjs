@@ -1,9 +1,7 @@
 import { test, expect } from '@playwright/test';
-import { readdirSync } from 'node:fs';
+import { routes } from '../../src/projects.mjs';
 
-for (const file of readdirSync('dist', { recursive: true })) {
-  if (file.split('/').length > 2 || !file.endsWith('index.html')) continue;
-  const route = '/' + file.replace(/index\.html$/, '');
+for (const route of routes) {
   const name = route.split('/')[1] || 'home';
   test(name, async ({ page }) => {
     await page.route(/vimeo\.com\//, route => route.abort());

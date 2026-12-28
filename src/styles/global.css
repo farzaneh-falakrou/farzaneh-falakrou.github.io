@@ -95,5 +95,12 @@ body:has(.b-toc:popover-open) .dock { transform: translateX(-50%); }
 body:has(.b-toc:popover-open) .dock-contents { color: var(--accent-on-dark); }
 body:has(.b-toc:popover-open) .dock-contents::after { transform: translateY(1px) rotate(225deg); }
 @media (prefers-reduced-motion: reduce) {
+  :root[data-theme] {
+    --duration-fast: 0ms;
+    --duration-card: 0ms;
+    --duration-control: 0ms;
+    --duration-dock: 0ms;
+    --duration-brand: 0ms;
+  }
   .dock { transition: none; }
 }

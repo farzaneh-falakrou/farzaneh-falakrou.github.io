@@ -1,6 +1,7 @@
+import { slugs } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
 
-for (const path of ['splitsmart-case-study', 'dino_studio_case_study', 'homelon_case_study', 'top_notch_case_study']) {
+for (const path of slugs) {
   test('mobile dock and section jumps /' + path, async ({ page, viewport }) => {
     await page.route(/vimeo\.com\//, route => route.abort());
     await page.goto('/' + path + '/');

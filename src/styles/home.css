@@ -10,7 +10,7 @@ body { text-rendering: auto; }
 }
 .pulse-dot {
   width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
-  display: inline-block; animation: pulse 2s infinite;
+  display: inline-block; animation: pulse var(--duration-status) infinite;
 }
 @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
 
@@ -48,7 +48,7 @@ body { text-rendering: auto; }
   margin: 0 var(--space-40) 60px;
 }
 .marquee-track {
-  display: inline-flex; animation: scroll 36s linear infinite;
+  display: inline-flex; animation: scroll var(--duration-marquee) linear infinite;
 }
 .skills { display: flex; gap: var(--space-48); padding-right: var(--space-48); }
 .motion-toggle {
@@ -89,7 +89,7 @@ body { text-rendering: auto; }
 .work-card {
   background: var(--surface); border-radius: var(--radius-card);
   padding: var(--card-padding);
-  transition: all 0.25s;
+  transition: all var(--duration-card);
   display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--card-gap);
   align-items: stretch;
   position: relative; cursor: pointer;
@@ -108,7 +108,7 @@ body { text-rendering: auto; }
 .work-preview {
   min-height: 320px; border-radius: var(--radius-preview);
   display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--bg-2) 0%, #cec7ba 100%);
+  background: var(--bg-2);
   position: relative; overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(26,26,26,0.06);
 }
@@ -394,14 +394,3 @@ html:has(#contactModal[open]) { overflow: hidden; }
   .footer-inner { grid-template-columns: 1fr; gap: var(--space-32); }
   .footer-meta { flex-direction: column; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-40); }
 }
-
-/* Art direction for individual thumbnail backgrounds, scoped to each card. */
-.work-preview[data-project="splitsmart-case-study"] { background: #e0d8f7; }
-.work-preview[data-project="splitsmart-case-study"] img { transform: scale(1.16); }
-
-.work-preview[data-project="dino_studio_case_study"] { background: #f4efe1; }
-.work-preview[data-project="dino_studio_case_study"] img { transform: scale(1.15); }
-
-.work-preview[data-project="homelon_case_study"] { background: #d9ead7; }
-
-.work-preview[data-project="top_notch_case_study"] { background: #d8e4f9; }

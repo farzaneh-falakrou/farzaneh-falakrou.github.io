@@ -20,9 +20,7 @@ for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && !sheets.in
       // Popover arrows and the wordmark dot are positioned in JavaScript.
       if (!tokens.has(token) && !['--dx-h', '--arrow-x'].includes(token)) fail('Undefined ' + token);
     }
-    const previewBackground = name === 'home.css' && prop === 'background' &&
-      /^\.work-preview(?:\[data-project="[\w-]+"\])?$/.test(decl.parent.selector);
-    if (!previewBackground && /#[a-f\d]{3,8}\b/i.test(value)) fail('Use a color token for ' + value);
+    if (/#[a-f\d]{3,8}\b/i.test(value)) fail('Use a color token for ' + value);
     if (['font-family', 'font'].includes(prop) && value !== 'inherit' && !value.includes('var('))
       fail('Use a shared font role');
     if (prop === 'font-style' && value === 'italic') fail('Use --style-emphasis');

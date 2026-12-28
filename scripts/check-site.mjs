@@ -1,16 +1,18 @@
+import { projects, routes as urls } from '../src/projects.mjs';
 import { theme } from '../src/styles/theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { load } from 'cheerio';
 import assert from 'node:assert/strict';
 
 const files = new Set(readdirSync('dist', { recursive: true }));
-const routes = [
-  'index.html',
-  'dino_studio_case_study/index.html',
-  'homelon_case_study/index.html',
-  'splitsmart-case-study/index.html',
-  'top_notch_case_study/index.html',
-];
+const routes = urls.map(url => url.slice(1) + 'index.html');
+assert.equal(new Set(routes).size, routes.length, 'Duplicate project slug');
+for (const project of projects) {
+  assert.match(project.slug, /^[a-z0-9_-]+$/);
+  for (const text of [project.name, project.description, project.teaser]) {
+    assert.equal(text.split('*').length % 2, 1, 'Unpaired emphasis in ' + project.slug);
+  }
+}
 const pages = new Map(routes.map(path => [path, load(readFileSync('dist/' + path))]));
 const errors = [];
 let checked = 0;
@@ -20,7 +22,21 @@ for (const [path, $] of pages) {
   for (const selector of ['title', 'h1', 'nav#dock', path === 'index.html' ? '#contactForm' : '.case-footer']) {
     assert.equal($(selector).length, 1, path + ' requires one ' + selector);
   }
-  if (path !== 'index.html') {
+  if (path === 'index.html') {
+    assert.deepEqual($('.work-cta').toArray().map(el => $(el).attr('href')), urls.slice(1));
+  } else {
+    const next = routes.indexOf(path) % projects.length;
+    assert.equal($('.case-footer-cta').attr('href'), urls[next + 1]);
+    for (const figure of $('figure.b-figure')) {
+      assert.equal($(figure).children('figcaption').length, 1, path + ' requires one caption per figure');
+    }
+    for (const gallery of $('[data-gallery]')) {
+      const slides = $(gallery).find('.swiper-slide');
+      assert.ok(slides.length > 1, path + ' needs at least two slides');
+      assert.equal($(gallery).find('[data-slider-caption]').text(), slides.first().attr('data-caption'));
+      assert.equal($(gallery).find('[data-slider-next]').length, 1);
+      assert.equal($(gallery).find('[data-slider-prev]').length, 1);
+    }
     const sections = $('.case-study .b-article > .b-section');
     const links = $('.case-study .b-toc-list a');
     assert.ok(sections.length && sections.length === links.length, path + ' section index mismatch');

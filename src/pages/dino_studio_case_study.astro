@@ -1,8 +1,8 @@
 ---
 import ResearchCard from '../components/ResearchCard.astro';
+import CaseFigure from '../components/CaseFigure.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import CaseOpening from '../components/CaseOpening.astro';
-import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/dino.css';
 
@@ -53,12 +53,11 @@ const sections = {
     <h2>Six weeks. <em>One</em> MoSCoW board.</h2>
     <p>Based on the competitive analysis and the MVP goals, we prioritized the product requirements using the MoSCoW framework. Since there wasn't enough time to implement every possible feature, we focused on the ones that delivered the most value.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/dino-moscow.png" alt="MoSCoW prioritization board — Must have, Should have, Could have, and Won't have sticky notes for Dino Studio features">
-      </div>
-      <figcaption>The requirements board.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/dino-moscow.png"
+      alt="MoSCoW prioritization board — Must have, Should have, Could have, and Won't have sticky notes for Dino Studio features"
+      caption={"The requirements board."}
+    />
 
     <p>This prioritization shaped the project's six sprints. We began with project kickoff and establishing a shared vision statement, followed by defining the MVP and prioritizing key features. Next, we set up the product backlog, created low-fidelity wireframes, and established the team's GitHub workflow. The following three sprints focused on design, development, testing, and deployment to production. The final sprint was dedicated to project wrap-up, bug fixes, and final refinements before launch.</p>
 
@@ -68,34 +67,30 @@ const sections = {
     <p>I sketched low-fidelity wireframes and user stories early, before any visual design, to pin down the core flows — searching or filtering by name, country, weight, diet, and length; browsing dinosaurs by location on a world map; and drilling into a single dinosaur's full detail view. Getting this structure agreed with the team first meant the later visual and technical work had a stable shape to build against.</p>
 
     <div class="b-figure-row">
-      <figure class="b-figure">
-        <div class="b-figure-frame">
-          <img src="visuals/dino-user-story-01.png" alt="Hand-drawn wireframe of an interactive world map with a search panel, pinned to a user story about discovery locations">
-        </div>
-        <figcaption>"As a user, I can explore an interactive map displaying the locations where dinosaurs have been discovered."</figcaption>
-      </figure>
+      <CaseFigure framed
+        src="visuals/dino-user-story-01.png"
+        alt="Hand-drawn wireframe of an interactive world map with a search panel, pinned to a user story about discovery locations"
+        caption={"\"As a user, I can explore an interactive map displaying the locations where dinosaurs have been discovered.\""}
+      />
 
-      <figure class="b-figure">
-        <div class="b-figure-frame">
-          <img src="visuals/dino-user-story-02.png" alt="Hand-drawn wireframe of toggleable diet and type charts, pinned to a user story about visualizing distributions">
-        </div>
-        <figcaption>"As user, I can toggle between different charts to visualize the distribution of dinosaur diets and types."</figcaption>
-      </figure>
+      <CaseFigure framed
+        src="visuals/dino-user-story-02.png"
+        alt="Hand-drawn wireframe of toggleable diet and type charts, pinned to a user story about visualizing distributions"
+        caption={"\"As user, I can toggle between different charts to visualize the distribution of dinosaur diets and types.\""}
+      />
     </div>
   </Fragment>
 
   <Fragment slot="db-prototyping">
     <p>To move quickly against the deadline, I used Google Looker Studio to rapidly prototype how the dataset's diet and type breakdowns could be visualized. It let me show the team a working version of the charts almost immediately, which kick-started the rest of the interactive dashboard.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-        <div class="b-figure-video">
-          <iframe src="https://player.vimeo.com/video/959470985?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;controls=0" title="Looker Studio prototype of the dinosaur diet and type distribution charts" style="border:0" allow="autoplay; picture-in-picture" sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms"></iframe>
-        </div>
+    <CaseFigure framed embedded
+      caption={"Prototyped in Looker Studio."}
+    >
+      <div class="b-figure-video">
+        <iframe src="https://player.vimeo.com/video/959470985?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;controls=0" title="Looker Studio prototype of the dinosaur diet and type distribution charts" style="border:0" allow="autoplay; picture-in-picture" sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms"></iframe>
       </div>
-      <figcaption>Prototyped in Looker Studio.</figcaption>
-    </figure>
+    </CaseFigure>
   </Fragment>
 
   <Fragment slot="db-testing">
@@ -103,33 +98,31 @@ const sections = {
 
     <h3>First round of usability testing</h3>
 
-    <figure class="b-figure b-annotated">
-      <div class="b-figure-frame">
-        <img src="visuals/dino-usability-01.png" alt="First-round usability testing wireframe of the search and dinosaur detail flows">
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 37.5%" data-note="Overlapping pins in high-density regions make individual selection difficult.">1</button>
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 67.5%" data-note="The detail section is missing key information like species, diet, and weight.">2</button>
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 91%" data-note="The charts rely purely on visual slices and lack exact numbers or percentages.">3</button>
-        <div class="b-popover" role="tooltip"></div>
-      </div>
-      <figcaption>Wireframe with first-round usability findings — tap a pin for detail.</figcaption>
-    </figure>
+    <CaseFigure annotated framed
+      caption={"Wireframe with first-round usability findings — tap a pin for detail."}
+    >
+      <img src="visuals/dino-usability-01.png" alt="First-round usability testing wireframe of the search and dinosaur detail flows">
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 37.5%" data-note="Overlapping pins in high-density regions make individual selection difficult.">1</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 67.5%" data-note="The detail section is missing key information like species, diet, and weight.">2</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 91%" data-note="The charts rely purely on visual slices and lack exact numbers or percentages.">3</button>
+      <div class="b-popover" role="tooltip"></div>
+    </CaseFigure>
 
     <h3>Second round of usability testing</h3>
 
     <p>In response, I added a scrollable dinosaur list beside the map, since overlapping pins had made it hard to select a single dinosaur, and rebalanced the detail page with the missing fields, like species, diet, and weight. This round surfaced a few new issues, including a participant noting, "I know the numbers but I can't picture how big these things actually were." Across both rounds, the most consistent theme was that the page felt informative but not engaging, fun, or gamified enough.</p>
 
-    <figure class="b-figure b-annotated">
-      <div class="b-figure-frame">
-        <img src="visuals/dino-usability-02.png" alt="Second-round usability testing wireframe of the homepage, map, and search flows">
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 73%" data-note="It looks more like a count chart than a timeline.">4</button>
-        <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
-        <div class="b-popover" role="tooltip"></div>
-      </div>
-      <figcaption>Wireframe with second-round usability findings — tap a pin for detail.</figcaption>
-    </figure>
+    <CaseFigure annotated framed
+      caption={"Wireframe with second-round usability findings — tap a pin for detail."}
+    >
+      <img src="visuals/dino-usability-02.png" alt="Second-round usability testing wireframe of the homepage, map, and search flows">
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 73%" data-note="It looks more like a count chart than a timeline.">4</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
+      <div class="b-popover" role="tooltip"></div>
+    </CaseFigure>
 
   </Fragment>
 
@@ -139,23 +132,20 @@ const sections = {
     <h3>1. Taxonomy visualization</h3>
     <p>The taxonomy data was more complex than expected — rendered in full, it produced a very deep evolutionary tree that would have overwhelmed rather than informed the user. My first fix was an interactive diagram that pruned the tree down to just the selected dinosaur's branch, but even pruned, a tree layout spent most of its space on connecting lines rather than information. I replaced it with a straight breadcrumb of the selected dinosaur's lineage, paired with a ladder of clickable rungs — one per rank, each showing its sibling clades and how many dinosaurs fall under them, with the unselected ones collapsed behind a single "+N more" toggle instead of spread out across a canvas. Clicking any rung filters the whole app to that clade.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-        <iframe src="visuals/dino-taxonomy.html" title="Interactive dinosaur taxonomy visualization — switch between the original sprawling full tree and the simplified breadcrumb-and-ladder view for a selected dinosaur" loading="lazy" style="width:100%;height:660px;border:0;display:block;background:#f4f7f6;"></iframe>
-      </div>
-      <figcaption>Full tree (171 nodes) vs. the simplified breadcrumb-and-ladder view, same as the shipped prototype — toggle to compare.</figcaption>
-    </figure>
+    <CaseFigure framed embedded
+      caption={"Full tree (171 nodes) vs. the simplified breadcrumb-and-ladder view, same as the shipped prototype — toggle to compare."}
+    >
+      <iframe src="visuals/dino-taxonomy.html" title="Interactive dinosaur taxonomy visualization — switch between the original sprawling full tree and the simplified breadcrumb-and-ladder view for a selected dinosaur" loading="lazy" style="width:100%;height:660px;border:0;display:block;background:#f4f7f6;"></iframe>
+    </CaseFigure>
 
     <h3>2. Map visualization</h3>
     <p>The dataset only recorded country-level location data. A literal pin per dinosaur would have piled multiple dinosaurs on top of each other in the same country, making individual dinosaurs impossible to select. I used a choropleth map instead — highlighting the density of dinosaurs per country.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/dino-map.gif" alt="Choropleth map showing dinosaur density by country, with a scrolling carousel for selecting individual dinosaurs">
-      </div>
-      <figcaption>From one pin per dinosaur to a choropleth of density by country.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/dino-map.gif"
+      alt="Choropleth map showing dinosaur density by country, with a scrolling carousel for selecting individual dinosaurs"
+      caption={"From one pin per dinosaur to a choropleth of density by country."}
+    />
   </Fragment>
 
   <Fragment slot="db-result">
@@ -165,30 +155,28 @@ const sections = {
 
     <div class="b-theme-carousel">
       <div class="b-theme-track">
-        <figure class="b-figure b-annotated b-theme-slide">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-result.png" alt="Full shipped page in dark mode — search and map, dinosaur detail, and charts in one continuous scroll">
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
-          </div>
-          <figcaption>The shipped page, top to bottom, in dark mode — tap a pin for detail.</figcaption>
-        </figure>
-        <figure class="b-figure b-annotated b-theme-slide">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-result-light.png" alt="Full shipped page in light mode — search and map, dinosaur detail, and charts in one continuous scroll">
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
-          </div>
-          <figcaption>The shipped page, top to bottom, in light mode — tap a pin for detail.</figcaption>
-        </figure>
+        <CaseFigure annotated slide framed
+          caption={"The shipped page, top to bottom, in dark mode — tap a pin for detail."}
+        >
+          <img src="visuals/dino-result.png" alt="Full shipped page in dark mode — search and map, dinosaur detail, and charts in one continuous scroll">
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
+        </CaseFigure>
+        <CaseFigure annotated slide framed
+          caption={"The shipped page, top to bottom, in light mode — tap a pin for detail."}
+        >
+          <img src="visuals/dino-result-light.png" alt="Full shipped page in light mode — search and map, dinosaur detail, and charts in one continuous scroll">
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
+        </CaseFigure>
       </div>
       <div class="b-theme-dots" role="group" aria-label="Switch between dark and light mode">
         <button type="button" class="b-theme-dot is-active" data-index="0" aria-label="Show dark mode" aria-pressed="true"></button>
@@ -198,12 +186,11 @@ const sections = {
 
     <p>Beyond the page above, the most consistent feedback across both rounds was that the site felt informative but not engaging or fun. To answer that, I also added a quiz that lets visitors test what they've just learned, and a news section that keeps the site feeling alive with fresh dinosaur stories, giving people a reason to explore and come back.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/dino-quiz-news.png" alt="The trivia quiz showing a wrong answer with the correct one revealed, followed by the Dino News cards">
-      </div>
-      <figcaption>The quiz and news sections — a wrong answer reveals the correct one along with the value behind every option, so a miss is still a chance to learn.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/dino-quiz-news.png"
+      alt="The trivia quiz showing a wrong answer with the correct one revealed, followed by the Dino News cards"
+      caption={"The quiz and news sections — a wrong answer reveals the correct one along with the value behind every option, so a miss is still a chance to learn."}
+    />
   </Fragment>
 
   <Fragment slot="db-gaps">
@@ -224,156 +211,5 @@ const sections = {
   </Fragment>
 </CaseStudy>
 
-<CaseFooter project="homelon_case_study" name="Homelon">Real estate listings bury buyers in <em>information</em>. Homelon leads with comparison.</CaseFooter>
-
-<script is:inline>
-  // Annotated-figure popovers: a pin opens a shared popover per figure,
-  // filled with that pin's finding and positioned beside it (flipping side
-  // to stay on-screen). Below 640px the popover becomes a fixed bottom
-  // sheet instead (see CSS) — same open/close logic either way.
-  (function () {
-    // Real hover devices get open-on-hover in addition to click; touch
-    // devices only get click (there's no hover to speak of, and a "hover"
-    // that fires on tap would just make the first tap always open it).
-    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    let hoverCloseTimer = null;
-
-    document.querySelectorAll('.b-annotated').forEach((figure) => {
-      const frame = figure.querySelector('.b-figure-frame');
-      const popover = figure.querySelector('.b-popover');
-      const pins = [...figure.querySelectorAll('.b-pin')];
-      if (!frame || !popover || !pins.length) return;
-
-      let openPin = null;
-
-      function close() {
-        if (!openPin) return;
-        openPin.setAttribute('aria-expanded', 'false');
-        popover.classList.remove('is-open');
-        openPin = null;
-      }
-
-      function openFor(pin) {
-        clearTimeout(hoverCloseTimer);
-        if (openPin && openPin !== pin) close();
-        popover.textContent = pin.dataset.note;
-        popover.classList.add('is-open');
-        pin.setAttribute('aria-expanded', 'true');
-        openPin = pin;
-        pin.classList.add('is-seen');
-
-        const pinTop = pin.offsetTop, pinHeight = pin.offsetHeight;
-        const pinLeft = pin.offsetLeft, pinWidth = pin.offsetWidth;
-        const pinCenterX = pinLeft + pinWidth / 2;
-
-        if (window.innerWidth <= 640) {
-          // Not enough side room on a narrow frame, so the popover stacks
-          // above or below the pin instead of floating to its left/right —
-          // still anchored right next to the number, not detached to a sheet.
-          popover.style.left = 'auto';
-          popover.style.right = 'auto';
-          requestAnimationFrame(() => {
-            const popW = popover.offsetWidth, popH = popover.offsetHeight;
-            let left = pinCenterX - popW / 2;
-            left = Math.max(4, Math.min(left, frame.clientWidth - popW - 4));
-            popover.style.left = left + 'px';
-            // Arrow points at the pin's actual x-position, not the popover's
-            // own center, since clamping can shift the box without moving the pin.
-            const arrowX = Math.max(10, Math.min(pinCenterX - left, popW - 10));
-            popover.style.setProperty('--arrow-x', arrowX + 'px');
-
-            const spaceBelow = frame.clientHeight - (pinTop + pinHeight);
-            const openBelow = spaceBelow >= popH + 14 || pinTop < popH + 14;
-            const side = openBelow ? 'bottom' : 'top';
-            popover.dataset.side = side;
-            popover.style.top = openBelow
-              ? (pinTop + pinHeight + 14) + 'px'
-              : Math.max(4, pinTop - popH - 14) + 'px';
-          });
-          return;
-        }
-
-        // Pins can sit anywhere now (not just the right edge), so open away
-        // from whichever half of the frame the pin is actually in.
-        const side = pinCenterX > frame.clientWidth / 2 ? 'left' : 'right';
-        popover.dataset.side = side;
-        popover.style.top = Math.max(0, pinTop - popover.offsetHeight / 2 + pinHeight / 2) + 'px';
-        if (side === 'left') {
-          popover.style.right = (frame.clientWidth - pinLeft + 14) + 'px';
-          popover.style.left = 'auto';
-        } else {
-          popover.style.left = (pinLeft + pinWidth + 14) + 'px';
-          popover.style.right = 'auto';
-        }
-        // Clamp so the popover itself never runs past the frame's top/bottom.
-        requestAnimationFrame(() => {
-          const maxTop = frame.clientHeight - popover.offsetHeight - 4;
-          const top = parseFloat(popover.style.top);
-          if (top > maxTop) popover.style.top = Math.max(4, maxTop) + 'px';
-        });
-      }
-
-      // A short delay on hover-out (rather than closing instantly) means
-      // moving the pointer from the pin to the popover itself — to read a
-      // longer note, say — doesn't slam it shut mid-transit.
-      function scheduleClose() {
-        clearTimeout(hoverCloseTimer);
-        hoverCloseTimer = setTimeout(close, 220);
-      }
-
-      pins.forEach((pin) => {
-        pin.setAttribute('aria-description', pin.dataset.note);
-        pin.addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (openPin === pin) { close(); return; }
-          openFor(pin);
-        });
-        if (canHover) {
-          pin.addEventListener('mouseenter', () => openFor(pin));
-          pin.addEventListener('mouseleave', scheduleClose);
-        }
-      });
-      if (canHover) {
-        popover.addEventListener('mouseenter', () => clearTimeout(hoverCloseTimer));
-        popover.addEventListener('mouseleave', scheduleClose);
-      }
-      document.addEventListener('click', (e) => {
-        if (openPin && !popover.contains(e.target)) close();
-      });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-      window.addEventListener('resize', close);
-    });
-  })();
-
-  // Dark/light screenshot carousel — dots jump the track, scrolling or
-  // swiping updates which dot is active.
-  (function() {
-    document.querySelectorAll('.b-theme-carousel').forEach((carousel) => {
-      const track = carousel.querySelector('.b-theme-track');
-      const dots = [...carousel.querySelectorAll('.b-theme-dot')];
-      if (!track || !dots.length) return;
-
-      dots.forEach((dot, i) => {
-        dot.addEventListener('click', () => {
-          track.scrollTo({ left: track.clientWidth * i, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-        });
-      });
-
-      let scrollTimer = null;
-      track.addEventListener('scroll', () => {
-        clearTimeout(scrollTimer);
-        scrollTimer = setTimeout(() => {
-          const index = Math.round(track.scrollLeft / track.clientWidth);
-          dots.forEach((dot, i) => {
-            const isActive = i === index;
-            dot.classList.toggle('is-active', isActive);
-            dot.setAttribute('aria-pressed', String(isActive));
-          });
-        }, 80);
-      });
-    });
-  })();
-
-
-</script>
+<script src="../scripts/dino.js"></script>
 </Layout>

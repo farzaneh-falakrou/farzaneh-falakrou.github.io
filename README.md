@@ -21,9 +21,11 @@ Open the local address printed by Astro. Use the directory paths during developm
 
 | Location | Purpose |
 | --- | --- |
-| `src/pages/index.astro` | Homepage, project order and contact form |
+| `src/pages/index.astro` | Homepage and contact form |
+| `src/projects.mjs` | Ordered list for cards, numbering, next links and tested routes |
+| `src/scripts/` | Shared motion and gallery behavior, plus page interactions |
 | `src/pages/*study.astro` | Individual case studies and page-specific behavior |
-| `src/components/` | Navigation, project cards, case footers and zoom viewer |
+| `src/components/` | Navigation, project cards, case structure, figures, galleries and zoom viewer |
 | `src/layouts/Layout.astro` | Document head, fonts and global styles |
 | `src/styles/global.css` | Base rules and navigation |
 | `src/styles/` | Individual page styles |
@@ -32,7 +34,7 @@ Open the local address printed by Astro. Use the directory paths during developm
 
 Only put public files in `public/`. Keep drafts, logs and backup files outside it. The original project notes remain at the repository root in their project folders. Never edit generated files in `dist/`.
 
-To add a project, create its page, add a ProjectCard on the homepage and add its published route to the test inventory. Check the next-project links separately. SplitSmart and Dino Studio link to live prototypes maintained in separate repositories.
+To add a project, create its CaseStudy page and add one entry to `src/projects.mjs` with the matching slug. Move the entry to reorder cards and the circular next-project links together. Use paired asterisks for emphasis. Add tests for custom interactions. SplitSmart and Dino Studio link to live prototypes maintained in separate repositories.
 
 ## Publishing
 
@@ -55,7 +57,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | case-blocks.css | Shared cards, quotes, evidence tables and field notes |
 | case-layout.css | Shared responsive layout for all four studies |
 | phone-studies.css | Homelon and Top-notch galleries and research figures |
-| dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
+| dino.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
 
 ### Theme presets
 
@@ -64,7 +66,7 @@ A normal build uses the original design. Select a preset for one process with `P
 - `theme.mjs` selects the preset. `fonts.mjs` maps its font roles. The base settings live in `tokens.css` and `semantic.css`. The architectural palette and type settings live in `themes/architectural.css`.
 - A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
 - Pair `--accent` with `--on-accent` for controls. Set `--footer-bg`, `--footer-text` and `--footer-accent` together. Review shadows, rules, portraits and corners at both widths.
-- Run `npm run test:themes` after installing the default screenshot baselines. It tests both presets at 14 widths including the 640/641 and 700/701 boundaries, checks interaction and contrast, compares default screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
+- Run `npm run test:themes` after installing both screenshot baselines. It tests both presets at 14 widths including the 640/641 and 700/701 boundaries, checks interaction and contrast, compares both sets of screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
 
 ### Case study content blocks
 
@@ -93,6 +95,12 @@ The shared component generates `.b-toc` from the section titles. At 700px and be
 
 ### Case study media
 
+Use `<CaseFigure src="/example.png" alt="…" caption="…" />` for one image. Add `wide` or `framed` as needed. For annotations and embeds, supply the media inside the component instead of passing src.
+
+Use `<CaseGallery slides={slides} />` for multiple images. Each slide needs src, alt and caption. Use phone for device frames, sharp for the flat overlay on the centered phone, and autoHeight for variable heights. For narrated slides, supply title, objective and success on every slide. Controls and captions are generated automatically.
+
+Set --duration-* values in tokens.css or the theme preset. Use ms or s. `src/scripts/motion.ts` reads these for Swiper and PhotoSwipe and respects reduced motion.
+
 Write local images with a public src and alt text. The Astro build hook in `scripts/images.mjs` adds dimensions, eager case covers, lazy offscreen media and cached WebP previews for larger raster images. It preserves vectors, animations and original URLs. Use `npm run build` and `npm run preview` to test delivery. The dev server uses the originals. The local guide embeds originals for offline use.
 
 Gallery buttons share `--gallery-target` and `--gallery-dot` in semantic.css. Keep targets at least 24px wide and high. Motion preferences apply to the skills list, pulses, scroll jumps and gallery transitions. Add text and surface pairs to `scripts/contrast.mjs` for both the guide and the checker.
@@ -111,7 +119,7 @@ Edit `--media-space`, `--media-space-small`, `--radius-media` and `--caption-gap
 
 Use `--accent-display` for large headline emphasis on light surfaces and `--accent-text` for smaller accent labels. Use `--accent-on-dark` for text on ink, `--accent-indicator` for active dots and focus borders on light surfaces, and `--accent` for decoration and fills paired with `--on-accent`. Case study typography shares a 700px breakpoint even where the page grids change at different widths.
 
-Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep product palettes in their own products and screenshots. Card backdrops are local to the .work-preview background rules in home.css. The guide lists website colors by role and keeps utility values in the inventory. Reuse the current arrows, numbering and image treatments in the Astro components.
+Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep product palettes in their own products and screenshots. Project card backgrounds and image scales live with the artwork in src/projects.mjs. The guide lists website colors by role and keeps utility values in the inventory. Reuse the current arrows, numbering and image treatments in the Astro components.
 
 The CSS inventory records existing decisions. It does not imply that every use passes accessibility checks. Keep contrast, keyboard focus, motion, small image legibility and alternative text on the manual review list. Check the dock and project cards by keyboard. Check navigation with reduced motion and case studies with long titles at both sides of their responsive breakpoints.
 
@@ -121,4 +129,11 @@ Run `npm run check:design` for token references, raw hex colors, pixel font size
 
 With Chrome installed and an internet connection, run `npm run test:visual` to compare each page opening and its first project card or article section at 390px and 1440px. The test builds the site and starts its own preview. Video embeds are blocked. Check the rest of long pages and interactions manually.
 
-On a new machine, run `npm run test:visual -- --update-snapshots=all` on an approved version first. Review the images under `tests/visual/baseline`. Repeat that command only to accept intentional changes. Screenshots stay local because rendering varies by machine. Inspect failures in `test-results`.
+On an approved revision, create missing local baselines and verify both themes with
+
+```sh
+npm run test:visual -- pages.spec --update-snapshots=missing
+PORTFOLIO_THEME=architectural npm run test:visual -- pages.spec --update-snapshots=missing
+npm run test:themes
+```
+Review the images under `tests/visual/baseline`. Use --update-snapshots=all only for intentional changes. Screenshots stay local because rendering varies by machine. Inspect failures in `test-results`.

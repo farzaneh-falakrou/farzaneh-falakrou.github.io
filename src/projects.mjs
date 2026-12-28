@@ -1,0 +1,66 @@
+// Published order drives cards, navigation and route coverage.
+// Pair asterisks around the words to emphasize. Backdrops belong to the artwork.
+export const projects = [
+  {
+    slug: "splitsmart-case-study",
+    name: "*SplitSmart*",
+    year: "2026 redesign",
+    tags: ["Website", "UX Research", "Fintech"],
+    stats: "2 months",
+    image: "visuals/splitsmart-home-mock.png",
+    alt: "SplitSmart Overview dashboard shown on a MacBook Pro",
+    description: "An expense-splitting app for people juggling multiple groups at once. Splitwise, Tricount, and Venmo Groups all show the group's side of the ledger — *none show what it costs you personally*.",
+    teaser: "Every expense app tracks the group's money. SplitSmart tracks *yours*.",
+    backdrop: "#e0d8f7",
+    scale: 1.16,
+  },
+  {
+    slug: "dino_studio_case_study",
+    name: "*Dino* Studio",
+    year: "2026 redesign",
+    tags: ["Web App", "Information Design", "EdTech"],
+    stats: "6 weeks",
+    image: "visuals/dino-home-laptops.png",
+    alt: "Dino Studio app shown on two floating laptops — the homepage in light mode and the search, map, and results view in dark mode",
+    description: "A one-page app turning a Natural History Museum dataset of hundreds of dinosaurs into something people actually want to explore. *A large, complex dataset made simple, clear, and easy to browse.*",
+    teaser: "A museum's worth of dinosaur data. One scroll to explore *all* of it.",
+    backdrop: "#f4efe1",
+    scale: 1.15,
+  },
+  {
+    slug: "homelon_case_study",
+    name: "*Homelon*",
+    year: "2023",
+    tags: ["Web App", "UI Design", "PropTech"],
+    stats: "2 months",
+    image: "visuals/homelon-home-mock.png",
+    alt: "Homelon shown on two iPhones — a property detail for The Berlin Retreat and the map search results screen",
+    description: "Home search platform for first-time buyers — a population terrified by listings written for sellers. *A side-by-side comparison view that turns overwhelm into a confident decision.*",
+    teaser: "Real estate listings bury buyers in *information*. Homelon leads with comparison.",
+    backdrop: "#d9ead7",
+    scale: 1,
+  },
+  {
+    slug: "top_notch_case_study",
+    name: "*Top-notch* Beauty",
+    year: "2023",
+    tags: ["Mobile App", "UX Research", "Beauty & Wellness"],
+    stats: "6 months",
+    image: "visuals/topnotch-home.jpg",
+    alt: "Top-notch Beauty app screens: find an expert and virtual makeup try-on",
+    description: "Beauty experts, virtual try-on and shopping in one app, for advice that fits your own skin. *The full UX process, from interviews and card sorting to two rounds of usability testing.*",
+    teaser: "Beauty advice online is loud and biased. Top-notch Beauty makes it *personal*.",
+    backdrop: "#d8e4f9",
+    scale: 1,
+  },
+];
+
+export const slugs = projects.map(project => project.slug);
+export const routes = ['/', ...slugs.map(slug => '/' + slug + '/')];
+
+export function nextProject(pathname) {
+  const slug = pathname.split('/')[1];
+  const index = slugs.indexOf(slug);
+  if (index < 0) throw Error('Unregistered case study ' + pathname);
+  return projects[(index + 1) % projects.length];
+}

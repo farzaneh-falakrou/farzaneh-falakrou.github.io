@@ -91,3 +91,35 @@ test('gallery targets and reduced motion across studies', async ({ page }) => {
     }
   }
 });
+
+for (const project of ['homelon_case_study', 'top_notch_case_study']) {
+  test(project + ' keeps every gallery in sync when motion preferences change', async ({ page }) => {
+    await page.goto('/' + project + '/');
+    const galleries = page.locator('[data-gallery]');
+    await expect(galleries).toHaveCount(project.startsWith('top') ? 6 : 3);
+    await page.addStyleTag({ content: ':root[data-theme] { --duration-gallery: 75ms }' });
+    for (const gallery of await galleries.all()) {
+      const slides = gallery.locator('.swiper-slide');
+      const caption = gallery.locator('[data-slider-caption]');
+      const speed = () => gallery.locator('.swiper').evaluate(el => el.swiper.params.speed);
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await expect.poll(speed).toBe(75);
+      await gallery.locator('[data-slider-next]').press('Enter');
+      await expect(caption).toHaveText(await slides.nth(1).getAttribute('data-caption'));
+      await expect(slides.nth(1)).toHaveClass(/swiper-slide-active/);
+      if (await gallery.getAttribute('data-auto-height') !== null) {
+        await expect(page.locator('[data-slider-title]')).toHaveText(await slides.nth(1).getAttribute('data-title'));
+        await expect(page.locator('[data-slider-text]')).toContainText(await slides.nth(1).getAttribute('data-objective'));
+      }
+      if (await gallery.getAttribute('data-sharp') !== null) {
+        await expect(gallery.locator('.phone-slide-sharp')).toBeVisible();
+        await expect.poll(() => gallery.locator('.phone-slide-sharp').evaluate(el => el.src))
+          .toBe(await slides.nth(1).locator('img').evaluate(el => el.currentSrc));
+      }
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await expect.poll(speed).toBe(0);
+      await gallery.locator('[data-slider-prev]').click();
+      await expect(caption).toHaveText(await slides.first().getAttribute('data-caption'));
+    }
+  });
+}

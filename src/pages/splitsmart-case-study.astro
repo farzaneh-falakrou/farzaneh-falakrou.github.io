@@ -1,8 +1,8 @@
 ---
 import ResearchCard from '../components/ResearchCard.astro';
+import CaseFigure from '../components/CaseFigure.astro';
 import CaseStudy from '../components/CaseStudy.astro';
 import CaseOpening from '../components/CaseOpening.astro';
-import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/splitsmart.css';
 
@@ -63,33 +63,33 @@ const sections = {
     <p>— Isolates your share of costs across all active groups<br>— Tracks your total spend against a monthly cap you set<br>— Shows whether your daily pace keeps you under cap — your average spend per day against what the cap allows</p>
     <p>These two layers are not separate features — they are the same financial reality seen from two angles: the group's ledger and your personal budget.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/splitsmart-home-clean.png" alt="Home screen wireframe — net position, action queue, budget per group" style="mix-blend-mode: multiply;">
-      </div>
-      <figcaption>Home Screen — Low-Fidelity Wireframe</figcaption>
-    </figure>
+    <CaseFigure framed blend
+      src="visuals/splitsmart-home-clean.png"
+      alt="Home screen wireframe — net position, action queue, budget per group"
+      caption={"Home Screen — Low-Fidelity Wireframe"}
+    />
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/splitsmart-budget-clean.png" alt="Budget screen wireframe — personal cap, month history, spending breakdown" style="mix-blend-mode: multiply;">
-      </div>
-      <figcaption>Budget Screen — Low-Fidelity Wireframe</figcaption>
-    </figure>
+    <CaseFigure framed blend
+      src="visuals/splitsmart-budget-clean.png"
+      alt="Budget screen wireframe — personal cap, month history, spending breakdown"
+      caption={"Budget Screen — Low-Fidelity Wireframe"}
+    />
   </Fragment>
 
   <Fragment slot="vb-ia">
     <p>Before moving to high fidelity, I mapped the full app hierarchy: every screen, how they connect, and where key actions live. This made it possible to validate the two-layer structure — shared and personal — before committing to interface work, and to confirm that the Budget screen could sit as a peer to the Overview / Dashboard rather than buried inside it.</p>
 
     <div class="b-flow-scroller">
-      <figure class="b-figure">
+      <CaseFigure
+        caption={"Add an expense user flow."}
+      >
         <a href="visuals/flows/flow-a-add-expense-t.png"><img src="visuals/flows/flow-a-add-expense-t.png" alt="Add-expense flow — entry from the Overview header or a group detail opens the Add expense screen (group pre-filled, title, amount, date, category, paid by, split equally); a save-or-cancel decision either returns to the entry point on cancel or, on Add expense, saves and recalculates balances for the whole group before returning to origin"></a>
-        <figcaption>Add an expense user flow.</figcaption>
-      </figure>
-      <figure class="b-figure">
+      </CaseFigure>
+      <CaseFigure
+        caption={"Settle up user flow."}
+      >
         <a href="visuals/flows/flow-b-settle-up-t.png"><img src="visuals/flows/flow-b-settle-up-t.png" alt="Settle-up flow — entry from the Settle up nav, the Overview debts card, or a group detail opens the Settle up screen (net balance, you'll receive / you owe / all clear); a decision to clear everyone (batch: pay all or remind all with the minimum number of transfers) or one person branches to a per-person screen where, depending on whether you're owed or you owe, you send a reminder or pay via Apple/Google Pay, bank, or PayPal — each path reducing open balances"></a>
-        <figcaption>Settle up user flow.</figcaption>
-      </figure>
+      </CaseFigure>
     </div>
     <div class="b-flow-dots" data-flow-dots role="group" aria-label="User flow selection"></div>
   </Fragment>
@@ -100,52 +100,47 @@ const sections = {
     <h3>Overview / Dashboard — action next to position</h3>
     <p>The core decision was to place a balance and its settle action in the same view. When the next step is already visible, the user does not need to decide where to go — they simply act.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/app-dashboard.png" alt="Overview screen — overall balance with amounts owed and owed to you, debts across all groups with inline settle, spending over time, by-category breakdown, and groups list">
-      </div>
-      <figcaption>Overview / Dashboard — high fidelity.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/app-dashboard.png"
+      alt="Overview screen — overall balance with amounts owed and owed to you, debts across all groups with inline settle, spending over time, by-category breakdown, and groups list"
+      caption={"Overview / Dashboard — high fidelity."}
+    />
 
     <h3>Budget screen — personal, not group</h3>
     <p>Rather than showing group totals, the Budget screen translates shared expenses into a personal financial picture: your share, your cap, your pace against it.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/budget-screen.png" alt="Budget screen — this-month total against the monthly cap with daily pacing, by-group and by-category breakdowns, and 12-month history">
-      </div>
-      <figcaption>Budget screen — high fidelity.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/budget-screen.png"
+      alt="Budget screen — this-month total against the monthly cap with daily pacing, by-group and by-category breakdowns, and 12-month history"
+      caption={"Budget screen — high fidelity."}
+    />
 
     <h3>Settle up — consolidated by person</h3>
     <p>Balances are grouped by person across every group, not group by group, and ordered by what needs action. What you owe and what you're owed sit side by side with the fewest transfers to clear them; already-settled people drop to an <em>all clear</em> list at the bottom.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/app-friends.png" alt="Per-person balances screen — each person carries one balance consolidated across all shared groups: what you owe or are owed, with settle up or send reminder inline, and settled people marked all clear">
-      </div>
-      <figcaption>Settle up — high fidelity before usability testing.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/app-friends.png"
+      alt="Per-person balances screen — each person carries one balance consolidated across all shared groups: what you owe or are owed, with settle up or send reminder inline, and settled people marked all clear"
+      caption={"Settle up — high fidelity before usability testing."}
+    />
 
     <h3>Groups page — your share first</h3>
     <p>Each group card leads with what you spent in it, with what you owe and are owed right beside it. An earlier version gave every group its own budget. I cut that layer so the Budget screen stays the one place where your budget lives.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/app-groups.png" alt="Groups screen — each group card leads with what you spent, alongside what you owe, what you're owed, and members">
-      </div>
-      <figcaption>Groups page — high fidelity.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/app-groups.png"
+      alt="Groups screen — each group card leads with what you spent, alongside what you owe, what you're owed, and members"
+      caption={"Groups page — high fidelity."}
+    />
 
     <h3>Group detail — the group in context, not in isolation</h3>
     <p>A group leads with position and action: what you spent, owed, and owe, with settle inline. The key move is in the Debts card — <em>settling happens across all groups</em>, so no group pretends to be a closed ledger. The expense list shows <em>your share</em> beside each amount — the number that actually matters to the reader.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/app-group-detail.png" alt="Group detail screen — a single group's position with you spent, owed to you, and you owe, debts within the group settled across all groups, members with their share of total expenses, and an expense ledger showing category, date, who paid, amount, and your share per line">
-      </div>
-      <figcaption>Group detail — high fidelity.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/app-group-detail.png"
+      alt="Group detail screen — a single group's position with you spent, owed to you, and you owe, debts within the group settled across all groups, members with their share of total expenses, and an expense ledger showing category, date, who paid, amount, and your share per line"
+      caption={"Group detail — high fidelity."}
+    />
   </Fragment>
 
   <Fragment slot="vb-testing">
@@ -183,12 +178,11 @@ const sections = {
   <Fragment slot="vb-redesign">
     <p>Based on the testing findings, I redesigned Settle up so people could settle everyone at once instead of working through debts one at a time. Pay all and Remind all now clear every balance across all groups in a single move, in the fewest transfers — and a single row still settles one person on its own.</p>
 
-    <figure class="b-figure">
-      <div class="b-figure-frame">
-        <img src="visuals/app-settle-up.png" alt="Redesigned Settle up screen — net balance with amounts to receive and amounts owed consolidated by person across groups, Remind all and Pay all to clear everything in the minimum number of transfers, and an all-clear list of settled people">
-      </div>
-      <figcaption>The rebuilt Settle up screen after usability testing.</figcaption>
-    </figure>
+    <CaseFigure framed
+      src="visuals/app-settle-up.png"
+      alt="Redesigned Settle up screen — net balance with amounts to receive and amounts owed consolidated by person across groups, Remind all and Pay all to clear everything in the minimum number of transfers, and an all-clear list of settled people"
+      caption={"The rebuilt Settle up screen after usability testing."}
+    />
   </Fragment>
 
   <Fragment slot="vb-gaps">
@@ -208,39 +202,5 @@ const sections = {
   </Fragment>
 </CaseStudy>
 
-<CaseFooter project="dino_studio_case_study" name="Dino Studio">A museum's worth of dinosaur data. One scroll to explore <em>all</em> of it.</CaseFooter>
-
-<script is:inline>
-  // Flow scroller — pagination dots (show position, tap to jump)
-  (function() {
-    const scroller = document.querySelector('.b-flow-scroller');
-    const wrap = document.querySelector('[data-flow-dots]');
-    if (!scroller || !wrap) return;
-    const figs = [...scroller.querySelectorAll('figure')];
-    if (figs.length < 2) return;
-    figs.forEach((_, i) => {
-      const d = document.createElement('button');
-      d.type = 'button';
-      d.setAttribute('aria-label', figs[i].querySelector('figcaption').textContent);
-      d.addEventListener('click', () => {
-        const left = figs[i].offsetLeft - (scroller.clientWidth - figs[i].offsetWidth) / 2;
-        scroller.scrollTo({ left: Math.max(0, left), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-      });
-      wrap.appendChild(d);
-    });
-    const dots = [...wrap.children];
-    function update() {
-      const center = scroller.scrollLeft + scroller.clientWidth / 2;
-      let idx = 0, best = Infinity;
-      figs.forEach((f, i) => {
-        const d = Math.abs((f.offsetLeft + f.offsetWidth / 2) - center);
-        if (d < best) { best = d; idx = i; }
-      });
-      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === idx)));
-    }
-    scroller.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  })();
-</script>
+<script src="../scripts/splitsmart.js"></script>
 </Layout>

@@ -10,7 +10,7 @@ function run(theme, ...args) {
 // Keep the local build and guide on the default design, even after a failed comparison.
 try {
   run('architectural', 'run', 'guide');
-  run('architectural', 'exec', '--', 'playwright', 'test', '--grep-invert', 'pages.spec');
+  run('architectural', 'exec', '--', 'playwright', 'test');
 } finally {
   run('default', 'run', 'guide');
 }

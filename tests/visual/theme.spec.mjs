@@ -1,3 +1,4 @@
+import { routes } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
 import { theme } from '../../src/styles/theme.mjs';
 import { resolveToken } from '../../scripts/tokens.mjs';
@@ -5,7 +6,6 @@ import { channels } from '../../scripts/contrast.mjs';
 
 const rgb = key => 'rgb(' + channels(resolveToken(key)).join(', ') + ')';
 const widths = [320, 360, 375, 390, 430, 640, 641, 700, 701, 768, 1024, 1280, 1440, 1920];
-const routes = ['/', '/splitsmart-case-study/', '/dino_studio_case_study/', '/homelon_case_study/', '/top_notch_case_study/'];
 
 for (const route of routes) {
   test('theme roles and responsive text ' + route, async ({ page, viewport }) => {

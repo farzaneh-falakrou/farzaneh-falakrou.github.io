@@ -1,3 +1,4 @@
+import { slugs } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -36,7 +37,7 @@ test('stacked cards align and the homepage keeps its reading width', async ({ pa
 });
 
 test('case studies keep the article centered and clear the dock', async ({ page }) => {
-  for (const path of ['splitsmart-case-study', 'homelon_case_study', 'dino_studio_case_study', 'top_notch_case_study']) {
+  for (const path of slugs) {
     await page.goto('/' + path + '/', { waitUntil: 'domcontentloaded' });
     await page.evaluate(() => document.fonts.ready);
     for (const width of [390, 701, 760, 761, 768, 1100]) {

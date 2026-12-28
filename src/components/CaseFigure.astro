@@ -1,0 +1,26 @@
+---
+interface Props {
+  caption: string;
+  wide?: boolean;
+  framed?: boolean;
+  embedded?: boolean;
+  annotated?: boolean;
+  slide?: boolean;
+  src?: string;
+  alt?: string;
+  blend?: boolean;
+}
+const { caption, wide, framed, embedded, annotated, slide, src, alt, blend } = Astro.props;
+if (!src && !Astro.slots.has('default')) throw Error('Missing media for ' + caption);
+if (src && !alt) throw Error('Missing figure alt text for ' + src);
+---
+<figure class:list={['b-figure', { 'b-figure-wide': wide, 'b-annotated': annotated, 'b-theme-slide': slide }]}>
+  {framed ? (
+    <div class="b-figure-frame">
+      {embedded && <div class="b-figure-chrome"><span></span><span></span><span></span></div>}
+      {src && <img src={src} alt={alt} class:list={{ 'b-blend': blend }} />}
+      <slot />
+    </div>
+  ) : src ? <img src={src} alt={alt} /> : <slot />}
+  <figcaption>{caption}</figcaption>
+</figure>

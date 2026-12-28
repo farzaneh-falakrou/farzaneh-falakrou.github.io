@@ -9,6 +9,7 @@ import '../styles/image-zoom.css';
 </span>
 
 <script>
+  import { duration } from '../scripts/motion';
   const hint = document.querySelector<HTMLElement>('.zoom-hint')!;
   const hide = () => hint.classList.remove('visible');
   let busy = false;
@@ -47,7 +48,8 @@ import '../styles/image-zoom.css';
       const viewer = new PhotoSwipe({
         dataSource: [{ src, width, height, alt }],
         bgOpacity: 1, zoom: false, counter: false, wheelToZoom: true,
-        showHideAnimationType: 'fade', showAnimationDuration: 170, hideAnimationDuration: 150,
+        showHideAnimationType: 'fade', showAnimationDuration: duration('viewer-in'),
+        hideAnimationDuration: duration('viewer-out'), zoomAnimationDuration: duration('zoom'),
         padding: { left: 8, right: 8, top: 52, bottom: 22 },
         tapAction: 'zoom', doubleTapAction: false,
         initialZoomLevel: level => level.fit,

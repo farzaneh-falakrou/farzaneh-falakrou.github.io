@@ -1,4 +1,5 @@
 ---
+import CaseFooter from './CaseFooter.astro';
 import Navigation from './Navigation.astro';
 import ImageZoom from './ImageZoom.astro';
 import '../styles/case-study.css';
@@ -63,6 +64,7 @@ for (const slot of Object.keys(Astro.slots)) {
     </article>
   </div>
 </section>
+<CaseFooter />
 <ImageZoom />
 
 <script>

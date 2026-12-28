@@ -87,6 +87,7 @@
 @media (max-width: 600px) {
   .case-study { --media-space: var(--media-space-small); }
 }
+.case-study .b-blend { mix-blend-mode: multiply; }
 .case-study .b-figure { margin: var(--media-space) 0; border-top: var(--rule-figure); padding-top: var(--figure-inset); }
 .case-study :is(.b-figure-frame, .b-figure-wide, .sheet-slider .swiper-slide) > img {
   width: 100%; height: auto; display: block; border-radius: var(--radius-media);

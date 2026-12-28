@@ -27,7 +27,7 @@
   -webkit-overflow-scrolling: touch; scrollbar-width: none;
 }
 .case-study .b-theme-track::-webkit-scrollbar { display: none; }
-.case-study .b-theme-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+.case-study .b-theme-track .b-theme-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
 .case-study .b-theme-dots { display: flex; justify-content: center; margin-top: var(--space-4); }
 @media (prefers-reduced-motion: reduce) {
   .case-study .b-annotated .b-pin::before { animation: none; display: none; }
@@ -57,7 +57,7 @@
 .case-study .b-pin::before {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
   background: var(--accent); opacity: 0.55; z-index: -1; pointer-events: none;
-  animation: b-pin-pulse 2.2s ease-out infinite;
+  animation: b-pin-pulse var(--duration-pin) ease-out infinite;
 }
 .case-study .b-pin.is-seen::before { animation: none; display: none; }
 .case-study .b-pin[aria-expanded="true"]::before { animation: none; display: none; }

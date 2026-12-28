@@ -1,3 +1,4 @@
+import { routes } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
 import { resolveToken } from '../../scripts/tokens.mjs';
 
@@ -41,7 +42,7 @@ async function checkAccents(page) {
   expect(report.failures).toEqual([]);
 }
 
-for (const route of ['/', '/splitsmart-case-study/', '/dino_studio_case_study/', '/homelon_case_study/', '/top_notch_case_study/']) {
+for (const route of routes) {
   test('accent text and controls ' + route, async ({ page }) => {
     await page.route(/vimeo\.com\//, route => route.abort());
     await page.goto(route);
