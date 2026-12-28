@@ -1,11 +1,11 @@
-// Published order drives cards, navigation and route coverage.
+// Published order drives cards, CAD rotation, navigation and route coverage.
 // Pair asterisks around the words to emphasize. Backdrops belong to the artwork.
 export const projects = [
   {
     slug: "splitsmart-case-study",
     summary: "How I redesigned SplitSmart to help people see what they owe across groups, track shared expenses and settle up with fewer transfers.",
     name: "*SplitSmart*",
-    plan: { order: 2, asset: "SplitSmart", layers: ["Dashboard", "Budget", "Ledger"] },
+    plan: { asset: "SplitSmart", layers: ["Dashboard", "Budget", "Ledger"] },
     year: "2026 redesign",
     tags: ["Website", "UX Research", "Fintech"],
     stats: "2 months",
@@ -20,7 +20,7 @@ export const projects = [
     slug: "dino_studio_case_study",
     summary: "How I turned a Natural History Museum dataset into Dino Studio, a single-page experience for exploring hundreds of dinosaurs by time, place and diet.",
     name: "*Dino* Studio",
-    plan: { order: 3, asset: "DinoStudio", layers: ["Taxonomy", "Timeline", "Fossils"] },
+    plan: { asset: "DinoStudio", layers: ["Taxonomy", "Timeline", "Fossils"] },
     year: "2026 redesign",
     tags: ["Web App", "Information Design", "EdTech"],
     stats: "6 weeks",
@@ -35,7 +35,7 @@ export const projects = [
     slug: "homelon_case_study",
     summary: "How I designed Homelon to help first-time homebuyers compare listings side by side, explore neighborhoods and contact agents.",
     name: "*Homelon*",
-    plan: { order: 1, asset: "Homelon", layers: ["Map", "Listings", "Compare"] },
+    plan: { asset: "Homelon", layers: ["Map", "Listings", "Compare"] },
     year: "2023",
     tags: ["Web App", "UI Design", "PropTech"],
     stats: "2 months",
@@ -50,7 +50,7 @@ export const projects = [
     slug: "top_notch_case_study",
     summary: "How I designed and tested Top-notch Beauty, a mobile app for personal beauty advice, virtual makeup try-on and shopping.",
     name: "*Top-notch* Beauty",
-    plan: { order: 4, asset: "TopNotch", layers: ["Mesh", "Booking", "Experts"] },
+    plan: { asset: "TopNotch", layers: ["Mesh", "Booking", "Experts"] },
     year: "2023",
     tags: ["Mobile App", "UX Research", "Beauty & Wellness"],
     stats: "6 months",

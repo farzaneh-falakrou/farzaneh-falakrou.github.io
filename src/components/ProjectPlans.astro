@@ -8,8 +8,8 @@ const plans = projects.flatMap(({ slug, name, plan }) => {
   if (!plan) return [];
   const svg = drawings[`../assets/plans/${plan.asset}.svg`];
   if (!svg) throw Error(`Missing plan for ${slug}`);
-  return [{ svg, slug, name: name.replaceAll('*', ''), layers: plan.layers, order: plan.order }];
-}).sort((a, b) => a.order - b.order);
+  return [{ svg, slug, name: name.replaceAll('*', ''), layers: plan.layers }];
+});
 const number = (n: number) => String(n).padStart(2, '0');
 ---
 <div class="project-plans" role="group" aria-label="Project drawings">

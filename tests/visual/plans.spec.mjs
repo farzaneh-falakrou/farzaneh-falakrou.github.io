@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { projects } from '../../src/projects.mjs';
 
-const ordered = projects.filter(p => p.plan).sort((a, b) => a.plan.order - b.plan.order);
+const ordered = projects.filter(p => p.plan);
+const planName = index => ordered[index % ordered.length].name.replaceAll('*', '');
 
 test('drawing order, links, visible guide and keyboard with reduced motion', async ({ page }) => {
   await page.goto('/');
@@ -37,20 +38,20 @@ test('animated plans fold, pause, restart and respond to motion preferences', as
   await root.scrollIntoViewIfNeeded();
   await root.hover();
   await page.clock.fastForward(8000);
-  await expect(current).toHaveAttribute('data-name', 'Homelon');
+  await expect(current).toHaveAttribute('data-name', planName(0));
   await page.mouse.move(1, 1);
   await page.clock.fastForward(8000);
-  await expect(current).toHaveAttribute('data-name', 'SplitSmart');
+  await expect(current).toHaveAttribute('data-name', planName(1));
   await expect(root.locator('.plan-ghost')).toHaveCount(3);
   await toggle.click();
   await page.mouse.move(1, 1);
   await page.clock.fastForward(8000);
-  await expect(current).toHaveAttribute('data-name', 'SplitSmart');
+  await expect(current).toHaveAttribute('data-name', planName(1));
   await toggle.click();
   await page.clock.fastForward(8000);
-  await expect(current).toHaveAttribute('data-name', 'Dino Studio');
+  await expect(current).toHaveAttribute('data-name', planName(2));
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(toggle).toBeHidden();
   await expect(root.locator('.plan-ghost')).toHaveCount(0);
-  await expect(root.locator('.plan-nav a')).toHaveText('Dino Studio ↗');
+  await expect(root.locator('.plan-nav a')).toHaveText(planName(2) + ' ↗');
 });

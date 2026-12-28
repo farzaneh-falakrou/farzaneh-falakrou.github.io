@@ -48,7 +48,11 @@ for (const [path, $] of pages) {
     assert.equal($(selector).length, 1, path + ' requires one ' + selector);
   }
   if (path === 'index.html') {
-    assert.deepEqual($('.work-cta').toArray().map(el => $(el).attr('href')), urls.slice(1));
+    const work = $('.work-cta').toArray().map(el => $(el).attr('href'));
+    assert.deepEqual(work, urls.slice(1));
+    const withPlans = new Set(projects.filter(p => p.plan).map(p => '/' + p.slug + '/'));
+    assert.deepEqual($('.product-plan').toArray().map(el => $(el).attr('href')),
+      work.filter(href => withPlans.has(href)), 'CAD rotation must follow homepage Work order');
   } else {
     for (const selector of ['.b-opening h1', '.b-cover img', '.b-hero-sub', '.b-meta', '.b-toc', '.b-article', '.zoom-hint']) {
       assert.equal($(selector).length, 1, path + ' requires one ' + selector);

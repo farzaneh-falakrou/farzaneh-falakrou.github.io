@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { projects } from '../src/projects.mjs';
 
 const slugs = new Set();
-const orders = new Set();
+let drawings = 0;
 const text = value => typeof value === 'string' && value.trim().length > 0;
 for (const project of projects) {
   const { slug, image, plan } = project;
@@ -25,9 +25,9 @@ for (const project of projects) {
   assert.ok(existsSync('public/' + slug + '/' + image), 'Missing public/' + slug + '/' + image);
 
   if (!plan) continue;
-  assert.ok(Number.isInteger(plan.order) && !orders.has(plan.order), slug + ' needs a unique integer plan order');
-  orders.add(plan.order);
+  assert.ok(!('order' in plan), slug + ' inherits drawing order from the Work list. Remove plan.order.');
+  drawings++;
   assert.ok(Array.isArray(plan.layers) && plan.layers.length === 3 && plan.layers.every(text), slug + ' needs three plan labels');
   assert.ok(existsSync('src/assets/plans/' + plan.asset + '.svg'), slug + ' is missing its drawing');
 }
-console.log('Checked ' + slugs.size + ' project entries and ' + orders.size + ' drawings.');
+console.log('Checked ' + slugs.size + ' project entries and ' + drawings + ' drawings.');

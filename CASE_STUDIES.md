@@ -31,7 +31,7 @@ Pick a unique slug such as `example-study`. Use lowercase letters, digits and hy
 
 The registry drives numbering, alternating homepage cards, the circular next-study links, routes, sitemap, social images and route-based tests. The first four cards also supply the homepage sharing image. Use paired asterisks only in name, description and teaser. Product backdrops belong here. Keep the portfolio accent and typography in the [design system](README.md#design-system).
 
-A CAD drawing is optional. Omit `plan` until the SVG is ready. To add one, see [homepage layout](README.md#homepage-layout). Choose a unique order independent of the Work list. Keep Homelon first unless deliberately changing the rotation.
+A CAD drawing is optional. Omit `plan` until the SVG is ready. To add one, see [homepage layout](README.md#homepage-layout). Drawings follow the homepage Work order automatically. Never add a separate `plan.order`.
 
 ## 2. Compose with shared parts
 
