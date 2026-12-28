@@ -24,7 +24,6 @@
   cursor: pointer; transition: background var(--duration-control), transform var(--duration-control);
 }
 #vb .b-flow-dots span.active { background: var(--accent); transform: scale(1.25); }
-#vb .b-article h2 em { font-style: italic; color: var(--accent); font-size: inherit; }
 #vb .b-article em { font-family: var(--font-emphasis); font-style: italic; font-size: var(--text-18); color: var(--ink); }
 #vb .b-table {
   margin: var(--space-28) 0; width: 100%;
@@ -120,9 +119,8 @@
 
 @media (max-width: 640px) {
   #vb .b-hero { padding: var(--space-130) var(--space-20) var(--space-40); }
-  #vb .b-hero-eyebrow { font-size: var(--text-16); margin-bottom: var(--space-16); }
+  #vb .b-hero-eyebrow { margin-bottom: var(--space-16); }
   #vb .b-hero h1 { font-size: var(--type-case-small); margin-bottom: var(--space-24); }
-  #vb .b-hero-sub { font-size: var(--text-18); }
   #vb .b-toc { display: none; }
 }
 #vb .b-flow-scroller { scrollbar-width: none; -ms-overflow-style: none; }

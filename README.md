@@ -59,8 +59,10 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 ### Changing the site
 
 - To switch a font, change its name, supported Google Fonts axes and fallback in `fonts.mjs`. Set axes to `null` for an installed font. The layout and guide share the generated CSS. Check long titles, italic emphasis and the wordmark dot after switching.
-- To change a use across the site, edit its mapping in `semantic.css`. For example, set `--font-caption` to `var(--font-body)` or `--radius-card` to `var(--radius-20)`. Check the image corners alongside the card. Responsive exceptions stay in the relevant page styles.
+- To change a use across the site, edit its mapping in `semantic.css`. For example, set `--type-caption` to `var(--text-15)` or `--radius-card` to `var(--radius-20)`. Check the image corners alongside the card. Responsive exceptions stay in the relevant page styles.
 - For site colors, display sizes, widths or motion, edit the named settings in `tokens.css`. Use opaque hex for the guide’s contrast pairs. Run `npm test` and refresh the local guide after changes.
+
+Use `--accent-display` for large headline emphasis on light surfaces and `--accent-text` for smaller orange labels. Keep `--accent` for graphics, controls and accents on dark surfaces. Case study typography shares a 700px breakpoint even where the page grids change at different widths.
 
 Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep product palettes in their own products and screenshots. Card backdrops are local to the .work-preview background rules in home.css. The guide lists website colors by role and keeps utility values in the inventory. Reuse the current arrows, numbering and image treatments in the Astro components.
 

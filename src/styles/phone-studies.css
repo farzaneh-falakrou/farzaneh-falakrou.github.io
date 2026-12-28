@@ -39,9 +39,8 @@
 #hb .phone-slider-nav:hover { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 #hb .phone-slider-nav.swiper-button-disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 #hb .phone-slider-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-20); margin-top: var(--space-4); }
-#hb .phone-slider-caption { font-size: var(--type-caption); font-style: italic; font-family: var(--font-caption); color: var(--muted); text-align: center; min-height: 18px; }
+#hb .phone-slider-caption { color: var(--muted); text-align: center; min-height: 18px; }
 #hb .b-article { overflow-x: hidden; }
-#hb .b-article h2 em { font-style: italic; color: var(--accent); }
 #hb .b-figure-body { display: flex; justify-content: center; padding: var(--space-8) 0; }
 #hb .b-figure-grid {
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-24);

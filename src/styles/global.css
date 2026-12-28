@@ -67,8 +67,8 @@ body.dark-section .brand { color: var(--bg); }
 .dock a:hover { background: var(--ink-2); color: var(--accent); }
 .dock a.active { background: var(--accent); color: var(--ink); }
 .dock-sep { width: 1px; background: var(--dock-divider); margin: var(--space-6) var(--space-4); }
-.dock-cta { background: var(--accent); color: var(--ink); font-weight: 500; }
-.dock-cta:hover { background: var(--dock-hover); color: var(--ink); }
+.dock .dock-cta { background: var(--accent); color: var(--ink); font-weight: 500; }
+.dock .dock-cta:hover { background: var(--dock-hover); color: var(--ink); }
 
 @media (max-width: 960px) {
   .dock a { padding: var(--space-8) var(--space-14); font-size: var(--text-12); }

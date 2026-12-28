@@ -1,17 +1,23 @@
 /* Change a role here to retheme its uses across pages. */
 :root {
   --font-emphasis: var(--font-heading);
-  --font-caption: var(--font-emphasis);
-  --font-meta: var(--font-emphasis);
+  --font-caption: var(--font-body);
+  --font-meta: var(--font-body);
   --font-label: var(--font-body);
 
   --type-article: var(--text-17);
   --leading-article: 1.7;
   --type-article-heading: var(--text-44);
   --type-article-heading-small: var(--text-32);
-  --type-caption: var(--text-13);
-  --type-meta: var(--text-18);
-  --type-label: var(--text-10);
+  --type-subheading: var(--text-20);
+  --type-summary: var(--text-18);
+  --type-summary-small: var(--text-16);
+  --type-caption: var(--text-14);
+  --type-meta: var(--text-16);
+  --type-meta-small: var(--text-15);
+  --type-label: var(--text-12);
+  --type-detail: var(--text-14);
+  --eyebrow: 500 var(--type-label)/1.5 var(--font-label);
 
   --case-gutter: var(--space-56);
   --card-padding: var(--space-24);

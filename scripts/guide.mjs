@@ -38,7 +38,7 @@ const list = (test, render) => [...tokens].filter(([key,v]) => test(key,v)).map(
 // Opt in by role so a utility or a project color cannot become a brand swatch.
 const palette = [
   ['bg', 'Canvas'], ['surface', 'Card surface'], ['ink', 'Text and dark sections'],
-  ['accent', 'Orange accent'], ['muted', 'Secondary text'], ['line', 'Divider'],
+  ['accent', 'Graphic accent'], ['accent-display', 'Large type'], ['accent-text', 'Small accents'], ['muted', 'Secondary text'], ['line', 'Divider'],
 ];
 const swatches = palette.map(([name, label]) => {
   const key = '--' + name;
@@ -59,7 +59,7 @@ function luminance(key) {
     return sum + [0.2126,0.7152,0.0722][i] * (x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
   },0);
 }
-const contrast = [['ink','bg'],['accent','bg'],['accent','surface'],['muted-2','surface'],['dock-label','accent'],['ink','accent']].map(([a,b]) => {
+const contrast = [['ink','bg'],['accent','bg'],['accent','surface'],['muted-2','surface'],['accent-display','bg'],['accent-text','bg'],['accent-text','surface'],['muted','surface'],['ink','accent']].map(([a,b]) => {
   const [low,high] = [luminance(a),luminance(b)].sort((x,y)=>x-y);
   const ratio = (high+.05)/(low+.05);
   return `<div><code>${a} on ${b}</code><span>${ratio.toFixed(2)}:1 · ${ratio>=4.5?'Normal text':ratio>=3?'Large text only':'Below 3:1'}</span></div>`;
@@ -72,11 +72,12 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <h1>Portfolio <em>foundations</em></h1>
 <p>Current styles from the homepage and four published studies. The components below come from the built site. Links are disabled in this reference.</p>
 <nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
-<section id="color"><h2>01 &nbsp; Website palette</h2><p>These six roles define the main palette.</p>
+<section id="color"><h2>01 &nbsp; Website palette</h2><p>Use the bright orange for graphics and dark backgrounds. On light backgrounds, use the deeper shades for headlines and small text.</p>
 <div class="grid">${swatches}</div>
 <p>Product interfaces keep their own colors. Each project card also has a background chosen for its image. Those colors stay with the project.</p>
 <details><summary>Supporting interface colors</summary><p>Additional neutrals, navigation states, form feedback and the image viewer have specific uses. Find their values in the token inventory below.</p></details></section>
 <section id="type"><h2>02 &nbsp; Typography</h2>
+<p>Article headings use ${resolveToken('--type-article-heading')} on desktop and ${resolveToken('--type-article-heading-small')} up to 700px. Use ${family('caption')} at ${resolveToken('--type-caption')} for captions and ${family('label')} at ${resolveToken('--type-label')} for labels.</p>
 <div class="type"><code>${family('heading')} · Display</code><div class="display">Selected <em>work</em></div>
 <code>${family('body')} · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
 <code>${family('wordmark')} · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
@@ -87,7 +88,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
 <div id="samples">${dock}${preview}${article}${footer}</div></section>
 <section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
-<p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. The contact dialog needs a separate keyboard focus review. The dock uses a light link color on orange because of selector specificity.</p></section>
+<p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. The contact dialog needs a separate keyboard focus review.</p></section>
 <section id="tokens"><h2>06 &nbsp; Token inventory</h2><input aria-label="Filter tokens" placeholder="Find a name or value"><div class="list">${inventory}</div></section>
 <script>
 for(const f of document.querySelectorAll('iframe')){
