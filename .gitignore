@@ -72,3 +72,7 @@ CLAUDE.md
 
 # Local-only visual reference
 /.design-guide/
+
+# Local visual comparisons
+/tests/visual/baseline/
+/test-results/

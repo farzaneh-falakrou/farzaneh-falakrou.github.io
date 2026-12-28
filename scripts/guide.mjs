@@ -1,12 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
-import postcss from 'postcss';
+import { css, tokens, resolveToken } from './tokens.mjs';
 import assert from 'node:assert/strict';
 
 const read = path => readFileSync(path, 'utf8');
-const css = read('src/styles/tokens.css');
-const tokens = new Map();
-postcss.parse(css).walkDecls(d => tokens.set(d.prop, d.value));
+const family = role => resolveToken('--font-' + role).split(',')[0].replaceAll("'", '');
 const home = load(read('dist/index.html'));
 const study = load(read('dist/splitsmart-case-study/index.html'));
 const sample = ($, selector) => {
@@ -46,7 +44,7 @@ const swatches = palette.map(([name, label]) => {
   const key = '--' + name;
   assert(tokens.has(key), 'Missing palette token ' + key);
   return `<div><div class="color" style="background:var(${key})"></div>
-    <strong>${label}</strong><br><code>${key}</code><br>${tokens.get(key)}</div>`;
+    <strong>${label}</strong><br><code>${key}</code><br>${resolveToken(key)}</div>`;
 }).join('');
 const spacing = list(k => k.startsWith('--space-'), (k,v) =>
   `<div><code>${k}</code><div class="measure" style="width:var(${k})"></div></div>`);
@@ -54,7 +52,7 @@ const corners = list(k => k.startsWith('--radius-'), (k,v) =>
   `<div><div class="corner" style="border-radius:var(${k})"></div><code>${k}</code></div>`);
 const inventory = list(() => true, (k,v) => `<div><code>${k}</code><span>${v}</span></div>`);
 function luminance(key) {
-  let hex = tokens.get('--' + key).slice(1);
+  let hex = resolveToken('--' + key).slice(1);
   if (hex.length === 3) hex = hex.replace(/./g,'$&$&');
   return hex.match(/../g).reduce((sum, pair, i) => {
     const x = parseInt(pair,16)/255;
@@ -74,15 +72,15 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <h1>Portfolio <em>foundations</em></h1>
 <p>Current styles from the homepage and four published studies. The components below come from the built site. Links are disabled in this reference.</p>
 <nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
-<section id="color"><h2>01 &nbsp; Website palette</h2><p>The portfolio uses warm neutrals and orange. These six roles define the main palette.</p>
+<section id="color"><h2>01 &nbsp; Website palette</h2><p>These six roles define the main palette.</p>
 <div class="grid">${swatches}</div>
 <p>Product interfaces keep their own colors. Each project card also has a background chosen for its image. Those colors stay with the project.</p>
 <details><summary>Supporting interface colors</summary><p>Additional neutrals, navigation states, form feedback and the image viewer have specific uses. Find their values in the token inventory below.</p></details></section>
 <section id="type"><h2>02 &nbsp; Typography</h2>
-<div class="type"><code>Instrument Serif · Display</code><div class="display">Selected <em>work</em></div>
-<code>Inter · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
-<code>Poppins · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
-<section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a 24px radius and its image uses 16px. Both existing pill radii are retained.</p>
+<div class="type"><code>${family('heading')} · Display</code><div class="display">Selected <em>work</em></div>
+<code>${family('body')} · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
+<code>${family('wordmark')} · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
+<section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a ${resolveToken('--radius-card')} radius and its image uses ${resolveToken('--radius-preview')}. Both existing pill radii are retained.</p>
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
 <section id="components"><h2>04 &nbsp; Components in context</h2>
 <p>SplitSmart stacks its article at 760px and hides the contents at 640px. Other studies use 1100px and 700px. The homepage cards stack at 900px.</p>

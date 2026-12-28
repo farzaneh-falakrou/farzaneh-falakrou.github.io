@@ -1,17 +1,12 @@
+import { sheets, tokens } from './tokens.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import postcss from 'postcss';
 
 const dir = 'src/styles/';
 const parse = name => postcss.parse(readFileSync(dir + name, 'utf8'), { from: dir + name });
-const tokens = new Map();
 const errors = [];
-parse('tokens.css').walkDecls(({ prop, value }) => {
-  if (prop.startsWith('--preview-')) errors.push('Keep project backgrounds on .work-preview');
-  if (tokens.has(prop)) errors.push('Duplicate token ' + prop);
-  tokens.set(prop, value);
-});
 
-for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && n !== 'tokens.css')) {
+for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && !sheets.includes(n))) {
   const sheet = parse(name);
   sheet.walkDecls(decl => {
     const { prop, value } = decl;

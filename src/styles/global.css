@@ -1,9 +1,10 @@
 @import './tokens.css';
+@import './semantic.css';
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; }
 body {
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   background: var(--bg);
   color: var(--ink);
   min-height: 100vh;
@@ -15,7 +16,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .brand {
   position: absolute; top: 40px; left: 80px; z-index: 60;
   display: inline-block;
-  font-family: var(--font-display); font-weight: 600; font-size: var(--text-28);
+  font-family: var(--font-wordmark); font-weight: 600; font-size: var(--text-28);
   letter-spacing: -0.02em; line-height: 1;
   color: var(--ink); text-decoration: none;
   transition: color var(--duration-dock);
@@ -27,7 +28,7 @@ body.dark-section .brand { color: var(--bg); }
 /* Accent dot: rests as a full stop after the final "h", and on hover rolls
    left along the baseline to sit in front of the "f". Rest position and the
    roll distance are measured in JS (see "Brand dot placement") because both
-   depend on Poppins' metrics at the current font-size. */
+   depend on the wordmark font metrics at the current font-size. */
 .brand-dot {
   position: absolute; top: 0; left: 0;
   width: 0.2em; height: 0.2em;

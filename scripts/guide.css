@@ -1,10 +1,10 @@
 * { box-sizing: border-box }
-body { margin:auto; max-width:1420px; padding:0 5vw 10vh; background:var(--bg); color:var(--ink); font:15px/1.55 var(--font-sans) }
+body { margin:auto; max-width:1420px; padding:0 5vw 10vh; background:var(--bg); color:var(--ink); font:15px/1.55 var(--font-body) }
 header,nav,#widths { display:flex; align-items:center; flex-wrap:wrap; gap:1.2em; padding:22px 0 }
 header { justify-content:space-between; border-bottom:1px solid var(--ink) }
-b { font:600 26px var(--font-display); letter-spacing:-.04em }
+b { font:600 var(--text-28) var(--font-wordmark); letter-spacing:-.04em }
 i,em { color:var(--accent) }
-h1,h2,.display { font:400 clamp(50px,8vw,116px)/1 var(--font-serif); letter-spacing:-.035em; margin:55px 0 24px }
+h1,h2,.display { font:400 clamp(50px,8vw,116px)/1 var(--font-heading); letter-spacing:-.035em; margin:55px 0 24px }
 h2 { font-size:clamp(35px,4vw,60px); margin:0 0 20px }
 p { max-width:65ch; margin:1em 0; color:var(--ink-2) }
 nav { font-size:14px }
@@ -18,7 +18,7 @@ summary { cursor:pointer; font-weight:500 }
 .measure { background:var(--accent); height:8px; margin-top:6px }
 .type { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:28px; margin-top:32px }
 .display { font-size:var(--type-section); margin:0 }
-.copy { font-size:var(--text-17); line-height:1.7; margin:0 }
+.copy { font-size:var(--type-article); line-height:var(--leading-article); margin:0 }
 .list>div:not([hidden]) { display:flex; justify-content:space-between; border-bottom:1px solid var(--line); gap:1em; padding:10px 0; flex-wrap:wrap; align-items:center }
 button,input { font:inherit; font-size:14px; color:inherit; border:1px solid var(--line-2); padding:10px 16px; border-radius:100px; background:var(--surface) }
 button { cursor:pointer }

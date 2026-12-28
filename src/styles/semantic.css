@@ -1,0 +1,21 @@
+/* Change a role here to retheme its uses across pages. */
+:root {
+  --font-emphasis: var(--font-heading);
+  --font-caption: var(--font-emphasis);
+  --font-meta: var(--font-emphasis);
+  --font-label: var(--font-body);
+
+  --type-article: var(--text-17);
+  --leading-article: 1.7;
+  --type-article-heading: var(--text-44);
+  --type-article-heading-small: var(--text-32);
+  --type-caption: var(--text-13);
+  --type-meta: var(--text-18);
+  --type-label: var(--text-10);
+
+  --case-gutter: var(--space-56);
+  --card-padding: var(--space-24);
+  --card-gap: var(--space-32);
+  --radius-card: var(--radius-24);
+  --radius-preview: var(--radius-16);
+}
