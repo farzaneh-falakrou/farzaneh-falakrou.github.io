@@ -38,6 +38,9 @@ function frame($, title, body) {
 const hero = frame(home, "Homepage project drawings", sample(home,".hero"));
 const homeFooter = frame(home, 'Homepage footer', sample(home,'.footer'));
 const preview = frame(home, 'Homepage project card', sample(home,'.work-card'));
+const moreWork = home('.work-more').length
+  ? frame(home, 'More projects disclosure', sample(home, '.work-more'))
+  : '';
 const article = frame(study, 'Case study opening and article', `<div class="case-study case-study--serif-emphasis">
   ${sample(study,'.b-opening','/splitsmart-case-study/')}${sample(study,'.b-meta')}
   <article class="b-article">${sample(study,'.b-article section')}</article></div>`);
@@ -104,7 +107,7 @@ ${fonts}
 <p>Contents moves from the sidebar to the dock at 1100px. The homepage introduction and About section stack at 900px. Project cards use compact columns from 760px through 960px and stack below 760px.</p>
 <p>Research cards, stories and notes share ${resolveToken('--panel-padding')} padding, reduced to ${resolveToken('--panel-padding-small')} at 700px and below. Keep result values short. Use a portrait and name for personas and a number for stories. Grouped quotes use ${resolveToken('--type-quote-group')} type.</p>
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
-<div id="samples">${dock}${hero}${preview}${homeFooter}${article}${evidence}${cards}${footer}</div></section>
+<div id="samples">${dock}${hero}${preview}${moreWork}${homeFooter}${article}${evidence}${cards}${footer}</div></section>
 <section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
 <p>The hero rotates every ${resolveToken('--duration-plan-cycle')}. Each fold takes ${resolveToken('--duration-plan')}. The static example below uses the first drawing from the project registry. Test pause, arrow keys and all project links on the homepage. Reduced motion disables folding and autoplay.</p>
 <p>Gallery transitions take ${resolveToken('--duration-gallery')}. The viewer opens in ${resolveToken('--duration-viewer-in')} and closes in ${resolveToken('--duration-viewer-out')}. Edit the duration tokens to change these across all projects.</p>
@@ -116,7 +119,7 @@ for(const f of document.querySelectorAll('iframe')){
    const doc=f.contentDocument, target=doc?.getElementById('demo')
    if(!target||target.dataset.ready)return
    target.dataset.ready='true'
-   doc.addEventListener('click',e=>e.preventDefault())
+   doc.addEventListener('click',e=>{ if (!e.target.closest('.work-more summary')) e.preventDefault() })
    const dot=doc.querySelector('.brand-dot')
    const update=()=>{
      f.style.height=Math.ceil(target.getBoundingClientRect().height)+'px'

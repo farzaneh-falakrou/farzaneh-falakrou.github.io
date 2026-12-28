@@ -29,6 +29,8 @@ Pick a unique slug such as `example-study`. Use lowercase letters, digits and hy
 },
 ```
 
+Place a project in the first three slots to feature it. Later entries appear under “Show more projects” and stay in the CAD rotation if they have drawings. The cutoff is `featuredCount` in the registry.
+
 The registry drives numbering, alternating homepage cards, the circular next-study links, routes, sitemap, social images and route-based tests. The first four cards also supply the homepage sharing image. Use paired asterisks only in name, description and teaser. Product backdrops belong here. Keep the portfolio accent and typography in the [design system](README.md#design-system).
 
 A CAD drawing is optional. Omit `plan` until the SVG is ready. To add one, see [homepage layout](README.md#homepage-layout). Drawings follow the homepage Work order automatically. Never add a separate `plan.order`.

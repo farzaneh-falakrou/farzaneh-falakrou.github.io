@@ -6,7 +6,7 @@ interface Props { project: typeof projects[number]; number: number }
 const { project, number } = Astro.props;
 const { slug, year, tags, stats, image, alt, backdrop, scale } = project;
 ---
-<article class="work-card">
+<article class:list={["work-card", { "work-card--reverse": number % 2 === 0 }]}>
   <div class="work-preview" data-project={slug} style={{ background: backdrop }}>
     <img src={`/${slug}/${image}`} alt={alt} style={scale === 1 ? undefined : { transform: `scale(${scale})` }} />
   </div>

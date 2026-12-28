@@ -1,6 +1,6 @@
 import { resolveToken } from '../../scripts/tokens.mjs';
 import { theme } from '../../src/styles/theme.mjs';
-import { slugs } from '../../src/projects.mjs';
+import { featuredCount, slugs } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -24,8 +24,30 @@ test('each contact link opens a keyboard-accessible dialog', async ({ page }) =>
   }
 });
 
+test('Work disclosure reveals full-size cards in project order', async ({ page }) => {
+  await page.goto('/');
+  const summary = page.locator('.work-more summary');
+  const visible = page.locator('.work-card:visible');
+  await expect(visible).toHaveCount(Math.min(featuredCount, slugs.length));
+  if (slugs.length <= featuredCount) return expect(summary).toHaveCount(0);
+
+  await expect(summary).toHaveAccessibleName('Show more projects');
+  await summary.press('Enter');
+  await expect(summary).toHaveAccessibleName('Show fewer projects');
+  await expect(visible).toHaveCount(slugs.length);
+  const widths = await visible.evaluateAll(cards => cards.map(card => card.offsetWidth));
+  expect(new Set(widths).size).toBe(1);
+  await page.keyboard.press('Tab');
+  await expect(visible.nth(featuredCount).locator('.work-cta')).toBeFocused();
+  await summary.press('Space');
+  await expect(visible).toHaveCount(featuredCount);
+  await summary.click({ position: { x: 5, y: 25 } });
+  await expect(visible).toHaveCount(slugs.length);
+});
+
 test('stacked cards align and the homepage keeps its reading width', async ({ page }) => {
   await page.goto('/');
+  if (slugs.length > featuredCount) await page.locator('.work-more summary').click();
   for (const width of [320, 390, 640, 641, 759, 760, 768, 820, 900]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(page.locator('#dock a[href="#about"]')).toBeVisible();
@@ -72,6 +94,7 @@ test('SplitSmart flow diagrams fit and can be selected by keyboard', async ({ pa
 test('compact cards and About adapt across tablet boundaries', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);
+  if (slugs.length > featuredCount) await page.locator('.work-more summary').click();
   for (const width of [760, 768, 820, 900, 901, 960, 961]) {
     await page.setViewportSize({ width, height: 900 });
     const cards = await page.locator('.work-card').evaluateAll(nodes => nodes.map(card => ({

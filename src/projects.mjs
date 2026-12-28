@@ -1,5 +1,6 @@
 // Published order drives cards, CAD rotation, navigation and route coverage.
 // Pair asterisks around the words to emphasize. Backdrops belong to the artwork.
+export const featuredCount = 3;
 export const projects = [
   {
     slug: "splitsmart-case-study",
