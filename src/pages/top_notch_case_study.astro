@@ -1,22 +1,41 @@
 ---
 import ResearchCard from '../components/ResearchCard.astro';
 import StoryCard from '../components/StoryCard.astro';
-import ImageZoom from '../components/ImageZoom.astro';
+import CaseStudy from '../components/CaseStudy.astro';
 import CaseOpening from '../components/CaseOpening.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
 import '../styles/top.css';
+
+const metadata = {
+  Role: "Research & UX/UI",
+  Team: "Solo",
+  Timeline: "6 months · 2023",
+  Type: "Mobile app",
+  Client: "CareerFoundry",
+};
+const sections = {
+  "hb-problem": "The problem",
+  "hb-hypothesis": "Hypothesis",
+  "hb-process": "Design process",
+  "hb-competition": "Competitive analysis",
+  "hb-interviews": "User interviews",
+  "hb-personas": "Personas & journeys",
+  "hb-flows": "User flows",
+  "hb-sitemap": "Sitemap",
+  "hb-wireframes": "Wireframes",
+  "hb-testing": "Usability testing",
+  "hb-ui": "Style guide & UI",
+  "hb-gaps": "Retrospective",
+  "hb-conclusion": "Conclusion",
+};
 ---
 
 <Layout title="Top-notch Beauty — Case Study">
   <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devices.css@0.2.0/dist/devices.min.css">
   <link slot="head" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-<section id="hb">
-
-  <Navigation />
-
-  <CaseOpening
+<CaseStudy id="hb" metadata={metadata} sections={sections} reflection="hb-conclusion">
+  <CaseOpening slot="opening"
     eyebrow="Case study · Top-notch Beauty · 2023"
     cover="visuals/topnotch-cover.png"
     alt="Five Top-notch Beauty screens: home with expert categories, find an expert, virtual makeup try-on, an expert profile, and a chat with a makeup artist"
@@ -25,360 +44,313 @@ import '../styles/top.css';
     Top-notch Beauty is a mobile app that connects people with makeup artists and dermatologists for advice that fits their own skin and hair, and lets them try products on virtually before they buy.
   </CaseOpening>
 
-  <section class="b-meta">
-    <div><div class="b-meta-label">Role</div><div class="b-meta-value">Research &amp; UX/UI</div></div>
-    <div><div class="b-meta-label">Team</div><div class="b-meta-value">Solo</div></div>
-    <div><div class="b-meta-label">Timeline</div><div class="b-meta-value">6 months · 2023</div></div>
-    <div><div class="b-meta-label">Type</div><div class="b-meta-value">Mobile app</div></div>
-    <div><div class="b-meta-label">Client</div><div class="b-meta-value">CareerFoundry</div></div>
-  </section>
+  <Fragment slot="hb-problem">
+    <h2>Trustworthy beauty advice is hard to <em>find</em>.</h2>
+    <p>Finding trustworthy advice about beauty products online is difficult and slow, especially when people want solutions that match their own skin or hair type. They also want to see how a product will look on them before they buy it.</p>
+    <p>The information out there is scattered across sites and full of contradictions. Brands promote their own products on their own platforms, and celebrity endorsements muddy things further. Getting unbiased, personal advice takes a lot of time and effort.</p>
+    <p>That leaves a gap in the market: there's no central place to get personalised guidance from experts like makeup artists, dermatologists and beauty influencers, and few ways to consult them directly.</p>
+  </Fragment>
 
-  <div class="b-body">
-    <aside class="b-toc">
-      <div class="b-toc-label">Contents</div>
-      <ol class="b-toc-list">
-        <li class="active"><a href="#hb-problem"><span class="num">01</span> The problem</a></li>
-        <li><a href="#hb-hypothesis"><span class="num">02</span> Hypothesis</a></li>
-        <li><a href="#hb-process"><span class="num">03</span> Design process</a></li>
-        <li><a href="#hb-competition"><span class="num">04</span> Competitive analysis</a></li>
-        <li><a href="#hb-interviews"><span class="num">05</span> User interviews</a></li>
-        <li><a href="#hb-personas"><span class="num">06</span> Personas &amp; journeys</a></li>
-        <li><a href="#hb-flows"><span class="num">07</span> User flows</a></li>
-        <li><a href="#hb-sitemap"><span class="num">08</span> Sitemap</a></li>
-        <li><a href="#hb-wireframes"><span class="num">09</span> Wireframes</a></li>
-        <li><a href="#hb-testing"><span class="num">10</span> Usability testing</a></li>
-        <li><a href="#hb-ui"><span class="num">11</span> Style guide &amp; UI</a></li>
-        <li><a href="#hb-gaps"><span class="num">12</span> Retrospective</a></li>
-        <li><a href="#hb-conclusion"><span class="num">13</span> Conclusion</a></li>
-      </ol>
-    </aside>
+  <Fragment slot="hb-hypothesis">
+    <h2>One place for <em>unbiased</em>, personal advice.</h2>
+    <p>I hypothesised that a central platform offering unbiased advice on beauty products, tailored to each person's skin and hair type, would help people make informed decisions more efficiently. A curated, personal approach should give them a more reliable way to evaluate products, and <strong>more confidence in what they buy</strong>.</p>
+  </Fragment>
 
-    <article class="b-article">
+  <Fragment slot="hb-process">
+    <p>The project followed the full design process, from research through definition and ideation to prototyping and two rounds of testing, with iteration between each step.</p>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/design_process_01.png" alt="Design process diagram: research, define, ideate, prototype, test">
+      <figcaption>The design process, start to finish.</figcaption>
+    </figure>
+  </Fragment>
 
-      <section>
-        <div class="b-section-mark" id="hb-problem"><span class="num">01</span><span class="label">The problem</span></div>
-        <h2>Trustworthy beauty advice is hard to <em>find</em>.</h2>
-        <p>Finding trustworthy advice about beauty products online is difficult and slow, especially when people want solutions that match their own skin or hair type. They also want to see how a product will look on them before they buy it.</p>
-        <p>The information out there is scattered across sites and full of contradictions. Brands promote their own products on their own platforms, and celebrity endorsements muddy things further. Getting unbiased, personal advice takes a lot of time and effort.</p>
-        <p>That leaves a gap in the market: there's no central place to get personalised guidance from experts like makeup artists, dermatologists and beauty influencers, and few ways to consult them directly.</p>
-      </section>
+  <Fragment slot="hb-competition">
+    <p>The main competitors were Sephora and Intro: Talk with experts. Sephora is the strongest rival: it has a large chat community that gives beauty advice, free consultations with beauty coaches on its website, and a try-on feature for its own brand's products, though that is only available in Singapore.</p>
+    <div class="b-gaps b-gaps--3">
+      <ResearchCard title="Competition">
+        Two groups: Sephora and other makeup platforms selling online, and apps like Intro and Doctolib where people book consultations with experts.
+      </ResearchCard>
+      <ResearchCard title="Risks">
+        Celebrities endorse Intro, and Sephora gives beauty advice for free. Virtual try-on, AI skin analysis, at-home devices and DNA-based skincare like Allél reduce the need for human experts.
+      </ResearchCard>
+      <ResearchCard title="Opportunities">
+        Intro has beauty advisors but is expensive and Apple-only. Free advice on makeup sites covers only their own products, so it isn't seen as unbiased.
+      </ResearchCard>
+    </div>
+  </Fragment>
 
-      <section>
-        <div class="b-section-mark" id="hb-hypothesis"><span class="num">02</span><span class="label">Hypothesis</span></div>
-        <h2>One place for <em>unbiased</em>, personal advice.</h2>
-        <p>I hypothesised that a central platform offering unbiased advice on beauty products, tailored to each person's skin and hair type, would help people make informed decisions more efficiently. A curated, personal approach should give them a more reliable way to evaluate products, and <strong>more confidence in what they buy</strong>.</p>
-      </section>
+  <Fragment slot="hb-interviews">
+    <p>From online comments and the competitor research, I defined the target audience as people aged 18 to 45, mostly middle class. They want expert-approved products, value honesty over influencer ads, and are too busy to get advice in person. I interviewed 6 people aged 25–45, full-time employees or students, who matched that profile.</p>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/insights_01.png" alt="Key insights from the user interviews">
+      <figcaption>Key insights from the interviews.</figcaption>
+    </figure>
+    <blockquote class="b-quote">“Product reviews are often based on one person's characteristics and might not match with my skin or hair color.”</blockquote>
+  </Fragment>
 
-      <section>
-        <div class="b-section-mark" id="hb-process"><span class="num">03</span><span class="label">Design process</span></div>
-        <p>The project followed the full design process, from research through definition and ideation to prototyping and two rounds of testing, with iteration between each step.</p>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/design_process_01.png" alt="Design process diagram: research, define, ideate, prototype, test">
-          <figcaption>The design process, start to finish.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-competition"><span class="num">04</span><span class="label">Competitive analysis</span></div>
-        <p>The main competitors were Sephora and Intro: Talk with experts. Sephora is the strongest rival: it has a large chat community that gives beauty advice, free consultations with beauty coaches on its website, and a try-on feature for its own brand's products, though that is only available in Singapore.</p>
-        <div class="b-gaps b-gaps--3">
-          <ResearchCard title="Competition">
-            Two groups: Sephora and other makeup platforms selling online, and apps like Intro and Doctolib where people book consultations with experts.
-          </ResearchCard>
-          <ResearchCard title="Risks">
-            Celebrities endorse Intro, and Sephora gives beauty advice for free. Virtual try-on, AI skin analysis, at-home devices and DNA-based skincare like Allél reduce the need for human experts.
-          </ResearchCard>
-          <ResearchCard title="Opportunities">
-            Intro has beauty advisors but is expensive and Apple-only. Free advice on makeup sites covers only their own products, so it isn't seen as unbiased.
-          </ResearchCard>
+  <Fragment slot="hb-personas">
+    <h2>Two people, two <em>different</em> needs.</h2>
+    <p>The interview results pointed to two distinct personas:</p>
+    <div class="b-stories">
+      <StoryCard name="Jessica" description="Sustainable skincare advocate" portrait="visuals/jessica-avatar.jpg">
+        Values dermatologist-recommended, <strong>science-based products</strong> and wants to understand the ingredients in what she uses.
+      </StoryCard>
+      <StoryCard name="Amalia" description="Budget-conscious makeup seeker" portrait="visuals/amalia-avatar.jpg">
+        Wants to experiment with new makeup styles, needs <strong>guidance on application</strong>, and wants to <strong>see products on her face</strong> before buying.
+      </StoryCard>
+    </div>
+    <p>For each of them I wrote a full persona: background, goals and frustrations.</p>
+    <div class="sheet-slider" data-sheet-slider>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" data-caption="Persona: Amalia."><img src="visuals/amalia_02.png?v=2" alt="Persona sheet for Amalia, budget-conscious makeup seeker"></div>
+          <div class="swiper-slide" data-caption="Persona: Jessica."><img src="visuals/jessica_02.png?v=2" alt="Persona sheet for Jessica, sustainable skincare advocate"></div>
         </div>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-interviews"><span class="num">05</span><span class="label">User interviews</span></div>
-        <p>From online comments and the competitor research, I defined the target audience as people aged 18 to 45, mostly middle class. They want expert-approved products, value honesty over influencer ads, and are too busy to get advice in person. I interviewed 6 people aged 25–45, full-time employees or students, who matched that profile.</p>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/insights_01.png" alt="Key insights from the user interviews">
-          <figcaption>Key insights from the interviews.</figcaption>
-        </figure>
-        <blockquote class="b-quote">“Product reviews are often based on one person's characteristics and might not match with my skin or hair color.”</blockquote>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-personas"><span class="num">06</span><span class="label">Personas &amp; journeys</span></div>
-        <h2>Two people, two <em>different</em> needs.</h2>
-        <p>The interview results pointed to two distinct personas:</p>
-        <div class="b-stories">
-          <StoryCard name="Jessica" description="Sustainable skincare advocate" portrait="visuals/jessica-avatar.jpg">
-            Values dermatologist-recommended, <strong>science-based products</strong> and wants to understand the ingredients in what she uses.
-          </StoryCard>
-          <StoryCard name="Amalia" description="Budget-conscious makeup seeker" portrait="visuals/amalia-avatar.jpg">
-            Wants to experiment with new makeup styles, needs <strong>guidance on application</strong>, and wants to <strong>see products on her face</strong> before buying.
-          </StoryCard>
+      </div>
+      <div class="phone-slider-controls">
+        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
+      </div>
+      <p class="phone-slider-caption" data-slider-caption>Persona: Amalia.</p>
+    </div>
+    <h3>User journeys</h3>
+    <p>I mapped a user journey for each persona to understand the users' perspective and behaviour: what shapes their decisions, how they feel at each step, and where they struggle, get frustrated or drop off. Pinpointing those moments showed me what to improve and what to keep.</p>
+    <div class="sheet-slider" data-sheet-slider>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" data-caption="Amalia's journey, with the pain points marked."><img src="visuals/amalia_03.png?v=2" alt="User journey map for Amalia showing steps, thoughts, emotions and opportunities"></div>
+          <div class="swiper-slide" data-caption="Jessica's journey, with the pain points marked."><img src="visuals/jessica_03.png?v=2" alt="User journey map for Jessica showing steps, thoughts, emotions and opportunities"></div>
         </div>
-        <p>For each of them I wrote a full persona: background, goals and frustrations.</p>
-        <div class="sheet-slider" data-sheet-slider>
-          <div class="swiper">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide" data-caption="Persona: Amalia."><img src="visuals/amalia_02.png?v=2" alt="Persona sheet for Amalia, budget-conscious makeup seeker"></div>
-              <div class="swiper-slide" data-caption="Persona: Jessica."><img src="visuals/jessica_02.png?v=2" alt="Persona sheet for Jessica, sustainable skincare advocate"></div>
-            </div>
-          </div>
-          <div class="phone-slider-controls">
-            <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
-            <div class="swiper-pagination"></div>
-            <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
-          </div>
-          <p class="phone-slider-caption" data-slider-caption>Persona: Amalia.</p>
+      </div>
+      <div class="phone-slider-controls">
+        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
+      </div>
+      <p class="phone-slider-caption" data-slider-caption>Amalia's journey, with the pain points marked.</p>
+    </div>
+  </Fragment>
+
+  <Fragment slot="hb-flows">
+    <p>With Amalia and Jessica in mind, I mapped how each of them would use the app, step by step.</p>
+    <h3 data-slider-title>Amalia: try makeup on virtually</h3>
+    <p data-slider-text><strong>Objective:</strong> Amalia wants to try makeup before buying it, to make sure the colours match her skin. <strong>Success:</strong> she can try products virtually and save the ones she likes.</p>
+    <div class="sheet-slider" data-sheet-slider data-auto-height>
+      <div class="swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide" data-caption="Open try-on → camera or photo → category → colour → save or share." data-title="Amalia: try makeup on virtually" data-text="&lt;strong&gt;Objective:&lt;/strong&gt; Amalia wants to try makeup before buying it, to make sure the colours match her skin. &lt;strong&gt;Success:&lt;/strong&gt; she can try products virtually and save the ones she likes."><img src="visuals/userflow_amalia_01.svg" alt="User flow for Amalia: open Virtual Makeup, turn on camera or upload a picture, choose category, adjust colour, save or share the look"></div>
+          <div class="swiper-slide" data-caption="Create an account → log in → find an expert → pay → connect." data-title="Jessica: talk to a dermatologist" data-text="&lt;strong&gt;Objective:&lt;/strong&gt; Jessica wants advice on organic products from a dermatologist, so the products she adds to her routine won&#x27;t harm her skin. &lt;strong&gt;Success:&lt;/strong&gt; she can talk to a dermatologist and get personal advice."><img src="visuals/userflow_jessica_01.svg" alt="User flow for Jessica: create an account, log in, search for an expert, pay for the session, connect with the expert"></div>
         </div>
-        <h3>User journeys</h3>
-        <p>I mapped a user journey for each persona to understand the users' perspective and behaviour: what shapes their decisions, how they feel at each step, and where they struggle, get frustrated or drop off. Pinpointing those moments showed me what to improve and what to keep.</p>
-        <div class="sheet-slider" data-sheet-slider>
-          <div class="swiper">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide" data-caption="Amalia's journey, with the pain points marked."><img src="visuals/amalia_03.png?v=2" alt="User journey map for Amalia showing steps, thoughts, emotions and opportunities"></div>
-              <div class="swiper-slide" data-caption="Jessica's journey, with the pain points marked."><img src="visuals/jessica_03.png?v=2" alt="User journey map for Jessica showing steps, thoughts, emotions and opportunities"></div>
-            </div>
+      </div>
+      <div class="phone-slider-controls">
+        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
+      </div>
+      <p class="phone-slider-caption" data-slider-caption>Open try-on → camera or photo → category → colour → save or share.</p>
+    </div>
+  </Fragment>
+
+  <Fragment slot="hb-sitemap">
+    <p>To build the sitemap, I ran an open card sort with five users and 20 terms. An open sort let people group the terms the way they think about them, so the structure follows their mental models rather than mine.</p>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/similarity.png" alt="Card sort similarity matrix">
+      <figcaption>Card sort similarity matrix.</figcaption>
+    </figure>
+    <p>The matrix shows how often participants put two cards in the same group. Clear groups emerged, like makeup products and experts, and they became the sections of the sitemap. A few cards, such as favourite product, blogger and mission, had no clear place: participants put them in different groups, so I placed them where most people expected them.</p>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/sitemap_01.svg" alt="Top-notch Beauty sitemap">
+      <figcaption>The resulting sitemap.</figcaption>
+    </figure>
+  </Fragment>
+
+  <Fragment slot="hb-wireframes">
+    <h2>From paper to <em>pixels</em>.</h2>
+    <p>I started by sketching on paper to explore many concepts quickly. Basic wireframes then kept the focus on the main features and how they work, which came out of the competitor analysis and user research. Following the sitemap and user flows, I set the layout first and only then added colour, images and buttons.</p>
+    <h3>Home screen evolution</h3>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/home_screen_evo.png" alt="Home screen evolving from sketch to low-fidelity, mid-fidelity and high-fidelity">
+      <figcaption>Home screen, sketch to high fidelity.</figcaption>
+    </figure>
+    <h3>Expert screen evolution</h3>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/expert_screen_evo.png" alt="Expert profile screen evolving from sketch to high fidelity">
+      <figcaption>Expert screen, sketch to high fidelity.</figcaption>
+    </figure>
+    <h3>Try-on screen evolution</h3>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/tryon_screen_evo.png" alt="Virtual try-on screen evolving from sketch to high fidelity">
+      <figcaption>Try-on screen, sketch to high fidelity.</figcaption>
+    </figure>
+  </Fragment>
+
+  <Fragment slot="hb-testing">
+    <h2>Tested <em>twice</em>, fixed what mattered.</h2>
+    <p>I ran two rounds of usability tests. Both aimed to measure how easily first-time users learn the app, whether they understand its main functions, how quickly they complete the most common tasks, and how satisfied they are overall.</p>
+    <div class="b-gaps">
+      <ResearchCard title="Mid-fidelity test" marker="01">
+        Moderated, in person and remote. 6 participants aged 25–45, all with online booking experience, 2 who had used consultation apps.
+      </ResearchCard>
+      <ResearchCard title="High-fidelity test" marker="02">
+        Unmoderated, remote. 5 participants aged 25–45, recruited through the CareerFoundry Slack channel.
+      </ResearchCard>
+    </div>
+    <p>I turned the interview notes into affinity maps to find patterns in observations, errors, and positive and negative quotes. These fed a rainbow spreadsheet, where I rated each issue on Jakob Nielsen's severity scale. That surfaced the biggest problems and told me which fixes to prioritise.</p>
+    <figure class="b-figure">
+      <img class="b-img-key" src="visuals/affinity_participants.png?v=2" alt="Six sticky notes, one per test participant, with name, age, gender and job">
+      <figcaption>The six participants. Each has a colour, which marks their notes on the affinity map.</figcaption>
+    </figure>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/affinity_map.png" alt="Affinity map grouping observations, errors, positive and negative quotes">
+      <figcaption>Affinity map from the test sessions.</figcaption>
+    </figure>
+    <h3>Mid-fi findings</h3>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/midfi_nav_buttons.png" alt="Before and after: unclear navigation icons replaced with clearer icons and labels">
+      <figcaption>Navigation icons were unclear, so I redrew them and added labels.</figcaption>
+    </figure>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/midfi_nav_calendar.png" alt="Before and after change to the booking calendar">
+      <figcaption>Booking calendar, before and after.</figcaption>
+    </figure>
+    <h3>Hi-fi findings</h3>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/hifi_nav_field.png" alt="Before and after change to a navigation field">
+      <figcaption>Navigation field, before and after.</figcaption>
+    </figure>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/hifi_nav_tryon.png" alt="Before and after change to the try-on screen">
+      <figcaption>Try-on screen, before and after.</figcaption>
+    </figure>
+  </Fragment>
+
+  <Fragment slot="hb-ui">
+    <h3>Style guide</h3>
+    <figure class="b-figure b-figure-wide">
+      <img src="visuals/style_guide_01.png" alt="Top-notch Beauty style guide: colours, typography, icons and components">
+      <figcaption>Colours, type, icons and components.</figcaption>
+    </figure>
+    <h3>Final mockups</h3>
+    <p>The final screens, grouped by flow. Swipe or use the arrows to move through each one.</p>
+    <h4 class="b-flow-title">Onboarding &amp; sign-in</h4>
+    <p>Three onboarding screens introduce the app's core features, finding an expert, video calls and virtual try-on, before the user signs in.</p>
+    <div class="phone-slider" data-phone-slider>
+      <div class="phone-coverflow-wrap">
+        <div class="swiper phone-coverflow">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-experts.jpg" alt="Onboarding screen: find an expert" data-caption="Onboarding: find beauty experts."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-video.jpg" alt="Onboarding screen: video call" data-caption="Onboarding: get advice through a video call."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-tryon.jpg" alt="Onboarding screen: try on makeup" data-caption="Onboarding: try makeup on virtually."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/login.jpg" alt="Login screen with email, password and social sign-in" data-caption="Sign in."></div>
           </div>
-          <div class="phone-slider-controls">
-            <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
-            <div class="swiper-pagination"></div>
-            <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
-          </div>
-          <p class="phone-slider-caption" data-slider-caption>Amalia's journey, with the pain points marked.</p>
         </div>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-flows"><span class="num">07</span><span class="label">User flows</span></div>
-        <p>With Amalia and Jessica in mind, I mapped how each of them would use the app, step by step.</p>
-        <h3 data-slider-title>Amalia: try makeup on virtually</h3>
-        <p data-slider-text><strong>Objective:</strong> Amalia wants to try makeup before buying it, to make sure the colours match her skin. <strong>Success:</strong> she can try products virtually and save the ones she likes.</p>
-        <div class="sheet-slider" data-sheet-slider data-auto-height>
-          <div class="swiper">
-            <div class="swiper-wrapper">
-              <div class="swiper-slide" data-caption="Open try-on → camera or photo → category → colour → save or share." data-title="Amalia: try makeup on virtually" data-text="&lt;strong&gt;Objective:&lt;/strong&gt; Amalia wants to try makeup before buying it, to make sure the colours match her skin. &lt;strong&gt;Success:&lt;/strong&gt; she can try products virtually and save the ones she likes."><img src="visuals/userflow_amalia_01.svg" alt="User flow for Amalia: open Virtual Makeup, turn on camera or upload a picture, choose category, adjust colour, save or share the look"></div>
-              <div class="swiper-slide" data-caption="Create an account → log in → find an expert → pay → connect." data-title="Jessica: talk to a dermatologist" data-text="&lt;strong&gt;Objective:&lt;/strong&gt; Jessica wants advice on organic products from a dermatologist, so the products she adds to her routine won&#x27;t harm her skin. &lt;strong&gt;Success:&lt;/strong&gt; she can talk to a dermatologist and get personal advice."><img src="visuals/userflow_jessica_01.svg" alt="User flow for Jessica: create an account, log in, search for an expert, pay for the session, connect with the expert"></div>
-            </div>
+        <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
+          <div class="device device-iphone-x">
+            <div class="device-frame"><div class="device-screen"></div></div>
+            <div class="device-stripe"></div>
+            <div class="device-header"></div>
+            <div class="device-sensors"></div>
+            <div class="device-btns"></div>
+            <div class="device-power"></div>
           </div>
-          <div class="phone-slider-controls">
-            <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous"><span>‹</span></button>
-            <div class="swiper-pagination"></div>
-            <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next"><span>›</span></button>
-          </div>
-          <p class="phone-slider-caption" data-slider-caption>Open try-on → camera or photo → category → colour → save or share.</p>
         </div>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-sitemap"><span class="num">08</span><span class="label">Sitemap</span></div>
-        <p>To build the sitemap, I ran an open card sort with five users and 20 terms. An open sort let people group the terms the way they think about them, so the structure follows their mental models rather than mine.</p>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/similarity.png" alt="Card sort similarity matrix">
-          <figcaption>Card sort similarity matrix.</figcaption>
-        </figure>
-        <p>The matrix shows how often participants put two cards in the same group. Clear groups emerged, like makeup products and experts, and they became the sections of the sitemap. A few cards, such as favourite product, blogger and mission, had no clear place: participants put them in different groups, so I placed them where most people expected them.</p>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/sitemap_01.svg" alt="Top-notch Beauty sitemap">
-          <figcaption>The resulting sitemap.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-wireframes"><span class="num">09</span><span class="label">Wireframes</span></div>
-        <h2>From paper to <em>pixels</em>.</h2>
-        <p>I started by sketching on paper to explore many concepts quickly. Basic wireframes then kept the focus on the main features and how they work, which came out of the competitor analysis and user research. Following the sitemap and user flows, I set the layout first and only then added colour, images and buttons.</p>
-        <h3>Home screen evolution</h3>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/home_screen_evo.png" alt="Home screen evolving from sketch to low-fidelity, mid-fidelity and high-fidelity">
-          <figcaption>Home screen, sketch to high fidelity.</figcaption>
-        </figure>
-        <h3>Expert screen evolution</h3>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/expert_screen_evo.png" alt="Expert profile screen evolving from sketch to high fidelity">
-          <figcaption>Expert screen, sketch to high fidelity.</figcaption>
-        </figure>
-        <h3>Try-on screen evolution</h3>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/tryon_screen_evo.png" alt="Virtual try-on screen evolving from sketch to high fidelity">
-          <figcaption>Try-on screen, sketch to high fidelity.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-testing"><span class="num">10</span><span class="label">Usability testing</span></div>
-        <h2>Tested <em>twice</em>, fixed what mattered.</h2>
-        <p>I ran two rounds of usability tests. Both aimed to measure how easily first-time users learn the app, whether they understand its main functions, how quickly they complete the most common tasks, and how satisfied they are overall.</p>
-        <div class="b-gaps">
-          <ResearchCard title="Mid-fidelity test" marker="01">
-            Moderated, in person and remote. 6 participants aged 25–45, all with online booking experience, 2 who had used consultation apps.
-          </ResearchCard>
-          <ResearchCard title="High-fidelity test" marker="02">
-            Unmoderated, remote. 5 participants aged 25–45, recruited through the CareerFoundry Slack channel.
-          </ResearchCard>
+      </div>
+      <div class="phone-slider-controls">
+        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
+      </div>
+      <p class="phone-slider-caption" data-slider-caption>Onboarding: find beauty experts.</p>
+    </div>
+    <h4 class="b-flow-title">Find &amp; book an expert</h4>
+    <p>From the home screen, users browse experts by category, open a profile, pick a time and pay for the session. Booked sessions are collected in one place, and users can chat with their expert before or after the call.</p>
+    <div class="phone-slider" data-phone-slider>
+      <div class="phone-coverflow-wrap">
+        <div class="swiper phone-coverflow">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/home.jpg" alt="Home screen with upcoming consultations and expert categories" data-caption="Home: upcoming consultations and expert categories."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/find-expert.jpg" alt="Find an expert screen with filters and expert list" data-caption="Find an expert, filtered by type."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/expert-profile.jpg" alt="Expert profile for makeup artist Francesca Moretti" data-caption="The expert's profile, skills and reviews."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/select-date.jpg" alt="Select a date and time screen with duration and available slots" data-caption="Pick a duration, date and slot."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/checkout.jpg" alt="Checkout screen with summary and payment method" data-caption="Checkout."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/payment-success.jpg" alt="Payment successful confirmation" data-caption="Payment confirmed."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/chat.jpg" alt="Chat with makeup artist Francesca" data-caption="Chat with the expert."></div>
+          </div>
         </div>
-        <p>I turned the interview notes into affinity maps to find patterns in observations, errors, and positive and negative quotes. These fed a rainbow spreadsheet, where I rated each issue on Jakob Nielsen's severity scale. That surfaced the biggest problems and told me which fixes to prioritise.</p>
-        <figure class="b-figure">
-          <img class="b-img-key" src="visuals/affinity_participants.png?v=2" alt="Six sticky notes, one per test participant, with name, age, gender and job">
-          <figcaption>The six participants. Each has a colour, which marks their notes on the affinity map.</figcaption>
-        </figure>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/affinity_map.png" alt="Affinity map grouping observations, errors, positive and negative quotes">
-          <figcaption>Affinity map from the test sessions.</figcaption>
-        </figure>
-        <h3>Mid-fi findings</h3>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/midfi_nav_buttons.png" alt="Before and after: unclear navigation icons replaced with clearer icons and labels">
-          <figcaption>Navigation icons were unclear, so I redrew them and added labels.</figcaption>
-        </figure>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/midfi_nav_calendar.png" alt="Before and after change to the booking calendar">
-          <figcaption>Booking calendar, before and after.</figcaption>
-        </figure>
-        <h3>Hi-fi findings</h3>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/hifi_nav_field.png" alt="Before and after change to a navigation field">
-          <figcaption>Navigation field, before and after.</figcaption>
-        </figure>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/hifi_nav_tryon.png" alt="Before and after change to the try-on screen">
-          <figcaption>Try-on screen, before and after.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="hb-ui"><span class="num">11</span><span class="label">Style guide &amp; UI</span></div>
-        <h3>Style guide</h3>
-        <figure class="b-figure b-figure-wide">
-          <img src="visuals/style_guide_01.png" alt="Top-notch Beauty style guide: colours, typography, icons and components">
-          <figcaption>Colours, type, icons and components.</figcaption>
-        </figure>
-        <h3>Final mockups</h3>
-        <p>The final screens, grouped by flow. Swipe or use the arrows to move through each one.</p>
-        <h4 class="b-flow-title">Onboarding &amp; sign-in</h4>
-        <p>Three onboarding screens introduce the app's core features, finding an expert, video calls and virtual try-on, before the user signs in.</p>
-        <div class="phone-slider" data-phone-slider>
-          <div class="phone-coverflow-wrap">
-            <div class="swiper phone-coverflow">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-experts.jpg" alt="Onboarding screen: find an expert" data-caption="Onboarding: find beauty experts."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-video.jpg" alt="Onboarding screen: video call" data-caption="Onboarding: get advice through a video call."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/onboard-tryon.jpg" alt="Onboarding screen: try on makeup" data-caption="Onboarding: try makeup on virtually."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/login.jpg" alt="Login screen with email, password and social sign-in" data-caption="Sign in."></div>
-              </div>
-            </div>
-            <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
-              <div class="device device-iphone-x">
-                <div class="device-frame"><div class="device-screen"></div></div>
-                <div class="device-stripe"></div>
-                <div class="device-header"></div>
-                <div class="device-sensors"></div>
-                <div class="device-btns"></div>
-                <div class="device-power"></div>
-              </div>
-            </div>
+        <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
+          <div class="device device-iphone-x">
+            <div class="device-frame"><div class="device-screen"></div></div>
+            <div class="device-stripe"></div>
+            <div class="device-header"></div>
+            <div class="device-sensors"></div>
+            <div class="device-btns"></div>
+            <div class="device-power"></div>
           </div>
-          <div class="phone-slider-controls">
-            <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
-            <div class="swiper-pagination"></div>
-            <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
-          </div>
-          <p class="phone-slider-caption" data-slider-caption>Onboarding: find beauty experts.</p>
         </div>
-        <h4 class="b-flow-title">Find &amp; book an expert</h4>
-        <p>From the home screen, users browse experts by category, open a profile, pick a time and pay for the session. Booked sessions are collected in one place, and users can chat with their expert before or after the call.</p>
-        <div class="phone-slider" data-phone-slider>
-          <div class="phone-coverflow-wrap">
-            <div class="swiper phone-coverflow">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/home.jpg" alt="Home screen with upcoming consultations and expert categories" data-caption="Home: upcoming consultations and expert categories."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/find-expert.jpg" alt="Find an expert screen with filters and expert list" data-caption="Find an expert, filtered by type."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/expert-profile.jpg" alt="Expert profile for makeup artist Francesca Moretti" data-caption="The expert's profile, skills and reviews."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/select-date.jpg" alt="Select a date and time screen with duration and available slots" data-caption="Pick a duration, date and slot."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/checkout.jpg" alt="Checkout screen with summary and payment method" data-caption="Checkout."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/payment-success.jpg" alt="Payment successful confirmation" data-caption="Payment confirmed."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/chat.jpg" alt="Chat with makeup artist Francesca" data-caption="Chat with the expert."></div>
-              </div>
-            </div>
-            <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
-              <div class="device device-iphone-x">
-                <div class="device-frame"><div class="device-screen"></div></div>
-                <div class="device-stripe"></div>
-                <div class="device-header"></div>
-                <div class="device-sensors"></div>
-                <div class="device-btns"></div>
-                <div class="device-power"></div>
-              </div>
-            </div>
+      </div>
+      <div class="phone-slider-controls">
+        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
+      </div>
+      <p class="phone-slider-caption" data-slider-caption>Home: upcoming consultations and expert categories.</p>
+    </div>
+    <h4 class="b-flow-title">Virtual try-on &amp; buy</h4>
+    <p>Users take a selfie or pick a photo, try products on, compare before and after, and buy what suits them.</p>
+    <div class="phone-slider" data-phone-slider>
+      <div class="phone-coverflow-wrap">
+        <div class="swiper phone-coverflow">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-start.jpg" alt="Virtual try-on start screen: selfie, upload or model" data-caption="Start a try-on: selfie, photo or model."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/select-image.jpg" alt="Select an image from recent photos or gallery" data-caption="Choose a photo."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon.jpg" alt="Try-on screen with lipstick options" data-caption="Try on a lipstick."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-applied.jpg" alt="Try-on screen with lipstick applied" data-caption="The shade applied."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-compare.jpg" alt="Before and after comparison of the try-on" data-caption="Compare before and after."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/search.jpg" alt="Product search with recent and recommended items" data-caption="Search for products."></div>
+            <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/buy-product.jpg" alt="Product page for Rouge Drama Matte lipstick" data-caption="Buy the product."></div>
           </div>
-          <div class="phone-slider-controls">
-            <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
-            <div class="swiper-pagination"></div>
-            <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
-          </div>
-          <p class="phone-slider-caption" data-slider-caption>Home: upcoming consultations and expert categories.</p>
         </div>
-        <h4 class="b-flow-title">Virtual try-on &amp; buy</h4>
-        <p>Users take a selfie or pick a photo, try products on, compare before and after, and buy what suits them.</p>
-        <div class="phone-slider" data-phone-slider>
-          <div class="phone-coverflow-wrap">
-            <div class="swiper phone-coverflow">
-              <div class="swiper-wrapper">
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-start.jpg" alt="Virtual try-on start screen: selfie, upload or model" data-caption="Start a try-on: selfie, photo or model."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/select-image.jpg" alt="Select an image from recent photos or gallery" data-caption="Choose a photo."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon.jpg" alt="Try-on screen with lipstick options" data-caption="Try on a lipstick."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-applied.jpg" alt="Try-on screen with lipstick applied" data-caption="The shade applied."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/tryon-compare.jpg" alt="Before and after comparison of the try-on" data-caption="Compare before and after."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/search.jpg" alt="Product search with recent and recommended items" data-caption="Search for products."></div>
-                <div class="swiper-slide"><img class="phone-slide-img" src="visuals/screens/2x/buy-product.jpg" alt="Product page for Rouge Drama Matte lipstick" data-caption="Buy the product."></div>
-              </div>
-            </div>
-            <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
-              <div class="device device-iphone-x">
-                <div class="device-frame"><div class="device-screen"></div></div>
-                <div class="device-stripe"></div>
-                <div class="device-header"></div>
-                <div class="device-sensors"></div>
-                <div class="device-btns"></div>
-                <div class="device-power"></div>
-              </div>
-            </div>
+        <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
+          <div class="device device-iphone-x">
+            <div class="device-frame"><div class="device-screen"></div></div>
+            <div class="device-stripe"></div>
+            <div class="device-header"></div>
+            <div class="device-sensors"></div>
+            <div class="device-btns"></div>
+            <div class="device-power"></div>
           </div>
-          <div class="phone-slider-controls">
-            <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
-            <div class="swiper-pagination"></div>
-            <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
-          </div>
-          <p class="phone-slider-caption" data-slider-caption>Start a try-on: selfie, photo or model.</p>
         </div>
-      </section>
+      </div>
+      <div class="phone-slider-controls">
+        <button type="button" class="phone-slider-nav" data-slider-prev aria-label="Previous screen"><span>‹</span></button>
+        <div class="swiper-pagination"></div>
+        <button type="button" class="phone-slider-nav" data-slider-next aria-label="Next screen"><span>›</span></button>
+      </div>
+      <p class="phone-slider-caption" data-slider-caption>Start a try-on: selfie, photo or model.</p>
+    </div>
+  </Fragment>
 
-      <section>
-        <div class="b-section-mark" id="hb-gaps"><span class="num">12</span><span class="label">Retrospective</span></div>
-        <h3>Future steps</h3>
-        <div class="b-gaps b-gaps--3">
-          <ResearchCard title="Research with experts">
-            Interview makeup artists and dermatologists to understand their needs and pain points, the other side of the marketplace.
-          </ResearchCard>
-          <ResearchCard title="In-app purchasing">
-            A streamlined way to buy products inside the app, to raise engagement and revenue. Validate with an A/B test against the current external-link setup.
-          </ResearchCard>
-          <ResearchCard title="Save to calendar">
-            Let users add booked consultations to Google or Apple Calendar. Measure saved appointments and satisfaction, and collect feedback through surveys.
-          </ResearchCard>
-        </div>
-      </section>
+  <Fragment slot="hb-gaps">
+    <h3>Future steps</h3>
+    <div class="b-gaps b-gaps--3">
+      <ResearchCard title="Research with experts">
+        Interview makeup artists and dermatologists to understand their needs and pain points, the other side of the marketplace.
+      </ResearchCard>
+      <ResearchCard title="In-app purchasing">
+        A streamlined way to buy products inside the app, to raise engagement and revenue. Validate with an A/B test against the current external-link setup.
+      </ResearchCard>
+      <ResearchCard title="Save to calendar">
+        Let users add booked consultations to Google or Apple Calendar. Measure saved appointments and satisfaction, and collect feedback through surveys.
+      </ResearchCard>
+    </div>
+  </Fragment>
 
-      <section class="b-reflection" id="hb-conclusion">
-        <div class="b-reflection-mark">13 · Conclusion</div>
-        <p>Top-notch Beauty brings expert advice, virtual try-on and buying into one place, so people choose products that suit them, not the ad.</p>
-        <p class="note">This was my first end-to-end project: research, personas, flows, card sorting, wireframes, two rounds of testing and a high-fidelity prototype. Each round of feedback changed the design, and the clearest next step is to hear from the experts themselves.</p>
-      </section>
-
-    </article>
-  </div>
-
-</section>
+  <Fragment slot="hb-conclusion">
+    <p>Top-notch Beauty brings expert advice, virtual try-on and buying into one place, so people choose products that suit them, not the ad.</p>
+    <p class="note">This was my first end-to-end project: research, personas, flows, card sorting, wireframes, two rounds of testing and a high-fidelity prototype. Each round of feedback changed the design, and the clearest next step is to hear from the experts themselves.</p>
+  </Fragment>
+</CaseStudy>
 
 <CaseFooter project="splitsmart-case-study" name="SplitSmart">Every expense app tracks the group's money. SplitSmart tracks <em>yours</em>.</CaseFooter>
 
@@ -459,37 +431,5 @@ import '../styles/top.css';
     });
   })();
 
-  // Scrollspy: highlight the TOC item for the last section whose marker has passed the offset line.
-  // (Distance-based rather than IntersectionObserver so short sections between tall ones never get skipped.)
-  (function () {
-    const tocLinks = [...document.querySelectorAll('a[href^="#hb-"]')];
-    if (!tocLinks.length) return;
-    const targets = tocLinks
-      .map(a => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
-      .filter(t => t.el);
-    const OFFSET = 140;
-    let ticking = false;
-    function update() {
-      ticking = false;
-      let current = targets[0];
-      for (const t of targets) {
-        if (t.el.getBoundingClientRect().top <= OFFSET) current = t;
-        else break;
-      }
-      tocLinks.forEach(a => a.closest('li').classList.toggle('active', a === current.link));
-    }
-    function onScroll() {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  })();
-
-
-
 </script>
-
-<!-- ─────────── IMAGE ZOOM CANVAS ─────────── -->
-<ImageZoom />
 </Layout>

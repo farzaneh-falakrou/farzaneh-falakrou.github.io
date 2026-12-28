@@ -1,20 +1,18 @@
-@import './case-study.css';
-@import './case-layout.css';
 @import './phone-studies.css';
 
 /* Coverflow phone gallery — flat screenshot cards slide coverflow-style;
    the bezel is a separate fixed overlay with a transparent screen hole,
    so only whichever card is centered appears to sit inside a real phone. */
-#hb .phone-slide-sharp { position: absolute; z-index: 2; pointer-events: none; box-shadow: none; visibility: hidden; }
+.case-study .phone-slide-sharp { position: absolute; z-index: 2; pointer-events: none; box-shadow: none; visibility: hidden; }
 
 /* Figures — phone screens get an iPhone frame; everything else is a plain image */
-#hb .b-figure > img { display: block; max-width: 100%; height: auto; }
-#hb .b-figure > img.b-img-key { width: 100%; mix-blend-mode: multiply; }
+.case-study .b-figure > img { display: block; max-width: 100%; height: auto; }
+.case-study .b-figure > img.b-img-key { width: 100%; mix-blend-mode: multiply; }
 /* Top-notch additions */
-#hb .b-cover-image { border-radius: var(--radius-20); }
-#hb .b-inline-link { color: var(--accent-text); }
-#hb .b-flow-title { font-size: var(--text-11); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: var(--space-48) 0 var(--space-10); }
+.case-study .b-cover-image { border-radius: var(--radius-20); }
+.case-study .b-inline-link { color: var(--accent-text); }
+.case-study .b-flow-title { font-size: var(--text-11); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: var(--space-48) 0 var(--space-10); }
 
 /* Persona / journey sheets: one full-width sheet per slide, same controls as the phone sliders */
-#hb .sheet-slider { margin: var(--media-space) 0; }
-#hb .sheet-slider .swiper { overflow: hidden; margin-bottom: var(--space-44); }
+.case-study .sheet-slider { margin: var(--media-space) 0; }
+.case-study .sheet-slider .swiper { overflow: hidden; margin-bottom: var(--space-44); }

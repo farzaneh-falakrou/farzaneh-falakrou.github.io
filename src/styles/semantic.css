@@ -38,6 +38,10 @@
   --case-cover-gap: var(--space-44);
   --case-cover-gap-small: var(--space-32);
 
+  --section-gap: var(--space-88);
+  --section-gap-small: var(--space-64);
+  --section-label-gap: var(--space-24);
+
   --type-article: var(--text-17);
   --leading-article: 1.7;
   --type-article-heading: var(--text-44);

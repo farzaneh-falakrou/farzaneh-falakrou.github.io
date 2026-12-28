@@ -1,14 +1,14 @@
 @import './case-blocks.css';
 
 /* Shared case study typography, layout, metadata and footer. Preserve the existing section IDs. */
-:is(#db, #hb, #vb) { background: var(--bg); }
-:is(#db, #hb, #vb) .b-hero {
+.case-study { background: var(--bg); }
+.case-study .b-hero {
   padding: var(--case-intro-top) var(--case-gutter) 0;
   max-width: var(--width-case); margin: 0 auto;
   text-align: center;
 }
-:is(#db, #hb, #vb) .b-hero-eyebrow { font: var(--eyebrow); letter-spacing: var(--tracking-label, 0.09em); text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-24); }
-:is(#db, #hb, #vb) .b-hero h1 {
+.case-study .b-hero-eyebrow { font: var(--eyebrow); letter-spacing: var(--tracking-label, 0.09em); text-transform: uppercase; color: var(--accent-text); margin-bottom: var(--space-24); }
+.case-study .b-hero h1 {
   font-family: var(--font-heading);
   font-size: var(--type-case); line-height: var(--leading-heading, 0.96);
   letter-spacing: var(--tracking-heading, -0.03em); font-weight: var(--weight-heading);
@@ -16,12 +16,12 @@
   text-wrap: balance; max-width: var(--case-title-width); margin-left: auto; margin-right: auto;
 }
 .b-hero h1 :is(.keep, .keep-wide) { white-space: nowrap; }
-:is(#db, #hb, #vb) .b-hero h1 em { font-style: var(--style-emphasis); color: var(--accent-display); }
-:is(#db, #hb, #vb) .b-hero-sub {
+.case-study .b-hero h1 em { font-style: var(--style-emphasis); color: var(--accent-display); }
+.case-study .b-hero-sub {
   font: 400 var(--type-summary)/1.55 var(--font-body); text-wrap: pretty;
   color: var(--ink-2); max-width: 680px; margin: 0 auto;
 }
-:is(#db, #hb, #vb) .b-hero-cta {
+.case-study .b-hero-cta {
   display: inline-flex; align-items: center; gap: var(--space-10);
   margin-top: var(--case-action-gap); padding: var(--space-14) var(--space-26);
   border: 1px solid var(--accent-indicator); border-radius: var(--radius-control);
@@ -29,76 +29,77 @@
   color: var(--accent-text); text-decoration: none;
   transition: background var(--duration-control) ease, color var(--duration-control) ease;
 }
-:is(#db, #hb, #vb) .b-hero-cta:hover, :is(#db, #hb, #vb) .b-hero-cta:focus-visible { background: var(--accent); color: var(--on-accent); }
-:is(#db, #hb, #vb) .b-hero-cta span { font-size: var(--text-18); line-height: 1; }
-:is(#db, #hb, #vb) .b-cover {
+.case-study .b-hero-cta:hover, .case-study .b-hero-cta:focus-visible { background: var(--accent); color: var(--on-accent); }
+.case-study .b-hero-cta span { font-size: var(--text-18); line-height: 1; }
+.case-study .b-cover {
   max-width: var(--width-case); margin: var(--case-cover-gap) auto 0;
   padding: 0 var(--case-gutter);
 }
-:is(#db, #hb, #vb) .b-meta {
+.case-study .b-meta {
   max-width: var(--width-case); margin: var(--space-64) auto 0;
   padding: var(--space-32) var(--case-gutter);
   border-top: 1px solid var(--rule-meta); border-bottom: 1px solid var(--rule-meta);
   display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--space-32);
 }
-:is(#db, #hb, #vb) .b-meta-label { font-family: var(--font-label); font-size: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-label, 0.08em); font-weight: 500; color: var(--muted); margin-bottom: var(--space-6); }
-:is(#db, #hb, #vb) .b-meta-value { font: 400 var(--type-meta)/1.45 var(--font-meta); }
-:is(#db, #hb, #vb) .b-body {
+.case-study .b-meta-label { font-family: var(--font-label); font-size: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-label, 0.08em); font-weight: 500; color: var(--muted); margin-bottom: var(--space-6); }
+.case-study .b-meta-value { font: 400 var(--type-meta)/1.45 var(--font-meta); }
+.case-study .b-body {
   max-width: var(--width-case); margin: 0 auto;
   padding: var(--space-64) var(--case-gutter) var(--space-100);
   display: grid; grid-template-columns: 220px 1fr; gap: var(--space-80);
 }
-:is(#db, #hb, #vb) .b-toc {
+.case-study .b-toc {
   position: sticky; top: 88px; align-self: start;
   font-size: var(--text-13); line-height: 1.8;
 }
-:is(#db, #hb, #vb) .b-toc-label { font-family: var(--font-label); font-size: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-label, 0.12em); color: var(--muted); margin-bottom: var(--space-12); }
-:is(#db, #hb, #vb) .b-toc-list { list-style: none; }
-:is(#db, #hb, #vb) .b-toc-list li { padding: var(--space-4) 0; color: var(--muted); }
-:is(#db, #hb, #vb) .b-toc-list li.active { color: var(--ink); }
-:is(#db, #hb, #vb) .b-toc-list a {
+.case-study .b-toc-label { font-family: var(--font-label); font-size: var(--type-label); text-transform: uppercase; letter-spacing: var(--tracking-label, 0.12em); color: var(--muted); margin-bottom: var(--space-12); }
+.case-study .b-toc-list { list-style: none; }
+.case-study .b-toc-list li { padding: var(--space-4) 0; color: var(--muted); }
+.case-study .b-toc-list li.active { color: var(--ink); }
+.case-study .b-toc-list a {
   display: grid; grid-template-columns: 24px 1fr; gap: var(--space-12);
   align-items: baseline; color: inherit;
   transition: color var(--duration-fast);
 }
-:is(#db, #hb, #vb) .b-toc-list a:hover { color: var(--ink); }
-:is(#db, #hb, #vb) .b-toc-list .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-14)); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
-:is(#db, #hb, #vb) .b-section-mark, :is(#db, #hb, #vb) .b-reflection { scroll-margin-top: var(--space-80); }
-:is(#db, #hb, #vb) .b-article { font-size: var(--type-article); line-height: var(--leading-article); color: var(--ink-2); max-width: var(--width-article); }
-:is(#db, #hb, #vb) .b-section-mark { display: flex; align-items: baseline; gap: var(--space-16); margin-bottom: var(--space-24); }
-:is(#db, #hb, #vb) .b-section-mark .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-18)); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
-:is(#db, #hb, #vb) .b-section-mark .label { font-family: var(--font-label); font-size: var(--type-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label, 0.08em); color: var(--muted); border-top: 1px solid var(--ink); padding-top: var(--space-6); }
-:is(#db, #hb, #vb) .b-article section + section { margin-top: var(--space-88); }
-:is(#db, #hb, #vb) .b-article h2 {
+.case-study .b-toc-list a:hover { color: var(--ink); }
+.case-study .b-toc-list .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-14)); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
+.case-study .b-section-mark, .case-study .b-reflection { scroll-margin-top: var(--space-80); }
+.case-study .b-article { font-size: var(--type-article); line-height: var(--leading-article); color: var(--ink-2); max-width: var(--width-article); }
+.case-study .b-section-mark { display: flex; align-items: baseline; gap: var(--space-16); margin-bottom: var(--section-label-gap); }
+.case-study .b-section-mark .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-18)); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
+.case-study .b-section-mark .label { font-family: var(--font-label); font-size: var(--type-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label, 0.08em); color: var(--muted); border-top: 1px solid var(--ink); padding-top: var(--space-6); }
+.case-study .b-section + .b-section { margin-top: var(--section-gap); }
+.case-study--serif-emphasis .b-article em { font-family: var(--font-emphasis); font-style: var(--style-emphasis); font-size: var(--text-18); color: var(--ink); }
+.case-study .b-article h2 {
   text-wrap: balance;
   font-family: var(--font-heading); font-size: var(--type-article-heading); font-weight: var(--weight-heading);
   line-height: var(--leading-heading, 1.05); color: var(--ink); margin-bottom: var(--space-28);
   letter-spacing: var(--tracking-heading, -0.02em);
 }
-:is(#db, #hb, #vb) .b-article h2 em { font-style: var(--style-emphasis); color: var(--accent-display); font-size: inherit; }
-:is(#db, #hb, #vb) .b-article p + p { margin-top: var(--space-20); }
-:is(#db, #hb, #vb) .b-article strong { font-weight: 500; color: var(--ink); }
-:is(#db, #hb, #vb) .b-article h3 {
+.case-study .b-article h2 em { font-style: var(--style-emphasis); color: var(--accent-display); font-size: inherit; }
+.case-study .b-article p + p { margin-top: var(--space-20); }
+.case-study .b-article strong { font-weight: 500; color: var(--ink); }
+.case-study .b-article h3 {
   font: 500 var(--type-subheading)/1.35 var(--font-body); color: var(--ink);
   letter-spacing: -0.02em; text-wrap: balance;
   margin: var(--space-36) 0 var(--space-14);
 }
 @media (max-width: 600px) {
-  :is(#db, #hb, #vb) { --media-space: var(--media-space-small); }
+  .case-study { --media-space: var(--media-space-small); }
 }
-:is(#db, #hb, #vb) .b-figure { margin: var(--media-space) 0; border-top: var(--rule-figure); padding-top: var(--figure-inset); }
-:is(#db, #hb, #vb) :is(.b-figure-frame, .b-figure-wide, .sheet-slider .swiper-slide) > img {
+.case-study .b-figure { margin: var(--media-space) 0; border-top: var(--rule-figure); padding-top: var(--figure-inset); }
+.case-study :is(.b-figure-frame, .b-figure-wide, .sheet-slider .swiper-slide) > img {
   width: 100%; height: auto; display: block; border-radius: var(--radius-media);
 }
-:is(#db, #hb, #vb) .b-article :is(figcaption, .phone-slider-caption) {
+.case-study .b-article :is(figcaption, .phone-slider-caption) {
   font: 400 var(--type-caption)/1.5 var(--font-caption);
   color: var(--muted); margin: var(--caption-gap) 0 0; padding: 0;
   text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal);
 }
-:is(#db, #hb, #vb) .b-reflection { margin: var(--space-80) 0 0; padding: var(--space-56) 0; border-top: 1px solid var(--line); }
-:is(#db, #hb, #vb) .b-reflection-mark { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-16)); margin-bottom: var(--space-16); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
-:is(#db, #hb, #vb) .b-reflection p { font-family: var(--font-emphasis); font-size: var(--text-28); font-style: var(--style-emphasis); line-height: 1.3; max-width: 600px; }
-:is(#db, #hb, #vb) .b-reflection .note { font-family: var(--font-body); font-size: var(--text-15); font-style: normal; color: var(--muted); margin-top: var(--space-20); max-width: 600px; line-height: 1.6; }
+.case-study .b-reflection { margin: var(--space-80) 0 0; padding: var(--space-56) 0; border-top: 1px solid var(--line); }
+.case-study .b-reflection-mark { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-16)); margin-bottom: var(--space-16); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
+.case-study .b-reflection p { font-family: var(--font-emphasis); font-size: var(--text-28); font-style: var(--style-emphasis); line-height: 1.3; max-width: 600px; }
+.case-study .b-reflection .note { font-family: var(--font-body); font-size: var(--text-15); font-style: normal; color: var(--muted); margin-top: var(--space-20); max-width: 600px; line-height: 1.6; }
 .case-footer { background: var(--footer-bg); color: var(--footer-text); padding: var(--space-140) var(--space-80) var(--space-100); }
 .case-footer-main {
   max-width: 1200px; margin: 0 auto;
@@ -127,9 +128,9 @@
 .case-footer-alt a:hover { color: var(--footer-accent); }
 
 @media (max-width: 700px) {
-  :is(#db, #hb, #vb) .b-hero-sub { font-size: var(--type-summary-small); }
-  :is(#db, #hb, #vb) .b-meta-value { font-size: var(--type-meta-small); }
-  :is(#db, #hb, #vb) .b-article h2 { font-size: var(--type-article-heading-small); }
+  .case-study .b-hero-sub { font-size: var(--type-summary-small); }
+  .case-study .b-meta-value { font-size: var(--type-meta-small); }
+  .case-study .b-article h2 { font-size: var(--type-article-heading-small); }
 }
 
 @media (max-width: 760px) {
@@ -138,20 +139,21 @@
 }
 
 /* The marker stays small while the full button responds to touch. */
-#hb .phone-slider-controls .swiper-pagination {
+.case-study .phone-slider-controls .swiper-pagination {
+  --swiper-pagination-bullet-horizontal-gap: 0px;
   position: static; width: auto; display: flex; flex-wrap: wrap; justify-content: center;
 }
-:is(#vb, #db, #hb) :is(.b-flow-dots button, .b-theme-dot, .swiper-pagination-bullet) {
+.case-study :is(.b-flow-dots button, .b-theme-dot, .swiper-pagination-bullet) {
   display: grid; place-items: center; flex: none;
   width: var(--gallery-target); height: var(--gallery-target);
   background: transparent; opacity: 1; padding: 0; margin: 0; border: 0; cursor: pointer;
 }
-:is(#vb, #db, #hb) :is(.b-flow-dots button, .b-theme-dot, .swiper-pagination-bullet)::after {
+.case-study :is(.b-flow-dots button, .b-theme-dot, .swiper-pagination-bullet)::after {
   content: ''; width: var(--gallery-dot); height: var(--gallery-dot); border-radius: 50%; background: var(--line-2);
 }
-:is(#vb, #db, #hb) :is(.b-flow-dots button[aria-current="true"], .b-theme-dot.is-active, .swiper-pagination-bullet-active)::after {
+.case-study :is(.b-flow-dots button[aria-current="true"], .b-theme-dot.is-active, .swiper-pagination-bullet-active)::after {
   background: var(--accent-indicator); transform: scale(1.25);
 }
-:is(#vb, #db, #hb) :is(.b-flow-dots button, .b-theme-dot, .swiper-pagination-bullet):focus-visible {
+.case-study :is(.b-flow-dots button, .b-theme-dot, .swiper-pagination-bullet):focus-visible {
   outline: 2px solid var(--ink); outline-offset: -2px;
 }

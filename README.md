@@ -72,15 +72,24 @@ Use `ResearchCard` with a title and optional marker inside `.b-gaps`. Use `Story
 
 Change panel padding, grid gaps, quote insets, type sizes and result weight in `semantic.css`. Check the live examples in the guide at all three widths. Both themes use the same markup and stylesheet.
 
+### Shared case study structure
+
+Use `CaseStudy.astro` for every study. It supplies the `.case-study` class, shared styles, navigation, project details, numbered sections, Contents and image zoom. Project IDs are for links only. Keep special interactions such as Dino pins and phone galleries in their own styles.
+
+- Set `metadata` to an ordered record of labels and values. Use an array for multiple lines.
+- Add a stable key and title to `sections`, for example `"hb-audit": "Competitive audit"`. Put the content in `<Fragment slot="hb-audit">…</Fragment>`. The order of the record controls the article and Contents. Preserve existing keys when renaming a title.
+- Pass the closing key as `reflection` for the conclusion treatment. Use `serifEmphasis` for the larger emphasis style used by SplitSmart and Dino.
+- Change `.b-section-mark` once for all numbered labels. Change `--section-gap`, `--section-gap-small` and `--section-label-gap` in semantic.css for vertical spacing. Keep appearance changes out of page markup.
+
 ### Case study openings
 
-Use `CaseOpening` with a title slot, summary, eyebrow, cover path and alt text. Pass an optional action for a prototype link. Use `em` for emphasis and a span with `keep` for short names or `keep-wide` for phrases that can wrap at 700px and below. Avoid forced line breaks.
+Use `<CaseOpening slot="opening">` with a title slot, summary, eyebrow, cover path and alt text. Pass an optional action for a prototype link. Use `em` for emphasis and a span with `keep` for short names or `keep-wide` for phrases that can wrap at 700px and below. Avoid forced line breaks.
 
 Edit `--type-case` and `--type-case-small` in tokens.css or the preset. The shared title width, top padding and title, action and cover gaps live in semantic.css. Check the generated guide and both themes when changing fonts.
 
 ### Case study navigation
 
-Keep one list of section links in each study’s `.b-toc`. At 700px and below, Navigation uses that same list as a native popover in the dock. The dock hides on downward scroll past 200px and reappears on upward scroll. Keep it visible during keyboard navigation and while Contents is open. If the dock moves, check `--contents-top` and `--contents-top-small` for menu and fragment clearance. Test both sides of 600px and 700px.
+The shared component generates `.b-toc` from the section titles. At 700px and below, Navigation uses that same list as a native popover in the dock. The dock hides on downward scroll past 200px and reappears on upward scroll. Keep it visible during keyboard navigation and while Contents is open. If the dock moves, check `--contents-top` and `--contents-top-small` for menu and fragment clearance. Test both sides of 600px and 700px.
 
 ### Case study media
 
@@ -88,7 +97,7 @@ Write local images with a public src and alt text. The Astro build hook in `scri
 
 Gallery buttons share `--gallery-target` and `--gallery-dot` in semantic.css. Keep targets at least 24px wide and high. Motion preferences apply to the skills list, pulses, scroll jumps and gallery transitions. Add text and surface pairs to `scripts/contrast.mjs` for both the guide and the checker.
 
-Include `ImageZoom.astro` once per study. It enhances images in `.b-figure` and Swiper slides, excluding logo specifications and generated screen overlays. Use descriptive alt text. Keep annotation positions in percentages relative to the image. Phone bezels stay in the gallery. PhotoSwipe loads on first use.
+`CaseStudy` includes `ImageZoom.astro` once. It enhances images in `.b-figure` and Swiper slides, excluding logo specifications and generated screen overlays. Use descriptive alt text. Keep annotation positions in percentages relative to the image. Phone bezels stay in the gallery. PhotoSwipe loads on first use.
 
 Edit `--media-space`, `--media-space-small`, `--radius-media` and `--caption-gap` in semantic.css. Shared figure and caption rules live in case-study.css. Viewer controls live in image-zoom.css.
 

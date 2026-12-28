@@ -20,6 +20,16 @@ for (const [path, $] of pages) {
   for (const selector of ['title', 'h1', 'nav#dock', path === 'index.html' ? '#contactForm' : '.case-footer']) {
     assert.equal($(selector).length, 1, path + ' requires one ' + selector);
   }
+  if (path !== 'index.html') {
+    const sections = $('.case-study .b-article > .b-section');
+    const links = $('.case-study .b-toc-list a');
+    assert.ok(sections.length && sections.length === links.length, path + ' section index mismatch');
+    sections.each((index, section) => {
+      const target = $(section).is('.b-reflection') ? $(section) : $(section).children('.b-section-mark');
+      assert.equal(links.eq(index).attr('href'), '#' + target.attr('id'), path + ' section order');
+      assert.equal(links.eq(index).find('.num').text(), String(index + 1).padStart(2, '0'));
+    });
+  }
   for (const el of $('img')) {
     const img = $(el);
     const cover = img.closest('.b-cover').length > 0;

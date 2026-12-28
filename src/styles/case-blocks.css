@@ -45,7 +45,7 @@
 }
 .b-story-card { gap: var(--space-12); }
 .b-story-card p { font-size: var(--type-story); }
-:is(#db, #hb, #vb) .b-story-card strong { color: var(--ink); font-weight: 600; }
+.case-study .b-story-card strong { color: var(--ink); font-weight: 600; }
 .b-persona { display: flex; align-items: center; gap: var(--space-12); }
 .b-persona img { flex: none; border-radius: 50%; object-fit: cover; }
 .b-persona-name { font-size: var(--text-13); line-height: 1.4; color: var(--muted); }

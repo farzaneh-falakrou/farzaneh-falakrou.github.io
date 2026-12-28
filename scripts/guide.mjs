@@ -34,15 +34,15 @@ function frame($, title, body) {
   return `<iframe title="${title}" sandbox="allow-same-origin" srcdoc="${doc.replaceAll('&','&amp;').replaceAll('"','&quot;')}"></iframe>`;
 }
 const preview = frame(home, 'Homepage project card', sample(home,'.work-card'));
-const article = frame(study, 'Case study opening and article', `<div id="vb">
+const article = frame(study, 'Case study opening and article', `<div class="case-study case-study--serif-emphasis">
   ${sample(study,'.b-hero')}${sample(study,'.b-cover','/splitsmart-case-study/')}${sample(study,'.b-meta')}
   <article class="b-article">${sample(study,'.b-article section')}</article></div>`);
 const beauty = load(read('dist/top_notch_case_study/index.html'));
 const property = load(read('dist/homelon_case_study/index.html'));
-const evidence = frame(study, 'Field note, results and participant quotes', `<div id="vb"><article class="b-article">
+const evidence = frame(study, 'Field note, results and participant quotes', `<div class="case-study case-study--serif-emphasis"><article class="b-article">
   ${sample(study,'.b-aside')}${sample(study,'.b-table')}${sample(study,'.b-quotes')}
 </article></div>`);
-const cards = frame(beauty, 'Research, stories and personas', `<div id="hb"><article class="b-article">
+const cards = frame(beauty, 'Research, stories and personas', `<div class="case-study"><article class="b-article">
   ${sample(beauty,'.b-gaps')}${sample(beauty,'.b-quote')}${sample(property,'.b-stories')}
   ${sample(beauty,'.b-stories','/top_notch_case_study/')}
 </article></div>`);
@@ -87,6 +87,8 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <code>${family('body')} · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
 <code>${family('wordmark')} · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
 <section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a ${resolveToken('--radius-card')} radius and its image uses ${resolveToken('--radius-preview')}. Both existing pill radii are retained.</p>
+<h3>Shared study sections</h3>
+<p>CaseStudy generates the article and Contents from one section list. Edit .b-section-mark for numbered labels across all studies. The gap between sections is ${resolveToken('--section-gap')} on desktop and ${resolveToken('--section-gap-small')} up to 700px. Labels have ${resolveToken('--section-label-gap')} below them.</p>
 <h3>Case study openings</h3>
 <p>CaseOpening uses balanced titles up to ${resolveToken('--case-title-width')}. The gap before the cover is ${resolveToken('--case-cover-gap')} on desktop and ${resolveToken('--case-cover-gap-small')} up to 700px. Keep short names together with .keep and desktop phrases with .keep-wide.</p>
 <h3>Case study media</h3>

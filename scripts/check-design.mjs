@@ -9,6 +9,10 @@ const errors = [];
 
 for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && !sheets.includes(n))) {
   const sheet = parse(name);
+  sheet.walkRules(rule => {
+    if (/#(?:db|hb|vb)\b/.test(rule.selector))
+      errors.push(name + ' uses a project ID for styling. Use .case-study or a component class.');
+  });
   sheet.walkDecls(decl => {
     const { prop, value } = decl;
     const fail = msg => errors.push(name + ':' + decl.source.start.line + ' ' + msg);

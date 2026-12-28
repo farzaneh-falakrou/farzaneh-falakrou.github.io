@@ -1,22 +1,35 @@
 ---
 import ResearchCard from '../components/ResearchCard.astro';
-import ImageZoom from '../components/ImageZoom.astro';
+import CaseStudy from '../components/CaseStudy.astro';
 import CaseOpening from '../components/CaseOpening.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
-import Navigation from '../components/Navigation.astro';
 import '../styles/dino.css';
+
+const metadata = {
+  Role: ["Sole UX/UI Designer", "Product builder"],
+  Team: ["Original: Chingu team", "Redesign: independent"],
+  Timeline: ["Original project: 2024", "Redesign: 2026"],
+  Type: "Responsive web app",
+  Client: "Chingu",
+};
+const sections = {
+  "db-problem": "The problem",
+  "db-audit": "Competitive audit",
+  "db-strategy": "Strategy",
+  "db-ia": "Wireframes & user stories",
+  "db-prototyping": "Prototyping",
+  "db-testing": "Usability testing",
+  "db-technical": "Technical problems",
+  "db-result": "High-fidelity & result",
+  "db-gaps": "Gaps and limitations",
+  "db-conclusion": "Conclusion",
+};
 ---
 
 <Layout title="Dino Studio — Case Study">
-<!-- ══════════════════════════════════════════════════════════════
-     VARIANT B — BALANCED (Dino Studio)
-     ══════════════════════════════════════════════════════════════ -->
-<section id="db">
-
-  <Navigation />
-
-  <CaseOpening
+<CaseStudy id="db" metadata={metadata} sections={sections} reflection="db-conclusion" serifEmphasis>
+  <CaseOpening slot="opening"
     eyebrow="Case study · Dino Studio · Redesign 2026"
     cover="visuals/dino-hero-macbook.png"
     alt="Dino Studio's Find all dinosaurs homepage shown on a MacBook Pro — the hero with a featured dinosaur illustration"
@@ -26,261 +39,194 @@ import '../styles/dino.css';
     A six-week team project to turn a dense Natural History Museum dataset into a single-page app that's as informative for a paleontology student as it is fun for a curious kid — without the data ever feeling like a spreadsheet.
   </CaseOpening>
 
-  <section class="b-meta">
-    <div><div class="b-meta-label">Role</div><div class="b-meta-value">Sole UX/UI Designer<br>Product builder</div></div>
-    <div><div class="b-meta-label">Team</div><div class="b-meta-value">Original: Chingu team<br>Redesign: independent</div></div>
-    <div><div class="b-meta-label">Timeline</div><div class="b-meta-value">Original project: 2024<br>Redesign: 2026</div></div>
-    <div><div class="b-meta-label">Type</div><div class="b-meta-value">Responsive web app</div></div>
-    <div><div class="b-meta-label">Client</div><div class="b-meta-value">Chingu</div></div>
-  </section>
+  <Fragment slot="db-problem">
+    <h2>A dataset this large <em>overwhelms</em> easily.</h2>
+    <p>The brief was to turn a Natural History Museum dataset — hundreds of dinosaurs, their diet, habitat, taxonomy, and discovery history — into a single-page web app people would actually want to explore. The hard part wasn't the content, it was the volume: presenting that much information in a way that stayed informative <em>and</em> entertaining, stayed responsive across devices, and didn't fall over under its own data.</p>
+  </Fragment>
 
-  <div class="b-body">
-    <aside class="b-toc">
-      <div class="b-toc-label">Contents</div>
-      <ol class="b-toc-list">
-        <li class="active"><a href="#db-problem"><span class="num">01</span> The problem</a></li>
-        <li><a href="#db-audit"><span class="num">02</span> Competitive audit</a></li>
-        <li><a href="#db-strategy"><span class="num">03</span> Strategy</a></li>
-        <li><a href="#db-ia"><span class="num">04</span> Wireframes &amp; user stories</a></li>
-        <li><a href="#db-prototyping"><span class="num">05</span> Prototyping</a></li>
-        <li><a href="#db-testing"><span class="num">06</span> Usability testing</a></li>
-        <li><a href="#db-technical"><span class="num">07</span> Technical problems</a></li>
-        <li><a href="#db-result"><span class="num">08</span> High-fidelity &amp; result</a></li>
-        <li><a href="#db-gaps"><span class="num">09</span> Gaps and limitations</a></li>
-        <li><a href="#db-conclusion"><span class="num">10</span> Conclusion</a></li>
-      </ol>
-    </aside>
+  <Fragment slot="db-audit">
+    <p>I reviewed two references: <strong>National Geographic Kids</strong>, built for casual browsing — bright cards, games, and videos, but no interactive map or way to see where a species actually lived, and no taxonomy detail. And <strong>DinosaurPictures.org</strong>, built as a research tool — real search and filters by period, region, diet, and type, plus an interactive globe, but no designed visual identity.</p>
+    <p>That gap became the brief: the audit showed search, filters, and a location map were genuinely useful, while a dry, list-only layout proved that data alone isn't engaging — so I invested in more visual content to keep the experience approachable.</p>
+  </Fragment>
 
-    <article class="b-article">
+  <Fragment slot="db-strategy">
+    <h2>Six weeks. <em>One</em> MoSCoW board.</h2>
+    <p>Based on the competitive analysis and the MVP goals, we prioritized the product requirements using the MoSCoW framework. Since there wasn't enough time to implement every possible feature, we focused on the ones that delivered the most value.</p>
 
-      <section>
-        <div class="b-section-mark" id="db-problem"><span class="num">01</span><span class="label">The problem</span></div>
-        <h2>A dataset this large <em>overwhelms</em> easily.</h2>
-        <p>The brief was to turn a Natural History Museum dataset — hundreds of dinosaurs, their diet, habitat, taxonomy, and discovery history — into a single-page web app people would actually want to explore. The hard part wasn't the content, it was the volume: presenting that much information in a way that stayed informative <em>and</em> entertaining, stayed responsive across devices, and didn't fall over under its own data.</p>
-      </section>
+    <figure class="b-figure">
+      <div class="b-figure-frame">
+        <img src="visuals/dino-moscow.png" alt="MoSCoW prioritization board — Must have, Should have, Could have, and Won't have sticky notes for Dino Studio features">
+      </div>
+      <figcaption>The requirements board.</figcaption>
+    </figure>
 
-      <section>
-        <div class="b-section-mark" id="db-audit"><span class="num">02</span><span class="label">Competitive audit</span></div>
-        <p>I reviewed two references: <strong>National Geographic Kids</strong>, built for casual browsing — bright cards, games, and videos, but no interactive map or way to see where a species actually lived, and no taxonomy detail. And <strong>DinosaurPictures.org</strong>, built as a research tool — real search and filters by period, region, diet, and type, plus an interactive globe, but no designed visual identity.</p>
-        <p>That gap became the brief: the audit showed search, filters, and a location map were genuinely useful, while a dry, list-only layout proved that data alone isn't engaging — so I invested in more visual content to keep the experience approachable.</p>
-      </section>
+    <p>This prioritization shaped the project's six sprints. We began with project kickoff and establishing a shared vision statement, followed by defining the MVP and prioritizing key features. Next, we set up the product backlog, created low-fidelity wireframes, and established the team's GitHub workflow. The following three sprints focused on design, development, testing, and deployment to production. The final sprint was dedicated to project wrap-up, bug fixes, and final refinements before launch.</p>
 
-      <section>
-        <div class="b-section-mark" id="db-strategy"><span class="num">03</span><span class="label">Strategy</span></div>
-        <h2>Six weeks. <em>One</em> MoSCoW board.</h2>
-        <p>Based on the competitive analysis and the MVP goals, we prioritized the product requirements using the MoSCoW framework. Since there wasn't enough time to implement every possible feature, we focused on the ones that delivered the most value.</p>
+  </Fragment>
 
-        <figure class="b-figure">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-moscow.png" alt="MoSCoW prioritization board — Must have, Should have, Could have, and Won't have sticky notes for Dino Studio features">
-          </div>
-          <figcaption>The requirements board.</figcaption>
-        </figure>
+  <Fragment slot="db-ia">
+    <p>I sketched low-fidelity wireframes and user stories early, before any visual design, to pin down the core flows — searching or filtering by name, country, weight, diet, and length; browsing dinosaurs by location on a world map; and drilling into a single dinosaur's full detail view. Getting this structure agreed with the team first meant the later visual and technical work had a stable shape to build against.</p>
 
-        <p>This prioritization shaped the project's six sprints. We began with project kickoff and establishing a shared vision statement, followed by defining the MVP and prioritizing key features. Next, we set up the product backlog, created low-fidelity wireframes, and established the team's GitHub workflow. The following three sprints focused on design, development, testing, and deployment to production. The final sprint was dedicated to project wrap-up, bug fixes, and final refinements before launch.</p>
-
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="db-ia"><span class="num">04</span><span class="label">Wireframes &amp; user stories</span></div>
-        <p>I sketched low-fidelity wireframes and user stories early, before any visual design, to pin down the core flows — searching or filtering by name, country, weight, diet, and length; browsing dinosaurs by location on a world map; and drilling into a single dinosaur's full detail view. Getting this structure agreed with the team first meant the later visual and technical work had a stable shape to build against.</p>
-
-        <div class="b-figure-row">
-          <figure class="b-figure">
-            <div class="b-figure-frame">
-              <img src="visuals/dino-user-story-01.png" alt="Hand-drawn wireframe of an interactive world map with a search panel, pinned to a user story about discovery locations">
-            </div>
-            <figcaption>"As a user, I can explore an interactive map displaying the locations where dinosaurs have been discovered."</figcaption>
-          </figure>
-
-          <figure class="b-figure">
-            <div class="b-figure-frame">
-              <img src="visuals/dino-user-story-02.png" alt="Hand-drawn wireframe of toggleable diet and type charts, pinned to a user story about visualizing distributions">
-            </div>
-            <figcaption>"As user, I can toggle between different charts to visualize the distribution of dinosaur diets and types."</figcaption>
-          </figure>
+    <div class="b-figure-row">
+      <figure class="b-figure">
+        <div class="b-figure-frame">
+          <img src="visuals/dino-user-story-01.png" alt="Hand-drawn wireframe of an interactive world map with a search panel, pinned to a user story about discovery locations">
         </div>
-      </section>
+        <figcaption>"As a user, I can explore an interactive map displaying the locations where dinosaurs have been discovered."</figcaption>
+      </figure>
 
-      <section>
-        <div class="b-section-mark" id="db-prototyping"><span class="num">05</span><span class="label">Prototyping</span></div>
-        <p>To move quickly against the deadline, I used Google Looker Studio to rapidly prototype how the dataset's diet and type breakdowns could be visualized. It let me show the team a working version of the charts almost immediately, which kick-started the rest of the interactive dashboard.</p>
-
-        <figure class="b-figure">
-          <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <div class="b-figure-video">
-              <iframe src="https://player.vimeo.com/video/959470985?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;controls=0" title="Looker Studio prototype of the dinosaur diet and type distribution charts" style="border:0" allow="autoplay; picture-in-picture" sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms"></iframe>
-            </div>
-          </div>
-          <figcaption>Prototyped in Looker Studio.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="db-testing"><span class="num">06</span><span class="label">Usability testing</span></div>
-        <p>I conducted two rounds of usability testing with five potential users. During usability testing, participants completed key tasks while sharing their thoughts and challenges.</p>
-
-        <h3>First round of usability testing</h3>
-
-        <figure class="b-figure b-annotated">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-usability-01.png" alt="First-round usability testing wireframe of the search and dinosaur detail flows">
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 37.5%" data-note="Overlapping pins in high-density regions make individual selection difficult.">1</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 67.5%" data-note="The detail section is missing key information like species, diet, and weight.">2</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 91%" data-note="The charts rely purely on visual slices and lack exact numbers or percentages.">3</button>
-            <div class="b-popover" role="tooltip"></div>
-          </div>
-          <figcaption>Wireframe with first-round usability findings — tap a pin for detail.</figcaption>
-        </figure>
-
-        <h3>Second round of usability testing</h3>
-
-        <p>In response, I added a scrollable dinosaur list beside the map, since overlapping pins had made it hard to select a single dinosaur, and rebalanced the detail page with the missing fields, like species, diet, and weight. This round surfaced a few new issues, including a participant noting, "I know the numbers but I can't picture how big these things actually were." Across both rounds, the most consistent theme was that the page felt informative but not engaging, fun, or gamified enough.</p>
-
-        <figure class="b-figure b-annotated">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-usability-02.png" alt="Second-round usability testing wireframe of the homepage, map, and search flows">
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 73%" data-note="It looks more like a count chart than a timeline.">4</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
-            <div class="b-popover" role="tooltip"></div>
-          </div>
-          <figcaption>Wireframe with second-round usability findings — tap a pin for detail.</figcaption>
-        </figure>
-
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="db-technical"><span class="num">07</span><span class="label">Technical problems</span></div>
-        <h2>Simplify until it's <em>legible</em>.</h2>
-
-        <h3>1. Taxonomy visualization</h3>
-        <p>The taxonomy data was more complex than expected — rendered in full, it produced a very deep evolutionary tree that would have overwhelmed rather than informed the user. My first fix was an interactive diagram that pruned the tree down to just the selected dinosaur's branch, but even pruned, a tree layout spent most of its space on connecting lines rather than information. I replaced it with a straight breadcrumb of the selected dinosaur's lineage, paired with a ladder of clickable rungs — one per rank, each showing its sibling clades and how many dinosaurs fall under them, with the unselected ones collapsed behind a single "+N more" toggle instead of spread out across a canvas. Clicking any rung filters the whole app to that clade.</p>
-
-        <figure class="b-figure">
-          <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <iframe src="visuals/dino-taxonomy.html" title="Interactive dinosaur taxonomy visualization — switch between the original sprawling full tree and the simplified breadcrumb-and-ladder view for a selected dinosaur" loading="lazy" style="width:100%;height:660px;border:0;display:block;background:#f4f7f6;"></iframe>
-          </div>
-          <figcaption>Full tree (171 nodes) vs. the simplified breadcrumb-and-ladder view, same as the shipped prototype — toggle to compare.</figcaption>
-        </figure>
-
-        <h3>2. Map visualization</h3>
-        <p>The dataset only recorded country-level location data. A literal pin per dinosaur would have piled multiple dinosaurs on top of each other in the same country, making individual dinosaurs impossible to select. I used a choropleth map instead — highlighting the density of dinosaurs per country.</p>
-
-        <figure class="b-figure">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-map.gif" alt="Choropleth map showing dinosaur density by country, with a scrolling carousel for selecting individual dinosaurs">
-          </div>
-          <figcaption>From one pin per dinosaur to a choropleth of density by country.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="db-result"><span class="num">08</span><span class="label">High-fidelity &amp; result</span></div>
-        <h2>Everything, on <em>one</em> scroll.</h2>
-        <p>After refining the design through two rounds of usability testing, I designed it as a single-page, all-in-one learning tool for dinosaur enthusiasts of any age — search, map, taxonomy, and detail views, plus a news feed, all reachable by scrolling rather than navigating between pages.</p>
-        <p>The annotations below show how each usability finding was addressed and resolved in the final design.</p>
-
-        <div class="b-theme-carousel">
-          <div class="b-theme-track">
-            <figure class="b-figure b-annotated b-theme-slide">
-              <div class="b-figure-frame">
-                <img src="visuals/dino-result.png" alt="Full shipped page in dark mode — search and map, dinosaur detail, and charts in one continuous scroll">
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
-              </div>
-              <figcaption>The shipped page, top to bottom, in dark mode — tap a pin for detail.</figcaption>
-            </figure>
-            <figure class="b-figure b-annotated b-theme-slide">
-              <div class="b-figure-frame">
-                <img src="visuals/dino-result-light.png" alt="Full shipped page in light mode — search and map, dinosaur detail, and charts in one continuous scroll">
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
-              </div>
-              <figcaption>The shipped page, top to bottom, in light mode — tap a pin for detail.</figcaption>
-            </figure>
-          </div>
-          <div class="b-theme-dots" role="group" aria-label="Switch between dark and light mode">
-            <button type="button" class="b-theme-dot is-active" data-index="0" aria-label="Show dark mode" aria-pressed="true"></button>
-            <button type="button" class="b-theme-dot" data-index="1" aria-label="Show light mode" aria-pressed="false"></button>
-          </div>
+      <figure class="b-figure">
+        <div class="b-figure-frame">
+          <img src="visuals/dino-user-story-02.png" alt="Hand-drawn wireframe of toggleable diet and type charts, pinned to a user story about visualizing distributions">
         </div>
+        <figcaption>"As user, I can toggle between different charts to visualize the distribution of dinosaur diets and types."</figcaption>
+      </figure>
+    </div>
+  </Fragment>
 
-        <p>Beyond the page above, the most consistent feedback across both rounds was that the site felt informative but not engaging or fun. To answer that, I also added a quiz that lets visitors test what they've just learned, and a news section that keeps the site feeling alive with fresh dinosaur stories, giving people a reason to explore and come back.</p>
+  <Fragment slot="db-prototyping">
+    <p>To move quickly against the deadline, I used Google Looker Studio to rapidly prototype how the dataset's diet and type breakdowns could be visualized. It let me show the team a working version of the charts almost immediately, which kick-started the rest of the interactive dashboard.</p>
 
-        <figure class="b-figure">
-          <div class="b-figure-frame">
-            <img src="visuals/dino-quiz-news.png" alt="The trivia quiz showing a wrong answer with the correct one revealed, followed by the Dino News cards">
-          </div>
-          <figcaption>The quiz and news sections — a wrong answer reveals the correct one along with the value behind every option, so a miss is still a chance to learn.</figcaption>
-        </figure>
-      </section>
-
-      <section>
-        <div class="b-section-mark" id="db-gaps"><span class="num">09</span><span class="label">Gaps and limitations</span></div>
-
-        <div class="b-gaps">
-          <ResearchCard title="Saved dinosaurs stay on one device." marker="Gap 01">
-            Bookmarks are stored in the browser itself, with no accounts behind them, so a list built on a laptop isn't there on a phone and disappears if someone clears their data. The bookmark answered a real usability finding, but "saved" currently means "remembered by this browser." Carrying the list in a shareable link would fix most of that without a backend.
-          </ResearchCard>
-          <ResearchCard title="The best interactions are undiscoverable." marker="Gap 02">
-            Dragging across the timeline or the size chart to filter by era or length is one of the most powerful moves in the product, and it rests on a line of small helper text with no onboarding and no first-run cue behind it. A visitor can use the whole page and leave without ever finding it.
-          </ResearchCard>
+    <figure class="b-figure">
+      <div class="b-figure-frame">
+        <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+        <div class="b-figure-video">
+          <iframe src="https://player.vimeo.com/video/959470985?badge=0&amp;autopause=0&amp;quality_selector=1&amp;player_id=0&amp;app_id=58479&amp;autoplay=1&amp;loop=1&amp;controls=0" title="Looker Studio prototype of the dinosaur diet and type distribution charts" style="border:0" allow="autoplay; picture-in-picture" sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms"></iframe>
         </div>
-      </section>
+      </div>
+      <figcaption>Prototyped in Looker Studio.</figcaption>
+    </figure>
+  </Fragment>
 
-      <section class="b-reflection" id="db-conclusion">
-        <div class="b-reflection-mark">10 · Conclusion</div>
-        <p>Dino Studio proves that a genuinely large, serious dataset doesn't have to be traded off against being approachable.</p>
-        <p class="note">The hardest part was never the content itself — it was presenting a vast amount of information on a single page without overwhelming the user, and building interactive visualizations, like the map and the charts, that stayed easy to interpret as the data got denser. Solving that taught me how to visualize complex data and design a dashboard that presents many things at once, and how to adapt quickly when a first solution — a full taxonomy tree, a pin-per-dinosaur map — didn't hold up against how complex the data actually was.</p>
-      </section>
+  <Fragment slot="db-testing">
+    <p>I conducted two rounds of usability testing with five potential users. During usability testing, participants completed key tasks while sharing their thoughts and challenges.</p>
 
-    </article>
-  </div>
+    <h3>First round of usability testing</h3>
 
-</section>
+    <figure class="b-figure b-annotated">
+      <div class="b-figure-frame">
+        <img src="visuals/dino-usability-01.png" alt="First-round usability testing wireframe of the search and dinosaur detail flows">
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 37.5%" data-note="Overlapping pins in high-density regions make individual selection difficult.">1</button>
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 67.5%" data-note="The detail section is missing key information like species, diet, and weight.">2</button>
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 91%" data-note="The charts rely purely on visual slices and lack exact numbers or percentages.">3</button>
+        <div class="b-popover" role="tooltip"></div>
+      </div>
+      <figcaption>Wireframe with first-round usability findings — tap a pin for detail.</figcaption>
+    </figure>
+
+    <h3>Second round of usability testing</h3>
+
+    <p>In response, I added a scrollable dinosaur list beside the map, since overlapping pins had made it hard to select a single dinosaur, and rebalanced the detail page with the missing fields, like species, diet, and weight. This round surfaced a few new issues, including a participant noting, "I know the numbers but I can't picture how big these things actually were." Across both rounds, the most consistent theme was that the page felt informative but not engaging, fun, or gamified enough.</p>
+
+    <figure class="b-figure b-annotated">
+      <div class="b-figure-frame">
+        <img src="visuals/dino-usability-02.png" alt="Second-round usability testing wireframe of the homepage, map, and search flows">
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 73%" data-note="It looks more like a count chart than a timeline.">4</button>
+        <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
+        <div class="b-popover" role="tooltip"></div>
+      </div>
+      <figcaption>Wireframe with second-round usability findings — tap a pin for detail.</figcaption>
+    </figure>
+
+  </Fragment>
+
+  <Fragment slot="db-technical">
+    <h2>Simplify until it's <em>legible</em>.</h2>
+
+    <h3>1. Taxonomy visualization</h3>
+    <p>The taxonomy data was more complex than expected — rendered in full, it produced a very deep evolutionary tree that would have overwhelmed rather than informed the user. My first fix was an interactive diagram that pruned the tree down to just the selected dinosaur's branch, but even pruned, a tree layout spent most of its space on connecting lines rather than information. I replaced it with a straight breadcrumb of the selected dinosaur's lineage, paired with a ladder of clickable rungs — one per rank, each showing its sibling clades and how many dinosaurs fall under them, with the unselected ones collapsed behind a single "+N more" toggle instead of spread out across a canvas. Clicking any rung filters the whole app to that clade.</p>
+
+    <figure class="b-figure">
+      <div class="b-figure-frame">
+        <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+        <iframe src="visuals/dino-taxonomy.html" title="Interactive dinosaur taxonomy visualization — switch between the original sprawling full tree and the simplified breadcrumb-and-ladder view for a selected dinosaur" loading="lazy" style="width:100%;height:660px;border:0;display:block;background:#f4f7f6;"></iframe>
+      </div>
+      <figcaption>Full tree (171 nodes) vs. the simplified breadcrumb-and-ladder view, same as the shipped prototype — toggle to compare.</figcaption>
+    </figure>
+
+    <h3>2. Map visualization</h3>
+    <p>The dataset only recorded country-level location data. A literal pin per dinosaur would have piled multiple dinosaurs on top of each other in the same country, making individual dinosaurs impossible to select. I used a choropleth map instead — highlighting the density of dinosaurs per country.</p>
+
+    <figure class="b-figure">
+      <div class="b-figure-frame">
+        <img src="visuals/dino-map.gif" alt="Choropleth map showing dinosaur density by country, with a scrolling carousel for selecting individual dinosaurs">
+      </div>
+      <figcaption>From one pin per dinosaur to a choropleth of density by country.</figcaption>
+    </figure>
+  </Fragment>
+
+  <Fragment slot="db-result">
+    <h2>Everything, on <em>one</em> scroll.</h2>
+    <p>After refining the design through two rounds of usability testing, I designed it as a single-page, all-in-one learning tool for dinosaur enthusiasts of any age — search, map, taxonomy, and detail views, plus a news feed, all reachable by scrolling rather than navigating between pages.</p>
+    <p>The annotations below show how each usability finding was addressed and resolved in the final design.</p>
+
+    <div class="b-theme-carousel">
+      <div class="b-theme-track">
+        <figure class="b-figure b-annotated b-theme-slide">
+          <div class="b-figure-frame">
+            <img src="visuals/dino-result.png" alt="Full shipped page in dark mode — search and map, dinosaur detail, and charts in one continuous scroll">
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
+          </div>
+          <figcaption>The shipped page, top to bottom, in dark mode — tap a pin for detail.</figcaption>
+        </figure>
+        <figure class="b-figure b-annotated b-theme-slide">
+          <div class="b-figure-frame">
+            <img src="visuals/dino-result-light.png" alt="Full shipped page in light mode — search and map, dinosaur detail, and charts in one continuous scroll">
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
+          </div>
+          <figcaption>The shipped page, top to bottom, in light mode — tap a pin for detail.</figcaption>
+        </figure>
+      </div>
+      <div class="b-theme-dots" role="group" aria-label="Switch between dark and light mode">
+        <button type="button" class="b-theme-dot is-active" data-index="0" aria-label="Show dark mode" aria-pressed="true"></button>
+        <button type="button" class="b-theme-dot" data-index="1" aria-label="Show light mode" aria-pressed="false"></button>
+      </div>
+    </div>
+
+    <p>Beyond the page above, the most consistent feedback across both rounds was that the site felt informative but not engaging or fun. To answer that, I also added a quiz that lets visitors test what they've just learned, and a news section that keeps the site feeling alive with fresh dinosaur stories, giving people a reason to explore and come back.</p>
+
+    <figure class="b-figure">
+      <div class="b-figure-frame">
+        <img src="visuals/dino-quiz-news.png" alt="The trivia quiz showing a wrong answer with the correct one revealed, followed by the Dino News cards">
+      </div>
+      <figcaption>The quiz and news sections — a wrong answer reveals the correct one along with the value behind every option, so a miss is still a chance to learn.</figcaption>
+    </figure>
+  </Fragment>
+
+  <Fragment slot="db-gaps">
+
+    <div class="b-gaps">
+      <ResearchCard title="Saved dinosaurs stay on one device." marker="Gap 01">
+        Bookmarks are stored in the browser itself, with no accounts behind them, so a list built on a laptop isn't there on a phone and disappears if someone clears their data. The bookmark answered a real usability finding, but "saved" currently means "remembered by this browser." Carrying the list in a shareable link would fix most of that without a backend.
+      </ResearchCard>
+      <ResearchCard title="The best interactions are undiscoverable." marker="Gap 02">
+        Dragging across the timeline or the size chart to filter by era or length is one of the most powerful moves in the product, and it rests on a line of small helper text with no onboarding and no first-run cue behind it. A visitor can use the whole page and leave without ever finding it.
+      </ResearchCard>
+    </div>
+  </Fragment>
+
+  <Fragment slot="db-conclusion">
+    <p>Dino Studio proves that a genuinely large, serious dataset doesn't have to be traded off against being approachable.</p>
+    <p class="note">The hardest part was never the content itself — it was presenting a vast amount of information on a single page without overwhelming the user, and building interactive visualizations, like the map and the charts, that stayed easy to interpret as the data got denser. Solving that taught me how to visualize complex data and design a dashboard that presents many things at once, and how to adapt quickly when a first solution — a full taxonomy tree, a pin-per-dinosaur map — didn't hold up against how complex the data actually was.</p>
+  </Fragment>
+</CaseStudy>
 
 <CaseFooter project="homelon_case_study" name="Homelon">Real estate listings bury buyers in <em>information</em>. Homelon leads with comparison.</CaseFooter>
 
 <script is:inline>
-  // Scrollspy: highlight the TOC item for the last section whose marker has passed the offset line.
-  (function () {
-    const tocLinks = [...document.querySelectorAll('a[href^="#db-"]')];
-    if (!tocLinks.length) return;
-    const targets = tocLinks
-      .map(a => ({ link: a, el: document.getElementById(a.getAttribute('href').slice(1)) }))
-      .filter(t => t.el);
-    const OFFSET = 140;
-    let ticking = false;
-    function update() {
-      ticking = false;
-      let current = targets[0];
-      for (const t of targets) {
-        if (t.el.getBoundingClientRect().top <= OFFSET) current = t;
-        else break;
-      }
-      tocLinks.forEach(a => a.closest('li').classList.toggle('active', a === current.link));
-    }
-    function onScroll() {
-      if (!ticking) { requestAnimationFrame(update); ticking = true; }
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    update();
-  })();
-
   // Annotated-figure popovers: a pin opens a shared popover per figure,
   // filled with that pin's finding and positioned beside it (flipping side
   // to stay on-screen). Below 640px the popover becomes a fixed bottom
@@ -430,5 +376,4 @@ import '../styles/dino.css';
 
 
 </script>
-<ImageZoom />
 </Layout>

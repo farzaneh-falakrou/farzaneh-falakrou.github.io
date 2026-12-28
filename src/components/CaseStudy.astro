@@ -1,0 +1,85 @@
+---
+import Navigation from './Navigation.astro';
+import ImageZoom from './ImageZoom.astro';
+import '../styles/case-study.css';
+import '../styles/case-layout.css';
+
+interface Props {
+  id: string;
+  metadata: Record<string, string | string[]>;
+  sections: Record<string, string>;
+  reflection?: string;
+  serifEmphasis?: boolean;
+}
+
+const { id, metadata, sections, reflection, serifEmphasis } = Astro.props;
+const entries = Object.entries(sections).map(([anchor, title], index) => ({
+  anchor, title, number: String(index + 1).padStart(2, '0'),
+}));
+
+// Each key names both a public fragment and a page-authored Astro slot.
+if (!Astro.slots.has('opening')) throw Error('Missing opening for ' + id);
+if (reflection && !Object.hasOwn(sections, reflection)) throw Error('Unknown reflection ' + reflection);
+for (const { anchor } of entries) {
+  if (!Astro.slots.has(anchor)) throw Error('Missing study section ' + anchor);
+}
+for (const slot of Object.keys(Astro.slots)) {
+  if (slot !== 'opening' && !Object.hasOwn(sections, slot)) throw Error('Unlisted study section ' + slot);
+}
+---
+<section id={id} class:list={['case-study', { 'case-study--serif-emphasis': serifEmphasis }]}>
+  <Navigation />
+  <slot name="opening" />
+  <section class="b-meta">
+    {Object.entries(metadata).map(([label, value]) => (
+      <div>
+        <div class="b-meta-label">{label}</div>
+        <div class="b-meta-value">{[value].flat().map((line, i) => <>{i > 0 && <br />}{line}</>)}</div>
+      </div>
+    ))}
+  </section>
+  <div class="b-body">
+    <aside class="b-toc">
+      <div class="b-toc-label">Contents</div>
+      <ol class="b-toc-list">
+        {entries.map(({ anchor, number, title }, i) => (
+          <li class:list={{ active: i === 0 }}><a href={'#' + anchor}><span class="num">{number}</span> {title}</a></li>
+        ))}
+      </ol>
+    </aside>
+    <article class="b-article">
+      {entries.map(async ({ anchor, number, title }) => {
+        const closing = anchor === reflection;
+        const body = await Astro.slots.render(anchor);
+        return (
+          <section class:list={['b-section', { 'b-reflection': closing }]} id={closing ? anchor : undefined}>
+            {closing ? <div class="b-reflection-mark">{number} · {title}</div> : (
+              <div class="b-section-mark" id={anchor}><span class="num">{number}</span><span class="label">{title}</span></div>
+            )}
+            <Fragment set:html={body} />
+          </section>
+        );
+      })}
+    </article>
+  </div>
+</section>
+<ImageZoom />
+
+<script>
+  const links = Array.from(document.querySelectorAll<HTMLAnchorElement>('.case-study .b-toc-list a'));
+  const targets = links.map(link => document.getElementById(link.hash.slice(1))!);
+  const markerOffset = 140;
+  let pending = false;
+  function updateContents() {
+    pending = false;
+    const index = targets.findLastIndex(target => target.getBoundingClientRect().top <= markerOffset);
+    links.forEach((link, i) => link.parentElement?.classList.toggle('active', i === Math.max(index, 0)));
+  }
+  function scheduleUpdate() {
+    if (!pending) requestAnimationFrame(updateContents);
+    pending = true;
+  }
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  updateContents();
+</script>

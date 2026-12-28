@@ -71,3 +71,32 @@ for (const route of routes) {
     }
   });
 }
+
+// Prove a single theme-level override reaches every section, including new studies.
+test('shared study classes respond to spacing and type tokens without project IDs', async ({ page, viewport }) => {
+  await page.route(/vimeo\.com\//, route => route.abort());
+  for (const route of routes.slice(1)) {
+    await page.goto(route);
+    const results = await page.evaluate(() => {
+      const root = document.querySelector('.case-study');
+      root.removeAttribute('id');
+      const style = document.documentElement.style;
+      style.setProperty('--section-label-gap', '19px');
+      style.setProperty('--section-gap', '73px');
+      style.setProperty('--section-gap-small', '47px');
+      style.setProperty('--type-label', '15px');
+      const marks = [...root.querySelectorAll('.b-section-mark')];
+      const sections = [...root.querySelectorAll('.b-section + .b-section')];
+      return {
+        marks: marks.length,
+        gaps: [...new Set(marks.map(mark => getComputedStyle(mark).marginBottom))],
+        sizes: [...new Set(marks.map(mark => getComputedStyle(mark.querySelector('.label')).fontSize))],
+        spacing: [...new Set(sections.map(section => getComputedStyle(section).marginTop))],
+      };
+    });
+    expect(results.marks, route).toBeGreaterThan(0);
+    expect(results.gaps, route).toEqual(['19px']);
+    expect(results.sizes, route).toEqual(['15px']);
+    expect(results.spacing, route).toEqual([viewport.width <= 700 ? '47px' : '73px']);
+  }
+});
