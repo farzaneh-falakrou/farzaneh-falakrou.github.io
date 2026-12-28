@@ -1,4 +1,5 @@
 @import './case-study.css';
+@import './case-layout.css';
 
 #vb .b-cover-frame {
   background: var(--surface); border-radius: var(--radius-16);
@@ -12,18 +13,20 @@
 
 #vb .b-article { min-width: 0; }
 #vb .b-flow-scroller {
-  display: flex; gap: var(--space-28); align-items: flex-start; overflow-x: auto;
+  position: relative; display: flex; gap: var(--space-28); align-items: flex-start; overflow-x: auto;
   margin: var(--space-36) 0 var(--space-32); padding: var(--space-4); min-width: 0; max-width: 100%;
   scroll-snap-type: x proximity;
 }
-#vb .b-flow-scroller > figure { flex: 0 0 auto; margin: 0; scroll-snap-align: start; }
-#vb .b-flow-scroller > figure img { height: 560px; width: auto; display: block; border-radius: var(--radius-12); }
+#vb .b-flow-scroller > figure { flex: 1 1 0; min-width: 0; margin: 0; scroll-snap-align: start; }
+#vb .b-flow-scroller > figure img { height: auto; width: auto; max-width: 100%; max-height: min(560px, 70svh); margin-inline: auto; cursor: zoom-in; display: block; border-radius: var(--radius-12); }
 #vb .b-flow-dots { display: none; }
-#vb .b-flow-dots span {
-  width: 7px; height: 7px; border-radius: 50%; background: var(--line-2);
-  cursor: pointer; transition: background var(--duration-control), transform var(--duration-control);
+#vb .b-flow-dots button {
+  display: grid; place-items: center; width: 32px; height: 32px;
 }
-#vb .b-flow-dots span.active { background: var(--accent); transform: scale(1.25); }
+#vb .b-flow-dots button::after {
+  content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line-2);
+}
+#vb .b-flow-dots button[aria-current="true"]::after { background: var(--accent); transform: scale(1.25); }
 #vb .b-article em { font-family: var(--font-emphasis); font-style: italic; font-size: var(--text-18); color: var(--ink); }
 #vb .b-table {
   margin: var(--space-28) 0; width: 100%;
@@ -92,12 +95,6 @@
 #vb .b-tradeoff p { font-size: var(--text-16); }
 #vb .b-tradeoff p + p { margin-top: var(--space-10); color: var(--muted); }
 
-/* Gap cards — three-column */
-#vb .b-gaps {
-  display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-24);
-  margin: var(--space-32) 0;
-}
-#vb .b-gaps--two { grid-template-columns: repeat(2, 1fr); }
 #vb .b-gap-card h4 { font-family: var(--font-heading); font-size: var(--text-22); font-weight: 400; line-height: 1.15; }
 #vb .b-gap-card .img { height: 100px; font-size: var(--text-11); }
 
@@ -106,22 +103,7 @@
 
 
 @media (max-width: 760px) {
-  #vb .b-meta { grid-template-columns: repeat(2, 1fr); padding: var(--space-24) var(--space-24); gap: var(--space-24); }
-  #vb .b-body { grid-template-columns: 1fr; padding: var(--space-48) var(--space-24) var(--space-72); gap: var(--space-40); }
-  #vb .b-toc { position: static; }
-  #vb .b-gaps { grid-template-columns: 1fr; max-width: 100%; }
-  #vb .b-flow-dots { display: flex; justify-content: center; gap: var(--space-9); margin: -16px 0 var(--space-8); }
+  #vb .b-flow-dots { display: flex; justify-content: center; margin: -16px 0 var(--space-8); }
   #vb .b-flow-scroller { scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; }
-  #vb .b-flow-scroller::-webkit-scrollbar { display: none; }
   #vb .b-flow-scroller > figure { flex: 0 0 100%; scroll-snap-align: center; text-align: center; }
-  #vb .b-flow-scroller > figure img { height: auto; width: 100%; margin: 0 auto; }
 }
-
-@media (max-width: 640px) {
-  #vb .b-hero { padding: var(--space-130) var(--space-20) var(--space-40); }
-  #vb .b-hero-eyebrow { margin-bottom: var(--space-16); }
-  #vb .b-hero h1 { font-size: var(--type-case-small); margin-bottom: var(--space-24); }
-  #vb .b-toc { display: none; }
-}
-#vb .b-flow-scroller { scrollbar-width: none; -ms-overflow-style: none; }
-#vb .b-flow-scroller::-webkit-scrollbar { display: none; }

@@ -84,11 +84,11 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a ${resolveToken('--radius-card')} radius and its image uses ${resolveToken('--radius-preview')}. Both existing pill radii are retained.</p>
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
 <section id="components"><h2>04 &nbsp; Components in context</h2>
-<p>SplitSmart stacks its article at 760px and hides the contents at 640px. Other studies use 1100px and 700px. The homepage cards stack at 900px.</p>
+<p>All studies place contents above the article at 1100px and hide them at 700px. The homepage introduction, project cards and About section stack at 900px.</p>
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
 <div id="samples">${dock}${preview}${article}${footer}</div></section>
 <section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
-<p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. The contact dialog needs a separate keyboard focus review.</p></section>
+<p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. Check the dialog with Tab and Escape from each contact link.</p></section>
 <section id="tokens"><h2>06 &nbsp; Token inventory</h2><input aria-label="Filter tokens" placeholder="Find a name or value"><div class="list">${inventory}</div></section>
 <script>
 for(const f of document.querySelectorAll('iframe')){

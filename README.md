@@ -52,9 +52,9 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | global.css | Base elements, wordmark, navigation and responsive dock |
 | home.css | Homepage, ProjectCard and contact form |
 | case-study.css | Shared hero, metadata, article, contents and footer |
-| case-layout.css | Responsive case layout for Dino Studio, Homelon and Top-notch |
+| case-layout.css | Shared responsive layout for all four studies |
 | phone-studies.css | Homelon and Top-notch galleries, zoom and research figures |
-| dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart's separate responsive layout |
+| dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
 
 ### Changing the site
 

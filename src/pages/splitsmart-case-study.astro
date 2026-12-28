@@ -101,15 +101,15 @@ import '../styles/splitsmart.css';
 
         <div class="b-flow-scroller">
           <figure class="b-figure">
-            <img src="visuals/flows/flow-a-add-expense-t.png" alt="Add-expense flow — entry from the Overview header or a group detail opens the Add expense screen (group pre-filled, title, amount, date, category, paid by, split equally); a save-or-cancel decision either returns to the entry point on cancel or, on Add expense, saves and recalculates balances for the whole group before returning to origin">
+            <a href="visuals/flows/flow-a-add-expense-t.png"><img src="visuals/flows/flow-a-add-expense-t.png" alt="Add-expense flow — entry from the Overview header or a group detail opens the Add expense screen (group pre-filled, title, amount, date, category, paid by, split equally); a save-or-cancel decision either returns to the entry point on cancel or, on Add expense, saves and recalculates balances for the whole group before returning to origin"></a>
             <figcaption>Add an expense user flow.</figcaption>
           </figure>
           <figure class="b-figure">
-            <img src="visuals/flows/flow-b-settle-up-t.png" alt="Settle-up flow — entry from the Settle up nav, the Overview debts card, or a group detail opens the Settle up screen (net balance, you'll receive / you owe / all clear); a decision to clear everyone (batch: pay all or remind all with the minimum number of transfers) or one person branches to a per-person screen where, depending on whether you're owed or you owe, you send a reminder or pay via Apple/Google Pay, bank, or PayPal — each path reducing open balances">
+            <a href="visuals/flows/flow-b-settle-up-t.png"><img src="visuals/flows/flow-b-settle-up-t.png" alt="Settle-up flow — entry from the Settle up nav, the Overview debts card, or a group detail opens the Settle up screen (net balance, you'll receive / you owe / all clear); a decision to clear everyone (batch: pay all or remind all with the minimum number of transfers) or one person branches to a per-person screen where, depending on whether you're owed or you owe, you send a reminder or pay via Apple/Google Pay, bank, or PayPal — each path reducing open balances"></a>
             <figcaption>Settle up user flow.</figcaption>
           </figure>
         </div>
-        <div class="b-flow-dots" data-flow-dots aria-hidden="true"></div>
+        <div class="b-flow-dots" data-flow-dots role="group" aria-label="User flow selection"></div>
       </section>
 
       <section>
@@ -278,8 +278,9 @@ import '../styles/splitsmart.css';
     const figs = [...scroller.querySelectorAll('figure')];
     if (figs.length < 2) return;
     figs.forEach((_, i) => {
-      const d = document.createElement('span');
-      if (i === 0) d.classList.add('active');
+      const d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', figs[i].querySelector('figcaption').textContent);
       d.addEventListener('click', () => {
         const left = figs[i].offsetLeft - (scroller.clientWidth - figs[i].offsetWidth) / 2;
         scroller.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
@@ -294,7 +295,7 @@ import '../styles/splitsmart.css';
         const d = Math.abs((f.offsetLeft + f.offsetWidth / 2) - center);
         if (d < best) { best = d; idx = i; }
       });
-      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      dots.forEach((d, i) => d.setAttribute('aria-current', String(i === idx)));
     }
     scroller.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);

@@ -49,7 +49,6 @@ import '../styles/home.css';
   <section class="work" id="work">
     <div class="work-head">
       <h2 class="work-title">Selected <em>work</em></h2>
-      <div class="work-meta">03 of 03 · view all →</div>
     </div>
 
     <div class="work-grid">
@@ -100,7 +99,7 @@ import '../styles/home.css';
     <div class="about-head">— About</div>
     <div class="about-grid">
       <div>
-        <h2 class="about-title">I started as an <em>architect</em> —<br>which means I still<br>think in structure,<br>not just surface.</h2>
+        <h2 class="about-title">I started as an <em>architect</em> —<br> which means I still<br> think in structure,<br> not just surface.</h2>
         <div class="about-text">
           <p>Hi, I'm Farzaneh, a UX/UI Product Designer with a background in architecture.</p>
           <p>Architecture taught me to design for how people actually move through a space, and to lead teams doing it. When I moved into product design, the same instinct carried over: user-centred solutions, not decoration, interfaces that hold up under real use, not just in a mockup.</p>
@@ -234,28 +233,20 @@ import '../styles/home.css';
       const form = document.getElementById('contactForm');
       const status = document.getElementById('cmStatus');
       const btn = form.querySelector('.mform-submit');
-      let lastFocus = null;
-
-      function open(e) {
-        if (e) e.preventDefault();
-        lastFocus = document.activeElement;
-        modal.classList.add('open');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-        const first = form.querySelector('input, textarea');
-        if (first) setTimeout(() => first.focus(), 60);
-      }
-      function close() {
-        modal.classList.remove('open');
-        modal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-        if (lastFocus) lastFocus.focus();
-      }
-
-      document.querySelectorAll('[data-open-modal]').forEach(el => el.addEventListener('click', open));
-      modal.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', close));
-      modal.addEventListener('click', e => { if (e.target === modal) close(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) close(); });
+      let opener;
+      document.querySelectorAll('[data-open-modal]').forEach(link => {
+        link.addEventListener('click', event => {
+          event.preventDefault();
+          opener = link;
+          modal.showModal();
+          modal.scrollTop = 0;
+        });
+      });
+      modal.querySelector('[data-close-modal]').addEventListener('click', () => modal.close());
+      modal.addEventListener('click', event => {
+        if (event.target === modal) modal.close();
+      });
+      modal.addEventListener('close', () => opener?.focus({ preventScroll: true }));
 
       form.addEventListener('submit', function(e) {
         e.preventDefault();
@@ -290,8 +281,8 @@ import '../styles/home.css';
   </script>
 
   <!-- ─────────── CONTACT MODAL (Web3Forms — no backend) ─────────── -->
-  <div class="modal-overlay" id="contactModal" aria-hidden="true">
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="cmTitle">
+  <dialog class="modal-overlay" id="contactModal" aria-labelledby="cmTitle">
+    <div class="modal-card">
       <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
       <div class="modal-eyebrow">— Let's talk</div>
       <h2 class="modal-title" id="cmTitle">Get in touch</h2>
@@ -304,7 +295,7 @@ import '../styles/home.css';
         <div class="mform-row">
           <div class="mfield">
             <label for="cmName">Name</label>
-            <input id="cmName" type="text" name="name" placeholder="Your name" required>
+            <input id="cmName" autofocus type="text" name="name" placeholder="Your name" required>
           </div>
           <div class="mfield">
             <label for="cmEmail">Email</label>
@@ -319,5 +310,5 @@ import '../styles/home.css';
         <p class="mform-status" id="cmStatus" role="status" aria-live="polite"></p>
       </form>
     </div>
-  </div>
+  </dialog>
 </Layout>

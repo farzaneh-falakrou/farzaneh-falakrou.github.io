@@ -81,10 +81,6 @@ body.dark-section .brand { color: var(--bg); }
   .dock-cta .dock-cta-label { display: none; }
   .brand { top: 20px; left: 20px; font-size: var(--text-20); }
 }
-@media (max-width: 380px) {
-  .dock a[data-anchor="about"] { display: none; }
-}
-
 .dock:focus-within { transform: translateX(-50%); }
 @media (prefers-reduced-motion: reduce) {
   .dock { transition: none; }

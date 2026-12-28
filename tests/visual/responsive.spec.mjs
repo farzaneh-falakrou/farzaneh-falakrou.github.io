@@ -1,0 +1,64 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/vimeo\.com\//, route => route.abort());
+});
+
+test('each contact link opens a keyboard-accessible dialog', async ({ page }) => {
+  await page.goto('/');
+  const dialog = page.getByRole('dialog');
+  for (const link of await page.locator('[data-open-modal]').all()) {
+    await link.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('#cmName')).toBeFocused();
+    for (const id of ['cmEmail', 'cmMsg']) {
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#' + id)).toBeFocused();
+    }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(link).toBeFocused();
+  }
+});
+
+test('stacked cards align and the homepage keeps its reading width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 390, 640, 641, 768, 900]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator('#dock a[href="#about"]')).toBeVisible();
+    const columns = await page.locator('.work-card').evaluateAll(cards => cards.map(card =>
+      ['.work-name', '.work-preview'].map(sel => card.querySelector(sel).getBoundingClientRect().left)));
+    for (const [title, image] of columns) expect(title).toBeCloseTo(image, 0);
+    for (const selector of ['.about-text', '.hero-sub-text']) {
+      expect((await page.locator(selector).boundingBox()).width).toBeGreaterThan(width * .78);
+    }
+  }
+});
+
+test('case studies keep the article centered and clear the dock', async ({ page }) => {
+  for (const path of ['splitsmart-case-study', 'homelon_case_study', 'dino_studio_case_study', 'top_notch_case_study']) {
+    await page.goto('/' + path + '/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 701, 760, 761, 768, 1100]) {
+      await page.setViewportSize({ width, height: 800 });
+      const article = await page.locator('.b-article').boundingBox();
+      const dock = await page.locator('#dock').boundingBox();
+      const label = await page.locator('.b-hero-eyebrow').boundingBox();
+      expect(label.y - dock.y - dock.height).toBeGreaterThan(15);
+      expect(article.width).toBeGreaterThan(Math.min(700, width * .85));
+      expect(article.x + article.width / 2).toBeCloseTo(width / 2, 0);
+    }
+  }
+});
+
+test('SplitSmart flow diagrams fit and can be selected by keyboard', async ({ page }) => {
+  await page.goto('/splitsmart-case-study/');
+  for (const width of [761, 760, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    const image = await page.locator('.b-flow-scroller img').first().boundingBox();
+    expect(image.height).toBeLessThanOrEqual(490);
+  }
+  const next = page.locator('.b-flow-dots button').last();
+  await next.press('Enter');
+  await expect(next).toHaveAttribute('aria-current', 'true');
+});
