@@ -67,7 +67,6 @@
   --about-breaks: none;
   --about-wrap: balance;
   --shadow-card-hover: none;
-  --portrait-filter: grayscale(1);
   --rule-meta: var(--ink);
   --rule-figure: 1px solid var(--accent);
   --figure-inset: var(--space-12);
