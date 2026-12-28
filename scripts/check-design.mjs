@@ -1,4 +1,4 @@
-import { contrastRatio } from './contrast.mjs';
+import { contrastPairs, contrastRatio } from './contrast.mjs';
 import { sheets, tokens, resolveToken } from './tokens.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import postcss from 'postcss';
@@ -38,17 +38,7 @@ for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && !sheets.in
     });
   }
 }
-for (const [foreground, backgrounds, minimum] of [
-  ['accent-text', ['bg', 'surface'], 4.5],
-  ['accent-display', ['bg', 'surface'], 3],
-  ['accent-indicator', ['bg', 'surface'], 3],
-  ['accent-on-dark', ['ink', 'ink-2'], 4.5],
-  ['on-accent', ['accent'], 4.5],
-  ['ink', ['dock-hover'], 4.5],
-  ['footer-text', ['footer-bg'], 4.5],
-  ['footer-accent', ['footer-bg'], 4.5],
-  ['accent-text', ['accent-soft'], 3],
-]) {
+for (const [foreground, backgrounds, minimum] of contrastPairs) {
   for (const background of backgrounds) {
     const ratio = contrastRatio(resolveToken('--' + foreground), resolveToken('--' + background));
     if (ratio < minimum) errors.push(foreground + ' on ' + background + ' needs ' + minimum + ':1 contrast');

@@ -31,7 +31,10 @@ import '../styles/image-zoom.css';
     const rect = image.getBoundingClientRect();
     const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
     const y = event?.detail ? (event.clientY - rect.top) / rect.height : 0.5;
-    const { naturalWidth: width, naturalHeight: height, alt, currentSrc: src } = image;
+    // Preview density can change independently of the original zoom source.
+    const { src, alt } = image;
+    const width = Number(image.getAttribute('width')) || image.naturalWidth;
+    const height = Number(image.getAttribute('height')) || image.naturalHeight;
     const root = document.documentElement;
     const previous = root.style.overflow;
     function restore() {

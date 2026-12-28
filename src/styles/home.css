@@ -41,13 +41,30 @@ body { text-rendering: auto; }
    MARQUEE (skills strip)
    ─────────────────────────────────────────────────────────── */
 .marquee {
+  position: relative;
   background: var(--ink); color: var(--bg);
   padding: var(--space-18) 0; overflow: hidden;
   white-space: nowrap; border-radius: var(--radius-4);
   margin: 0 var(--space-40) 60px;
 }
 .marquee-track {
-  display: inline-flex; gap: var(--space-48); animation: scroll 36s linear infinite;
+  display: inline-flex; animation: scroll 36s linear infinite;
+}
+.skills { display: flex; gap: var(--space-48); padding-right: var(--space-48); }
+.motion-toggle {
+  position: absolute; inset: 0 0 0 auto; width: var(--space-44);
+  background: var(--ink); color: var(--bg); cursor: pointer;
+}
+.motion-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+.marquee.paused .marquee-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .pulse-dot { animation: none; }
+  .motion-toggle, .skills[aria-hidden="true"], .skills .dot { display: none; }
+  .marquee-track { display: block; }
+  .skills {
+    flex-wrap: wrap; justify-content: center; padding: 0 var(--space-12);
+    gap: var(--space-8) var(--space-24); white-space: normal; text-align: center;
+  }
 }
 .marquee span { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
 .marquee span.dot { color: var(--accent-on-dark); opacity: 1; }
@@ -294,7 +311,7 @@ html:has(#contactModal[open]) { overflow: hidden; }
   border-radius: var(--radius-panel); padding: 13px 15px; width: 100%;
   transition: border-color var(--duration-fast), background var(--duration-fast);
 }
-.mfield input::placeholder, .mfield textarea::placeholder { color: var(--muted-2); }
+.mfield input::placeholder, .mfield textarea::placeholder { color: var(--muted-2); opacity: 1; }
 .mfield input:focus, .mfield textarea:focus { outline: none; border-color: var(--accent-indicator); background: var(--surface); }
 .mfield textarea { resize: vertical; min-height: 120px; }
 .mform-hp { position: absolute; left: -9999px; opacity: 0; }

@@ -1,5 +1,5 @@
 import { theme } from '../src/styles/theme.mjs';
-import { contrastRatio } from './contrast.mjs';
+import { contrastPairs, contrastRatio } from './contrast.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { css, tokens, resolveToken } from './tokens.mjs';
@@ -17,7 +17,7 @@ const sample = ($, selector, base = '/') => {
     const path = new URL($(el).attr('src'), 'https://portfolio.local' + base).pathname;
     const mime = /\.jpe?g$/i.test(path) ? 'image/jpeg' : 'image/png';
     const data = readFileSync('dist' + path).toString('base64');
-    $(el).attr('src', 'data:' + mime + ';base64,' + data);
+    $(el).removeAttr('srcset sizes').attr('src', 'data:' + mime + ';base64,' + data);
   });
   return $.html(block);
 };
@@ -65,10 +65,10 @@ const spacing = list(k => k.startsWith('--space-'), (k,v) =>
 const corners = list(k => k.startsWith('--radius-'), (k,v) =>
   `<div><div class="corner" style="border-radius:var(${k})"></div><code>${k}</code></div>`);
 const inventory = list(() => true, (k,v) => `<div><code>${k}</code><span>${v}</span></div>`);
-const contrast = [['ink','bg'],['accent','bg'],['accent','surface'],['muted-2','surface'],['accent-display','bg'],['accent-text','bg'],['accent-text','surface'],['muted','surface'],['on-accent','accent'],['footer-text','footer-bg'],['footer-accent','footer-bg'],['accent-on-dark','ink'],['accent-on-dark','ink-2'],['accent-indicator','bg']].map(([a,b]) => {
+const contrast = contrastPairs.flatMap(([a, backgrounds]) => backgrounds.map(b => {
   const ratio = contrastRatio(resolveToken('--' + a), resolveToken('--' + b));
   return `<div><code>${a} on ${b}</code><span>${ratio.toFixed(2)}:1 · ${ratio>=4.5?'Normal text':ratio>=3?'Large text only':'Below 3:1'}</span></div>`;
-}).join('');
+})).join('');
 const page = `<!doctype html><html lang="en" data-theme="${theme}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farzaneh Falakrou · Design system</title>
 ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
@@ -89,7 +89,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a ${resolveToken('--radius-card')} radius and its image uses ${resolveToken('--radius-preview')}. Both existing pill radii are retained.</p>
 <h3>Case study media</h3>
 <p>Use ${resolveToken('--radius-media')} corners and ${resolveToken('--media-space')} around media groups, reduced to ${resolveToken('--media-space-small')} at 600px and below. Leave ${resolveToken('--caption-gap')} above captions. Align with the image edge and centre gallery captions under controls.</p>
-<p>Select an image or press Enter to inspect it in PhotoSwipe. Drag to pan, pinch or scroll to zoom, and press Escape to return. Keep pins and gallery controls separate.</p>
+<p>Select an image or press Enter to inspect it in PhotoSwipe. Drag to pan, pinch or scroll to zoom, and press Escape to return. The build generates responsive previews. PhotoSwipe opens the original. Gallery markers use --gallery-dot inside --gallery-target hit areas.</p>
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
 <section id="components"><h2>04 &nbsp; Components in context</h2>
 <p>All studies place contents above the article at 1100px and hide them at 700px. The homepage introduction, project cards and About section stack at 900px.</p>
@@ -97,7 +97,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
 <div id="samples">${dock}${preview}${article}${evidence}${cards}${footer}</div></section>
 <section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
-<p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. Check the dialog with Tab and Escape from each contact link.</p></section>
+<p>Reduced motion keeps skills static, stops pin and status pulses and skips animated navigation. Check the skills pause button with motion enabled. Check the dialog with Tab and Escape from each contact link.</p></section>
 <section id="tokens"><h2>06 &nbsp; Token inventory</h2><input aria-label="Filter tokens" placeholder="Find a name or value"><div class="list">${inventory}</div></section>
 <script>
 for(const f of document.querySelectorAll('iframe')){

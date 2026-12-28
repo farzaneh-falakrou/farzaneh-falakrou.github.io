@@ -74,6 +74,10 @@ Change panel padding, grid gaps, quote insets, type sizes and result weight in `
 
 ### Case study media
 
+Write local images with a public src and alt text. The Astro build hook in `scripts/images.mjs` adds dimensions, eager case covers, lazy offscreen media and cached WebP previews for larger raster images. It preserves vectors, animations and original URLs. Use `npm run build` and `npm run preview` to test delivery. The dev server uses the originals. The local guide embeds originals for offline use.
+
+Gallery buttons share `--gallery-target` and `--gallery-dot` in semantic.css. Keep targets at least 24px wide and high. Motion preferences apply to the skills list, pulses, scroll jumps and gallery transitions. Add text and surface pairs to `scripts/contrast.mjs` for both the guide and the checker.
+
 Include `ImageZoom.astro` once per study. It enhances images in `.b-figure` and Swiper slides, excluding logo specifications and generated screen overlays. Use descriptive alt text. Keep annotation positions in percentages relative to the image. Phone bezels stay in the gallery. PhotoSwipe loads on first use.
 
 Edit `--media-space`, `--media-space-small`, `--radius-media` and `--caption-gap` in semantic.css. Shared figure and caption rules live in case-study.css. Viewer controls live in image-zoom.css.

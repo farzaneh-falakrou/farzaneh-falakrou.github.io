@@ -393,7 +393,7 @@ import '../styles/top.css';
     document.querySelectorAll('[data-sheet-slider]').forEach(function (root) {
       const cap = root.querySelector('[data-slider-caption]');
       new window.Swiper(root.querySelector('.swiper'), {
-        slidesPerView: 1, spaceBetween: 24, speed: 450, grabCursor: true, autoHeight: root.hasAttribute('data-auto-height'),
+        slidesPerView: 1, spaceBetween: 24, speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450, grabCursor: true, autoHeight: root.hasAttribute('data-auto-height'),
         pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
         navigation: { nextEl: root.querySelector('[data-slider-next]'), prevEl: root.querySelector('[data-slider-prev]') },
         on: { slideChange: function (sw) {
@@ -414,7 +414,7 @@ import '../styles/top.css';
         grabCursor: true,
         centeredSlides: true,
         slidesPerView: 'auto',
-        speed: 450,
+        speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450,
         coverflowEffect: { rotate: 32, stretch: 0, depth: 180, modifier: 1, slideShadows: false },
         pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
         navigation: {
@@ -447,7 +447,11 @@ import '../styles/top.css';
         if (!img) return;
         const r = img.getBoundingClientRect(), w = wrap.getBoundingClientRect(), d = window.devicePixelRatio || 1;
         const snap = v => Math.round(v * d) / d;
-        sharp.src = img.src;
+        if (!img.currentSrc) {
+          img.addEventListener('load', placeSharp, { once: true });
+          return;
+        }
+        sharp.src = img.currentSrc;
         sharp.style.left = snap(r.left) - w.left + 'px';
         sharp.style.top = snap(r.top) - w.top + 'px';
         sharp.style.visibility = 'visible';

@@ -311,7 +311,7 @@ import '../styles/homelon.css';
         grabCursor: true,
         centeredSlides: true,
         slidesPerView: 'auto',
-        speed: 450,
+        speed: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 450,
         coverflowEffect: { rotate: 32, stretch: 0, depth: 180, modifier: 1, slideShadows: false },
         pagination: { el: root.querySelector('.swiper-pagination'), clickable: true },
         navigation: {

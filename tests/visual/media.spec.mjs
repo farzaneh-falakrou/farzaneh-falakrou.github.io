@@ -13,11 +13,15 @@ for (const [route, selector] of [
     const image = page.locator(selector).first();
     await expect(image).toHaveAttribute('aria-haspopup', 'dialog');
     await image.evaluate(el => el.scrollIntoView({ block: 'center' }));
+    await image.evaluate(el => el.decode());
+    const original = await image.evaluate(el => el.src);
+    expect(await image.evaluate(el => el.currentSrc)).toContain('/_previews/');
     await image.hover();
     await expect(page.locator('.zoom-hint')).toHaveClass(/visible/);
     const viewer = page.locator('.pswp');
     await image.click();
     await expect(viewer.locator('.pswp__img').first()).toBeVisible();
+    await expect(viewer.locator('img.pswp__img').last()).toHaveAttribute('src', original);
     await page.keyboard.press('Escape');
     await expect(viewer).toHaveCount(0);
     await expect(image).toBeFocused();
@@ -41,3 +45,49 @@ for (const [route, selector] of [
     }
   });
 }
+
+test('skills can be paused and respect reduced motion', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('.marquee-track');
+  await expect(track).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.pulse-dot').first()).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('.motion-toggle')).toBeHidden();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.getByRole('button', { name: 'Pause skills animation' }).click();
+  await expect(track).toHaveCSS('animation-play-state', 'paused');
+  await page.getByRole('button', { name: 'Play skills animation' }).click();
+  await expect(track).toHaveCSS('animation-play-state', 'running');
+});
+
+test('gallery targets and reduced motion across studies', async ({ page }) => {
+  await page.route(/vimeo\.com\//, route => route.abort());
+  await page.setViewportSize({ width: 390, height: 900 });
+  for (const [path, selector] of [
+    ['splitsmart-case-study', '.b-flow-dots button'],
+    ['dino_studio_case_study', '.b-theme-dot'],
+    ['homelon_case_study', '.swiper-pagination-bullet'],
+    ['top_notch_case_study', '.swiper-pagination-bullet'],
+  ]) {
+    await page.goto('/' + path + '/');
+    const buttons = page.locator(selector);
+    await expect(buttons.first()).toBeVisible();
+    for (const [w, h] of await buttons.evaluateAll(els => els.map(el => [el.offsetWidth, el.offsetHeight]))) {
+      expect(Math.min(w, h)).toBeGreaterThanOrEqual(24);
+    }
+    if (path.startsWith('split')) {
+      const flow = page.locator('.b-flow-scroller img').first();
+      await flow.scrollIntoViewIfNeeded();
+      await flow.evaluate(el => el.decode());
+      expect((await flow.boundingBox()).width).toBeGreaterThan(320);
+    } else if (path.startsWith('dino')) {
+      const pin = page.locator('.b-pin').first();
+      await expect(pin).toHaveAccessibleDescription(await pin.getAttribute('data-note'));
+      expect(await pin.evaluate(el => getComputedStyle(el, '::before').animationName)).toBe('none');
+      await buttons.nth(1).press('Enter');
+      await expect(buttons.nth(1)).toHaveAttribute('aria-pressed', 'true');
+    } else {
+      await buttons.nth(1).press('Enter');
+      await expect(buttons.nth(1)).toHaveClass(/bullet-active/);
+    }
+  }
+});

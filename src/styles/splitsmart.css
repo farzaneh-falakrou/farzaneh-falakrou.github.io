@@ -20,13 +20,6 @@
 #vb .b-flow-scroller > figure { flex: 1 1 0; min-width: 0; margin: 0; scroll-snap-align: start; }
 #vb .b-flow-scroller > figure img { height: auto; width: auto; max-width: 100%; max-height: min(560px, 70svh); margin-inline: auto; cursor: zoom-in; display: block; border-radius: var(--radius-media); }
 #vb .b-flow-dots { display: none; }
-#vb .b-flow-dots button {
-  display: grid; place-items: center; width: 32px; height: 32px;
-}
-#vb .b-flow-dots button::after {
-  content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line-2);
-}
-#vb .b-flow-dots button[aria-current="true"]::after { background: var(--accent-indicator); transform: scale(1.25); }
 #vb .b-article em { font-family: var(--font-emphasis); font-style: var(--style-emphasis); font-size: var(--text-18); color: var(--ink); }
 #vb .b-pullquote {
   margin: var(--space-48) -40px;

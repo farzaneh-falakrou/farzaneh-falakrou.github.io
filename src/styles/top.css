@@ -6,9 +6,6 @@
    the bezel is a separate fixed overlay with a transparent screen hole,
    so only whichever card is centered appears to sit inside a real phone. */
 #hb .phone-slide-sharp { position: absolute; z-index: 2; pointer-events: none; box-shadow: none; visibility: hidden; }
-#hb .phone-slider .swiper-pagination, #hb .sheet-slider .swiper-pagination { position: static; margin-top: var(--space-14); display: flex; justify-content: center; gap: var(--space-6); }
-#hb .phone-slider .swiper-pagination-bullet, #hb .sheet-slider .swiper-pagination-bullet { width: 6px; height: 6px; background: var(--line); opacity: 1; margin: 0; }
-#hb .phone-slider .swiper-pagination-bullet-active, #hb .sheet-slider .swiper-pagination-bullet-active { background: var(--accent-indicator); }
 
 /* Figures — phone screens get an iPhone frame; everything else is a plain image */
 #hb .b-figure > img { display: block; max-width: 100%; height: auto; }

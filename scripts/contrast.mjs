@@ -15,3 +15,21 @@ export function contrastRatio(a, b) {
   const [low, high] = [luminance(a), luminance(b)].sort((x,y) => x-y);
   return (high + .05) / (low + .05);
 }
+
+export const contrastPairs = [
+  ['accent-text', ['bg', 'surface'], 4.5],
+  ['accent-display', ['bg', 'surface'], 3],
+  ['accent-indicator', ['bg', 'surface'], 3],
+  ['accent-on-dark', ['ink', 'ink-2'], 4.5],
+  ['on-accent', ['accent'], 4.5],
+  ['ink', ['dock-hover'], 4.5],
+  ['footer-text', ['footer-bg'], 4.5],
+  ['footer-accent', ['footer-bg'], 4.5],
+  ['accent-text', ['accent-soft'], 3],
+  ['muted-2', ['bg-2', 'surface'], 4.5],
+  ['success', ['surface'], 4.5],
+  ['error', ['surface'], 4.5],
+  ['on-dark-faint', ['footer-bg'], 4.5],
+  ['ink', ['bg'], 4.5],
+  ['muted', ['surface'], 4.5],
+];

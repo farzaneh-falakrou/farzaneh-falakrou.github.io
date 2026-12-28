@@ -60,6 +60,8 @@
 
   --card-padding: var(--space-24);
   --card-gap: var(--space-32);
+  --gallery-target: var(--space-32);
+  --gallery-dot: var(--space-8);
   --media-space: var(--space-32);
   --media-space-small: var(--space-24);
   --caption-gap: var(--space-12);

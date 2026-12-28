@@ -273,7 +273,7 @@ import '../styles/splitsmart.css';
       d.setAttribute('aria-label', figs[i].querySelector('figcaption').textContent);
       d.addEventListener('click', () => {
         const left = figs[i].offsetLeft - (scroller.clientWidth - figs[i].offsetWidth) / 2;
-        scroller.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        scroller.scrollTo({ left: Math.max(0, left), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       });
       wrap.appendChild(d);
     });

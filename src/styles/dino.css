@@ -33,13 +33,10 @@
 }
 #db .b-theme-track::-webkit-scrollbar { display: none; }
 #db .b-theme-slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
-#db .b-theme-dots { display: flex; justify-content: center; gap: var(--space-8); margin-top: var(--space-14); }
-#db .b-theme-dot {
-  width: 8px; height: 8px; padding: 0; border: none; border-radius: 50%;
-  background: var(--line-2); cursor: pointer;
-  transition: background var(--duration-fast) ease, transform var(--duration-fast) ease;
+#db .b-theme-dots { display: flex; justify-content: center; margin-top: var(--space-4); }
+@media (prefers-reduced-motion: reduce) {
+  #db .b-annotated .b-pin::before { animation: none; display: none; }
 }
-#db .b-theme-dot.is-active { background: var(--accent-indicator); transform: scale(1.25); }
 
 /* Centered via negative margins rather than a translate() transform, so
    a pin's inline top/left (its actual target position) and its hover

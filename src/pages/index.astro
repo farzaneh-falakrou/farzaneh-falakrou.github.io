@@ -3,6 +3,8 @@ import ProjectCard from '../components/ProjectCard.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
 import '../styles/home.css';
+
+const skills = ['UX Research', 'Product Design', 'Design Systems', 'Interaction', 'Prototyping', 'Branding', 'Information Architecture'];
 ---
 
 <Layout title="Farzaneh Falakrou — Portfolio">
@@ -28,21 +30,13 @@ import '../styles/home.css';
   <!-- ─────────── MARQUEE ─────────── -->
   <div class="marquee">
     <div class="marquee-track">
-      <span>UX Research</span><span class="dot">●</span>
-      <span>Product Design</span><span class="dot">●</span>
-      <span>Design Systems</span><span class="dot">●</span>
-      <span>Interaction</span><span class="dot">●</span>
-      <span>Prototyping</span><span class="dot">●</span>
-      <span>Branding</span><span class="dot">●</span>
-      <span>Information Architecture</span><span class="dot">●</span>
-      <span>UX Research</span><span class="dot">●</span>
-      <span>Product Design</span><span class="dot">●</span>
-      <span>Design Systems</span><span class="dot">●</span>
-      <span>Interaction</span><span class="dot">●</span>
-      <span>Prototyping</span><span class="dot">●</span>
-      <span>Branding</span><span class="dot">●</span>
-      <span>Information Architecture</span><span class="dot">●</span>
+      {[false, true].map(copy => (
+        <div class="skills" aria-hidden={copy}>
+          {skills.map(skill => <><span>{skill}</span><span class="dot" aria-hidden="true">●</span></>)}
+        </div>
+      ))}
     </div>
+    <button class="motion-toggle" type="button" aria-label="Pause skills animation">Ⅱ</button>
   </div>
 
   <!-- ─────────── WORK ─────────── -->
@@ -188,6 +182,12 @@ import '../styles/home.css';
   </footer>
 
   <script is:inline>
+    const motionToggle = document.querySelector('.motion-toggle');
+    motionToggle.addEventListener('click', () => {
+      const paused = motionToggle.closest('.marquee').classList.toggle('paused');
+      motionToggle.textContent = paused ? '▶' : 'Ⅱ';
+      motionToggle.setAttribute('aria-label', paused ? 'Play skills animation' : 'Pause skills animation');
+    });
     // ─── Dock active section tracking ───
     (function() {
       const links = document.querySelectorAll('#dock a[data-anchor]');
@@ -206,7 +206,7 @@ import '../styles/home.css';
       links.forEach(link => {
         link.addEventListener('click', () => {
           const target = document.getElementById(link.dataset.anchor);
-          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          if (target) target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         });
       });
     })();
