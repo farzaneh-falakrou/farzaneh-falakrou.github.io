@@ -29,7 +29,11 @@
   --type-project: clamp(36px, 4vw, 52px);
   --type-contact: clamp(56px, 7vw, 100px);
   --type-case: clamp(52px, 6.3vw, 90px);
-  --type-case-small: clamp(36px, 11.6vw, 56px);
+  --type-case-small: clamp(34px, 10.3vw, 60px);
+  --type-case-wide: min(4.55vw, 84px);
+  --type-case-long: min(var(--type-case-wide), 12cqi);
+  --type-case-longest: min(var(--type-case-wide), 11.5cqi);
+  --leading-case-wide: .99;
   --type-next: clamp(40px, 5.5vw, 72px);
   --type-about-small: clamp(36px, 9vw, 48px);
   --text-10: 10px;

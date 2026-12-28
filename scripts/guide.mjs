@@ -39,7 +39,7 @@ const hero = frame(home, "Homepage project drawings", sample(home,".hero"));
 const homeFooter = frame(home, 'Homepage footer', sample(home,'.footer'));
 const preview = frame(home, 'Homepage project card', sample(home,'.work-card'));
 const article = frame(study, 'Case study opening and article', `<div class="case-study case-study--serif-emphasis">
-  ${sample(study,'.b-hero')}${sample(study,'.b-cover','/splitsmart-case-study/')}${sample(study,'.b-meta')}
+  ${sample(study,'.b-opening','/splitsmart-case-study/')}${sample(study,'.b-meta')}
   <article class="b-article">${sample(study,'.b-article section')}</article></div>`);
 const beauty = load(read('dist/top_notch_case_study/index.html'));
 const property = load(read('dist/homelon_case_study/index.html'));
@@ -94,7 +94,7 @@ ${fonts}
 <h3>Shared study sections</h3>
 <p>CaseStudy generates the article and Contents from one section list. Edit .b-section-mark for numbered labels across all studies. The gap between sections is ${resolveToken('--section-gap')} on desktop and ${resolveToken('--section-gap-small')} up to 700px. Labels have ${resolveToken('--section-label-gap')} below them.</p>
 <h3>Case study openings</h3>
-<p>CaseOpening uses balanced titles up to ${resolveToken('--case-title-width')}. The gap before the cover is ${resolveToken('--case-cover-gap')} on desktop and ${resolveToken('--case-cover-gap-small')} up to 700px. Keep short names together with .keep and desktop phrases with .keep-wide.</p>
+<p>Above 1280px, CaseOpening shares the homepage gutters and places the artwork beside the title. From 701px to 1280px, the centred layout leaves ${resolveToken('--case-cover-gap')} before the artwork. At 700px and below, the artwork follows the title with ${resolveToken('--case-cover-gap-small')} before the summary. Use .b-sentence for mobile phrases and .b-line for wide headline breaks.</p>
 <h3>Case study media</h3>
 <p>Use <code>CaseFigure</code> for a single image or embed and <code>CaseGallery</code> for slides with shared controls.</p>
 <p>Use ${resolveToken('--radius-media')} corners and ${resolveToken('--media-space')} around media groups, reduced to ${resolveToken('--media-space-small')} at 600px and below. Leave ${resolveToken('--caption-gap')} above captions. Align with the image edge and centre gallery captions under controls.</p>

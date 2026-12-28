@@ -1,20 +1,24 @@
 ---
 interface Props {
   eyebrow: string;
+  measure?: 'regular' | 'long' | 'longest';
+  insetArtwork?: boolean;
   cover: string;
   alt: string;
   action?: { href: string; label: string };
 }
-const { eyebrow, cover, alt, action } = Astro.props;
+const { measure = "regular", insetArtwork, eyebrow, cover, alt, action } = Astro.props;
 ---
-<section class="b-hero">
-  <div class="b-hero-eyebrow">{eyebrow}</div>
-  <h1><slot name="title" /></h1>
-  <p class="b-hero-sub"><slot /></p>
-  {action && <a class="b-hero-cta" href={action.href} target="_blank" rel="noopener">{action.label} <span>↗</span></a>}
-</section>
-<div class="b-cover">
-  <div class="b-cover-body">
-    <img class="b-cover-image" src={cover} alt={alt} />
+<div class="b-opening" data-measure={measure}>
+  <section class="b-hero">
+    <div class="b-hero-eyebrow">{eyebrow}</div>
+    <h1><slot name="title" /></h1>
+    <p class="b-hero-sub"><slot /></p>
+    {action && <a class="b-hero-cta" href={action.href} target="_blank" rel="noopener">{action.label} <span>↗</span></a>}
+  </section>
+  <div class:list={["b-cover", { "b-cover-inset": insetArtwork }]}>
+    <div class="b-cover-body">
+      <img class="b-cover-image" src={cover} alt={alt} />
+    </div>
   </div>
 </div>

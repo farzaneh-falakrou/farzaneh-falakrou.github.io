@@ -44,10 +44,17 @@
   --case-intro-top: var(--space-130);
   --case-intro-top-small: var(--space-140);
   --case-title-gap: var(--space-28);
-  --case-title-gap-small: var(--space-20);
+  --case-title-gap-small: var(--space-24);
+  --case-title-gap-wide: var(--space-24);
+  --case-intro-top-wide: var(--space-140);
+  --case-columns: minmax(0, 45fr) minmax(0, 55fr);
+  --case-inset-art-width: 114%;
+  --type-summary-wide: clamp(var(--text-17), 1.25vw, var(--text-20));
+  --hero-column-gap: 3vw;
+  --hero-detail-gap: clamp(var(--space-36), 4vw, var(--space-72));
   --case-action-gap: var(--space-24);
   --case-cover-gap: var(--space-44);
-  --case-cover-gap-small: var(--space-32);
+  --case-cover-gap-small: var(--space-24);
 
   --section-gap: var(--space-88);
   --section-gap-small: var(--space-64);

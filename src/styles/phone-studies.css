@@ -86,10 +86,6 @@
   .case-study .b-logo-spec img { height: 76px; }
 }
 
-@media (max-width: 420px) {
-  .case-study .b-meta { grid-template-columns: 1fr 1fr; }
-}
-
 /* Coverflow phone gallery — flat screenshot cards slide coverflow-style;
    the bezel is a separate fixed overlay with a transparent screen hole,
    so only whichever card is centered appears to sit inside a real phone. */

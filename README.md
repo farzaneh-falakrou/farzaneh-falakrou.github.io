@@ -66,7 +66,7 @@ A normal build uses the original design. Select a preset for one process with `P
 - `theme.mjs` selects the preset. `fonts.mjs` maps its font roles. The base settings live in `tokens.css` and `semantic.css`. The architectural palette and type settings live in `themes/architectural.css`.
 - A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
 - Pair `--accent` with `--on-accent` for controls. Set `--footer-bg`, `--footer-text` and `--footer-accent` together. Review shadows, rules, portraits and corners at both widths.
-- Run `npm run test:themes` after installing both screenshot baselines. It tests both presets at 16 widths including the 640/641, 700/701 and 1100/1101 boundaries, checks interaction and contrast, compares both sets of screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
+- Run `npm run test:themes` after installing both screenshot baselines. It tests both presets at 17 widths including the 640/641, 700/701 and 1100/1101 boundaries, checks interaction and contrast, compares both sets of screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
 
 ### Case study content blocks
 
@@ -85,9 +85,11 @@ Use `CaseStudy.astro` for every study. It supplies the `.case-study` class, shar
 
 ### Case study openings
 
-Use `<CaseOpening slot="opening">` with a title slot, summary, eyebrow, cover path and alt text. Pass an optional action for a prototype link. Use `em` for emphasis and a span with `keep` for short names or `keep-wide` for phrases that can wrap at 700px and below. Avoid forced line breaks.
+Use `<CaseOpening slot="opening">` with a title slot, summary, eyebrow, cover path and alt text. Pass an optional action for a prototype link. Use `em` for emphasis and a span with `keep` for short names or `keep-wide` for phrases that can wrap at 700px and below. Group sentences in `.b-sentence` spans for phones and phrases in `.b-line` spans for wide screens. Keep spaces between spans so the centred heading reads naturally.
 
-Edit `--type-case` and `--type-case-small` in tokens.css or the preset. The shared title width, top padding and title, action and cover gaps live in semantic.css. Check the generated guide and both themes when changing fonts.
+Above 1280px the opening uses `--case-columns` and shares the homepage width, gutters and gaps. At 701–1280px the opening stays centred. At 700px and below the artwork follows the title and metadata uses labelled rows. Choose `measure="long"` or `measure="longest"` for longer lines. The type scales with its column and can wrap when fonts change. Use `insetArtwork` only for images with extra whitespace inside the file.
+
+Edit `--type-case`, `--type-case-wide`, `--type-case-long`, `--type-case-longest` and `--type-case-small` in tokens.css or the preset. The shared title width, top padding and title, action and cover gaps live in semantic.css. Check the generated guide and both themes when changing fonts.
 
 ### Homepage layout
 

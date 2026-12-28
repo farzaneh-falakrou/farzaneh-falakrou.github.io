@@ -5,7 +5,7 @@ import { resolveToken } from '../../scripts/tokens.mjs';
 import { channels } from '../../scripts/contrast.mjs';
 
 const rgb = key => 'rgb(' + channels(resolveToken(key)).join(', ') + ')';
-const widths = [320, 360, 375, 390, 430, 640, 641, 700, 701, 768, 1024, 1100, 1101, 1280, 1440, 1920];
+const widths = [320, 360, 375, 390, 430, 640, 641, 700, 701, 768, 1024, 1100, 1101, 1280, 1281, 1440, 1920];
 
 for (const route of routes) {
   test('theme roles and responsive text ' + route, async ({ page, viewport }) => {
@@ -24,12 +24,19 @@ for (const route of routes) {
     await expect(footer).toHaveCSS('background-color', rgb('--footer-bg'));
 
     if (route !== '/') {
-      const suffix = viewport.width <= 700 ? '-small' : '';
+      const suffix = viewport.width <= 700 ? '-small' : viewport.width > 1280 ? '-wide' : '';
       await expect(heading).toHaveCSS('max-width', resolveToken('--case-title-width'));
       await expect(heading).toHaveCSS('text-wrap-style', 'balance');
       await expect(heading).toHaveCSS('margin-bottom', resolveToken('--case-title-gap' + suffix));
-      await expect(page.locator('.b-cover')).toHaveCSS('margin-top', resolveToken('--case-cover-gap' + suffix));
-      await expect(page.locator('.b-hero')).toHaveCSS('padding-top', resolveToken('--case-intro-top' + suffix));
+      const cover = page.locator('.b-cover');
+      const opening = page.locator(suffix ? '.b-opening' : '.b-hero');
+      await expect(opening).toHaveCSS('padding-top', resolveToken('--case-intro-top' + suffix));
+      if (suffix === '-wide') {
+        await expect(opening).toHaveCSS('display', 'grid');
+        await expect(cover).toHaveCSS('margin-top', '0px');
+      } else {
+        await expect(cover).toHaveCSS(suffix ? 'margin-bottom' : 'margin-top', resolveToken('--case-cover-gap' + suffix));
+      }
       await expect(page.locator('.b-cover-image')).toBeInViewport();
       const title = page.locator('.b-gap-card h4').first();
       await expect(title).toHaveCSS('color', rgb('--ink'));
@@ -47,6 +54,21 @@ for (const route of routes) {
     }
     for (const width of widths.filter(w => (w <= 700) === (viewport.width <= 700))) {
       await page.setViewportSize({ width, height: 900 });
+      if (route !== '/') {
+        const [title, image, summary, meta] = await page.locator('.b-hero h1, .b-hero-sub, .b-cover, .b-meta')
+          .evaluateAll(([title, summary, image, meta]) => [title, image, summary, meta].map(el => el.getBoundingClientRect().toJSON()));
+        if (width > 1280) {
+          expect(title.right).toBeLessThan(image.left);
+          expect(image.bottom).toBeLessThan(meta.top);
+          expect(title.left).toBeCloseTo(meta.left + parseFloat(await page.locator('.b-meta').evaluate(el => getComputedStyle(el).paddingLeft)), 0);
+        } else if (width <= 700) {
+          expect(title.bottom).toBeLessThan(image.top);
+          expect(image.bottom).toBeLessThan(summary.top);
+        } else {
+          expect(summary.bottom).toBeLessThan(image.top);
+          expect(title.left + title.width / 2).toBeCloseTo(width / 2, 0);
+        }
+      }
       const report = await page.evaluate(async () => {
         await document.fonts.ready;
         const h = document.querySelector('h1');
