@@ -1,0 +1,46 @@
+.project-plans {
+  min-width: 0;
+  color: var(--plan-ink);
+  container-type: inline-size;
+}
+.product-plan:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  border: 1px solid color-mix(in srgb, currentColor 19%, transparent);
+  background-image: linear-gradient(90deg, var(--plan-grid) 1px, transparent 1px),
+    linear-gradient(var(--plan-grid) 1px, transparent 1px);
+  background-size: 5% 5.55%;
+  padding: 3%;
+}
+.product-plan:is(:hover, :focus-visible) { border-color: currentColor; }
+.product-plan svg { width: 91%; display: block; aspect-ratio: 394 / 351; }
+.plan-key {
+  display: flex;
+  justify-self: start;
+  gap: 1.2em;
+  font: 400 clamp(var(--text-10), 2cqi, var(--text-14))/1.4 var(--font-label);
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  margin-top: 1em;
+}
+.plan-nav, .plan-nav span, .plan-controls:not([hidden]) { display: flex; align-items: center; }
+.plan-nav { min-height: var(--space-48); }
+.plan-nav span { flex: 1; gap: 1em; font-size: clamp(var(--text-13), 2.7cqi, var(--text-18)); }
+.plan-nav small { font: 400 .8em var(--font-label); }
+.plan-nav button:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: var(--space-44);
+  height: var(--space-48);
+  color: inherit;
+  font-size: var(--text-22);
+}
+.plan-nav :is(a,button):hover { text-decoration: underline; text-underline-offset: var(--space-4); }
+.project-plans :focus-visible { outline: 2px solid currentColor; }
+@container (width < 365px) {
+  .plan-nav span { display: grid; gap: var(--space-4); font-size: var(--text-12); }
+  .plan-key { gap: .65em; letter-spacing: normal; }
+}
+@media (width < 760px) {
+  .project-plans { max-width: 520px; margin: var(--space-32) auto 0; }
+}

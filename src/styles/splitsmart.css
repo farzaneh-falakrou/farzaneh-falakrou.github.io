@@ -1,0 +1,41 @@
+.case-study .b-article { min-width: 0; }
+.case-study .b-flow-scroller {
+  position: relative; display: flex; gap: var(--space-28); align-items: flex-start; overflow-x: auto;
+  margin: var(--media-space) 0; padding: var(--space-4); min-width: 0;
+  scroll-snap-type: x proximity;
+}
+.case-study .b-flow-scroller > figure { flex: 1 1 0; min-width: 0; margin: 0; scroll-snap-align: start; }
+.case-study .b-flow-scroller > figure img { width: 100%; height: auto; max-height: var(--diagram-height); object-fit: contain; margin-inline: auto; cursor: zoom-in; display: block; border-radius: var(--radius-media); }
+.case-study .b-flow-dots { display: none; }
+.case-study .b-pullquote {
+  margin: var(--space-48) -40px;
+  font-family: var(--font-emphasis); font-size: var(--text-36); line-height: 1.18;
+  color: var(--ink); text-align: center;
+}
+.case-study .b-pullquote em { font-style: var(--style-emphasis); color: var(--accent-display); }
+
+.case-study .b-figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); margin: var(--media-space) 0; }
+.case-study .b-figure-grid .b-figure-frame .img { height: 220px; }
+
+/* Numbered tradeoffs */
+.case-study .b-tradeoffs { margin-top: var(--space-24); }
+.case-study .b-tradeoff {
+  display: grid; grid-template-columns: 40px 1fr; gap: var(--space-20);
+  padding: var(--space-24) 0; border-top: 1px solid var(--line);
+}
+.case-study .b-tradeoff:last-child { border-bottom: 1px solid var(--line); }
+.case-study .b-tradeoff-num { font-family: var(--font-emphasis); font-style: var(--style-emphasis); color: var(--accent-display); font-size: var(--text-28); line-height: 1; }
+.case-study .b-tradeoff h4 { letter-spacing: var(--tracking-heading, normal); font-family: var(--font-heading); font-size: var(--text-24); font-weight: var(--weight-heading); line-height: var(--leading-heading, 1.2); margin-bottom: var(--space-8); }
+.case-study .b-tradeoff p { font-size: var(--text-16); }
+.case-study .b-tradeoff p + p { margin-top: var(--space-10); color: var(--muted); }
+
+
+/* Reflection — italic editorial */
+.case-study .b-reflection p em { color: var(--accent-text); }
+
+
+@media (max-width: 760px) {
+  .case-study .b-flow-dots { display: flex; justify-content: center; margin: -16px 0 var(--space-8); }
+  .case-study .b-flow-scroller { scroll-snap-type: x mandatory; gap: 0; scrollbar-width: none; }
+  .case-study .b-flow-scroller > figure { flex: 0 0 100%; scroll-snap-align: center; text-align: center; }
+}

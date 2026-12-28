@@ -1,0 +1,59 @@
+---
+import '../styles/phone-studies.css';
+
+interface Slide {
+  src: string;
+  alt: string;
+  caption: string;
+  title?: string;
+  objective?: string;
+  success?: string;
+}
+interface Props {
+  slides: Slide[];
+  phone?: boolean;
+  sharp?: boolean;
+  autoHeight?: boolean;
+}
+const { slides, phone, sharp, autoHeight } = Astro.props;
+if (slides.length < 2) throw Error('Use CaseFigure for a single image');
+const first = slides[0];
+if (slides.some(slide => !!first.title !== !!slide.title || (slide.title && (!slide.objective || !slide.success)))) {
+  throw Error('Provide a title, objective and success for every slide in a narrated gallery');
+}
+---
+{first.title && <>
+  <h3 data-slider-title>{first.title}</h3>
+  <p data-slider-text><strong>Objective:</strong> <span>{first.objective}</span> <strong>Success:</strong> <span>{first.success}</span></p>
+</>}
+<div class={phone ? 'phone-slider' : 'sheet-slider'} data-gallery data-phone-slider={phone || undefined}
+  data-sheet-slider={!phone || undefined} data-auto-height={autoHeight} data-sharp={sharp}>
+  <div class:list={{ 'phone-coverflow-wrap': phone }}>
+    <div class:list={['swiper', { 'phone-coverflow': phone }]}>
+      <div class="swiper-wrapper">
+        {slides.map(({src, alt, caption, title, objective, success}) => (
+          <div class="swiper-slide" data-caption={caption} data-title={title} data-objective={objective} data-success={success}>
+            <img class={phone ? 'phone-slide-img' : undefined} src={src} alt={alt} />
+          </div>
+        ))}
+      </div>
+    </div>
+    {phone && <div class="phone-mock phone-mock--hero phone-bezel-overlay" aria-hidden="true">
+      <div class="device device-iphone-x">
+        <div class="device-frame"><div class="device-screen"></div></div>
+        <div class="device-stripe"></div>
+        <div class="device-header"></div>
+        <div class="device-sensors"></div>
+        <div class="device-btns"></div>
+        <div class="device-power"></div>
+      </div>
+    </div>}
+  </div>
+  <div class="phone-slider-controls">
+    <button type="button" class="phone-slider-nav" data-slider-prev aria-label={phone ? 'Previous screen' : 'Previous'}><span>‹</span></button>
+    <div class="swiper-pagination"></div>
+    <button type="button" class="phone-slider-nav" data-slider-next aria-label={phone ? 'Next screen' : 'Next'}><span>›</span></button>
+  </div>
+  <p class="phone-slider-caption" data-slider-caption>{first.caption}</p>
+</div>
+<script src="../scripts/gallery.ts"></script>

@@ -1,0 +1,126 @@
+/* Change a role here to retheme its uses across pages. */
+:root {
+  --accent-on-dark: var(--accent);
+  --accent-indicator: var(--accent-display);
+
+  --on-accent: var(--ink);
+  --plan-ink: var(--accent-text);
+  --plan-fill: var(--accent-soft);
+  --plan-mid: color-mix(in srgb, var(--plan-ink) 47%, var(--bg));
+  --plan-wash: color-mix(in srgb, var(--plan-fill) 40%, var(--bg));
+  --plan-grid: color-mix(in srgb, var(--plan-ink) 5%, transparent);
+  --hero-width: 1850px;
+  --hero-columns: minmax(0, 1.13fr) minmax(0, 1fr);
+  --home-section-inset: 60px;
+  --annotation-target: var(--space-40);
+  --annotation-inset: 0px;
+  --annotation-inset-small: var(--space-4);
+  --diagram-height: min(560px, 70svh);
+  --contents-top: var(--space-100);
+  --contents-top-small: 124px;
+  --dock-bg: rgba(26,26,26,0.92);
+  --footer-bg: var(--ink);
+  --footer-text: var(--bg);
+  --footer-accent: var(--accent-on-dark);
+  --footer-link: rgba(235,232,226,0.7);
+  --footer-divider: color-mix(in srgb, var(--footer-text) 24%, transparent);
+  --footer-gap-compact: var(--space-24);
+  --footer-button-edge: none;
+
+  --weight-heading: 400;
+  --style-emphasis: italic;
+  /* Unset theme-wide overrides use the local type role's fallback. */
+  --tracking-heading: initial;
+  --leading-heading: initial;
+  --tracking-label: initial;
+  --type-marker: initial;
+  --case-marker: none;
+  --font-marker: var(--font-emphasis);
+  --font-tag: var(--font-body);
+  --font-emphasis: var(--font-heading);
+  --font-caption: var(--font-body);
+  --font-meta: var(--font-body);
+  --font-label: var(--font-body);
+
+  /* Case openings */
+  --case-title-width: 1200px;
+  --case-intro-top: var(--space-130);
+  --case-intro-top-small: var(--space-140);
+  --case-title-gap: var(--space-28);
+  --case-title-gap-small: var(--space-24);
+  --case-title-gap-wide: var(--space-24);
+  --case-intro-top-wide: var(--space-140);
+  --case-columns: minmax(0, 45fr) minmax(0, 55fr);
+  --case-inset-art-width: 114%;
+  --type-summary-wide: clamp(var(--text-17), 1.25vw, var(--text-20));
+  --hero-column-gap: 3vw;
+  --hero-detail-gap: clamp(var(--space-36), 4vw, var(--space-72));
+  --case-action-gap: var(--space-24);
+  --case-cover-gap: var(--space-44);
+  --case-cover-gap-small: var(--space-24);
+
+  --section-gap: var(--space-64);
+  --section-gap-small: var(--space-48);
+  --section-divider: 1px solid var(--rule-meta);
+  --type-section-number: var(--text-24);
+  --feature-gutter-small: var(--space-8);
+  --feature-gap: var(--space-48);
+  --feature-gap-small: var(--space-36);
+  --type-feature-caption: max(var(--type-caption), var(--text-12));
+  --section-label-gap: var(--space-24);
+
+  --type-article: var(--text-17);
+  --leading-article: 1.7;
+  --type-article-heading: var(--text-44);
+  --type-article-heading-small: var(--text-32);
+  --type-subheading: var(--text-20);
+  --type-summary: var(--text-18);
+  --type-summary-small: var(--text-16);
+  --type-caption: var(--text-14);
+  --type-meta: var(--text-16);
+  --type-meta-small: var(--text-15);
+  --type-label: var(--text-12);
+  --type-detail: var(--text-14);
+  --eyebrow: 500 var(--type-label)/1.5 var(--font-label);
+
+  --home-gutter: clamp(var(--space-24), 8vw - 24px, var(--space-80));
+  --case-gutter: clamp(var(--space-20), 5vw - 6px, var(--space-56));
+  --column-gap: clamp(var(--space-32), 6vw, var(--space-80));
+  /* Research cards, stories, field notes and evidence */
+  --panel-padding: var(--space-24);
+  --panel-padding-small: var(--space-20);
+  --panel-gap: var(--space-24);
+  --panel-gap-small: var(--space-16);
+  --type-panel-heading: var(--text-22);
+  --type-panel-copy: var(--text-14);
+  --type-story: var(--text-15);
+  --quote-inset: var(--space-20);
+  --quote-inset-small: var(--space-14);
+  --type-quote: var(--text-28);
+  --type-quote-small: var(--text-22);
+  --type-quote-group: var(--text-20);
+  --result-weight: 600;
+
+  --about-breaks: inline;
+  --about-wrap: wrap;
+  --card-padding-compact: var(--space-16);
+  --card-gap-compact: var(--space-24);
+  --card-padding: var(--space-24);
+  --card-gap: var(--space-32);
+  --gallery-target: var(--space-32);
+  --gallery-dot: var(--space-8);
+  --media-space: var(--space-32);
+  --media-space-small: var(--space-24);
+  --caption-gap: var(--space-12);
+  --rule-meta: var(--line);
+  --rule-figure: none;
+  --figure-inset: 0;
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.06);
+  --portrait-filter: none;
+  --radius-control: var(--radius-100);
+  --radius-panel: var(--radius-12);
+  --radius-dialog: var(--radius-24);
+  --radius-media: var(--radius-8);
+  --radius-card: var(--radius-24);
+  --radius-preview: var(--radius-16);
+}

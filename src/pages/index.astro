@@ -1,0 +1,183 @@
+---
+import { projects } from '../projects.mjs';
+import ProjectPlans from '../components/ProjectPlans.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import '../styles/home.css';
+
+const skills = ['UX Research', 'Product Design', 'Design Systems', 'Interaction', 'Prototyping', 'Branding', 'Information Architecture'];
+---
+
+<Layout>
+<Navigation home />
+<main id="main" tabindex="-1">
+
+  <!-- ─────────── HERO ─────────── -->
+  <section class="hero" id="hero">
+    <h1>
+      I design <em>products</em><br>that <span class="underline-accent">feel right</span> —<br>not just look right.
+    </h1>
+    <ProjectPlans />
+    <div class="hero-sub">
+      <div class="hero-sub-text">
+        I am a UX/UI Product Designer with <em>6+ years</em> across architecture and digital products, focused on end-to-end web and mobile design. I move fast from concept to working prototype — using AI where it sharpens the process, not where it replaces the thinking.
+      </div>
+      <div class="hero-sub-meta">
+        <div><strong>Based in</strong> Berlin, DE</div>
+        <div><strong>Currently</strong> open to full-time roles</div>
+        <div><strong>Currently exploring</strong> AI-assisted design workflows</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────── MARQUEE ─────────── -->
+  <div class="marquee">
+    <div class="marquee-track">
+      {[false, true].map(copy => (
+        <div class="skills" aria-hidden={copy}>
+          {skills.map(skill => <><span>{skill}</span><span class="dot" aria-hidden="true">●</span></>)}
+        </div>
+      ))}
+    </div>
+    <button class="motion-toggle" type="button" aria-label="Pause skills animation">Ⅱ</button>
+  </div>
+
+  <!-- ─────────── WORK ─────────── -->
+  <section class="work" id="work">
+    <div class="work-head">
+      <h2 class="work-title">Selected <em>work</em></h2>
+    </div>
+
+    <div class="work-grid">
+      {projects.map((project, index) => <ProjectCard project={project} number={index + 1} />)}
+    </div>
+  </section>
+
+  <!-- ─────────── ABOUT teaser ─────────── -->
+  <section class="about" id="about">
+    <div class="about-head">— About</div>
+    <div class="about-grid">
+      <div>
+        <h2 class="about-title">I started as an <em>architect</em> —<br> which means I still<br> think in structure,<br> not just surface.</h2>
+        <div class="about-text">
+          <p>Hi, I'm Farzaneh, a UX/UI Product Designer with a background in architecture.</p>
+          <p>Architecture taught me to design for how people actually move through a space, and to lead teams doing it. When I moved into product design, the same instinct carried over: user-centred solutions, not decoration, interfaces that hold up under real use, not just in a mockup.</p>
+          <p>My interest in UX started during a Service Design course at Politecnico di Milano, exploring where urban design, technology, and citizen engagement meet. I followed that into a UX/UI Specialization at CareerFoundry, then designed digital products end to end across EdTech, FinTech, and consumer apps.</p>
+          <p>Beyond product design, I'm really into art: I love spending time in galleries and museums. Art not only fascinates me but also influences my creative approach. When not immersed in design, you might catch me nurturing a small jungle of plants, cultivating a peaceful and artful haven within my space.</p>
+        </div>
+      </div>
+      <aside class="about-side">
+        <div class="about-portrait">
+          <img src="assets/images/about-portrait.jpg" alt="Farzaneh at a museum exhibit">
+        </div>
+        <div class="about-side-block">
+          <div class="about-side-label">Currently</div>
+          <div class="about-side-value small">Open to full-time Product Design roles</div>
+        </div>
+        <div class="about-side-block">
+          <div class="about-side-label">Previously</div>
+          <div class="about-side-value small">
+            Freelance Product Designer · Berlin<br>
+            Architect & Urban Planner · Isfahan & Milan
+          </div>
+        </div>
+        <div class="about-side-block">
+          <div class="about-side-label">Tools</div>
+          <div class="about-side-value small">
+            Figma · Miro · Adobe CC<br>
+            AI/Gen Design · HTML/CSS<br>
+            Photography · Pen & paper
+          </div>
+        </div>
+        <div class="about-side-block">
+          <div class="about-side-label">Education</div>
+          <div class="about-side-value small">
+            UX/UI Specialization · CareerFoundry<br>
+            MSc Urban Planning · Politecnico di Milano<br>
+            B.Eng. Architecture · Azad University
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ─────────── CONTACT CTA ─────────── -->
+  <section class="contact" id="contact" data-darken>
+    <div class="contact-inner">
+      <div class="contact-eyebrow">— Let's talk</div>
+      <h2 class="contact-title">Got a <em>problem</em> worth<br>thinking carefully about?</h2>
+      <a class="contact-cta" href="mailto:farzaneh.falakrou@gmail.com" data-open-modal>
+        Get in touch
+        <span class="contact-cta-arr">↗</span>
+      </a>
+      <div class="contact-alt">
+        <a href="https://www.linkedin.com/in/farzaneh-falakrou/">↗ LinkedIn</a>
+        <a href="https://github.com/farzaneh-falakrou">↗ GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+  <!-- ─────────── FOOTER ─────────── -->
+  <footer class="footer" data-darken>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        Farzaneh Falakrou
+        <small>PORTFOLIO · 2026</small>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Index</div>
+        <a href="#work">Selected work</a><br>
+        <a href="#about">About</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Elsewhere</div>
+        <a href="https://www.linkedin.com/in/farzaneh-falakrou/">LinkedIn</a><br>
+        <a href="https://github.com/farzaneh-falakrou">GitHub</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-label">Contact</div>
+        <a href="mailto:farzaneh.falakrou@gmail.com" data-open-modal>Get in touch ↗</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span><span class="pulse-dot"></span>Last updated 17.07.2026</span>
+      <span>© Farzaneh Falakrou · Designed & built in Berlin</span>
+    </div>
+  </footer>
+
+  <script src="../scripts/home.js"></script>
+
+  <!-- ─────────── CONTACT MODAL (Web3Forms — no backend) ─────────── -->
+  <dialog class="modal-overlay" id="contactModal" aria-labelledby="cmTitle">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Close">×</button>
+      <div class="modal-eyebrow">— Let's talk</div>
+      <h2 class="modal-title" id="cmTitle">Get in touch</h2>
+      <p class="modal-sub">Tell me a little about what you're working on — I'll get back to you by email.</p>
+      <form class="mform" id="contactForm">
+        <input type="hidden" name="access_key" value="bf0d75ec-45ff-4a29-82ec-f34efbba672a">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="Portfolio contact form">
+        <input type="checkbox" name="botcheck" hidden autocomplete="off">
+        <div class="mform-row">
+          <div class="mfield">
+            <label for="cmName">Name</label>
+            <input id="cmName" autofocus type="text" name="name" placeholder="Your name" required>
+          </div>
+          <div class="mfield">
+            <label for="cmEmail">Email</label>
+            <input id="cmEmail" type="email" name="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="mfield">
+          <label for="cmMsg">Message</label>
+          <textarea id="cmMsg" name="message" placeholder="What would you like to talk about?" required></textarea>
+        </div>
+        <button class="mform-submit" type="submit">Send message <span class="contact-cta-arr">↗</span></button>
+        <p class="mform-status" id="cmStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+</Layout>

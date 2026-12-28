@@ -1,0 +1,95 @@
+@import 'devices.css/dist/devices.min.css';
+@import 'swiper/css';
+@import 'swiper/css/pagination';
+@import 'swiper/css/a11y';
+
+/* Shared device frames, galleries and research figures for Homelon and Top-notch. */
+.case-study .phone-mock { position: relative; overflow: hidden; display: inline-block; filter: drop-shadow(0 20px 40px rgba(26,22,18,0.25)); }
+.case-study .phone-mock .device { transform-origin: top left; }
+.case-study .device-iphone-x .device-screen { object-fit: cover; object-position: top; }
+.case-study .phone-mock--grid { width: 195px; height: 395px; }
+.case-study .phone-mock--grid .device { transform: scale(0.4556); }
+.case-study .phone-mock--hero { width: 220px; height: 446px; }
+.case-study .phone-mock--hero .device { transform: scale(0.5140); }
+.case-study .phone-slider { margin: var(--media-space) 0; }
+.case-study .phone-coverflow-wrap { position: relative; overflow: clip; }
+.case-study .phone-coverflow { width: 100%; padding: var(--space-40) 0; overflow: visible; }
+.case-study .phone-coverflow .swiper-slide { width: 193px; display: flex; justify-content: center; }
+.case-study .phone-slide-img {
+  width: 193px; height: 417px; object-fit: cover; object-position: top;
+  border-radius: var(--radius-20); display: block;
+  box-shadow: 0 16px 30px rgba(26,22,18,0.2);
+}
+.case-study .phone-bezel-overlay {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  z-index: 3; pointer-events: none;
+}
+.case-study .phone-bezel-overlay .device-screen { background: transparent; }
+.case-study .phone-bezel-overlay .device-frame {
+  -webkit-mask-image: linear-gradient(var(--black) 0 0), linear-gradient(var(--black) 0 0);
+  -webkit-mask-clip: border-box, content-box;
+  -webkit-mask-composite: xor;
+  mask-image: linear-gradient(var(--black) 0 0), linear-gradient(var(--black) 0 0);
+  mask-clip: border-box, content-box;
+  mask-composite: exclude;
+}
+.case-study .phone-slider-nav {
+  flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; padding: 0;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+  font-size: var(--text-18); line-height: 1; font-family: var(--font-body);
+  box-shadow: 0 4px 10px rgba(26,22,18,0.06); transition: background var(--duration-fast), color var(--duration-fast);
+}
+.case-study .phone-slider-nav span { display: block; transform: translateY(-1px); }
+.case-study .phone-slider-nav:hover { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.case-study .phone-slider-nav.swiper-button-disabled { opacity: 0.35; cursor: default; pointer-events: none; }
+.case-study .phone-slider-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-20); margin-top: var(--space-4); }
+.case-study .phone-slider-caption { text-align: center; min-height: 18px; }
+.case-study .b-figure-body { display: flex; justify-content: center; padding: var(--space-8) 0; }
+.case-study .b-figure-grid {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-24);
+  margin: var(--media-space) 0;
+  width: 860px; margin-left: -70px; margin-right: -70px;
+}
+.case-study .b-figure-grid .b-figure { flex: 0 0 auto; margin: 0; width: 195px; }
+.case-study .b-figure-grid .b-figure figcaption { padding: 0; }
+.case-study .b-figure-carousel {
+  width: 100%; margin-left: 0; margin-right: 0;
+  justify-content: flex-start; flex-wrap: nowrap;
+  overflow-x: auto; scroll-snap-type: x proximity;
+  padding-bottom: var(--space-14); scrollbar-width: thin;
+}
+.case-study .b-figure-carousel .b-figure { scroll-snap-align: start; }
+.case-study .b-figure-carousel::-webkit-scrollbar { height: 6px; }
+.case-study .b-figure-carousel::-webkit-scrollbar-track { background: transparent; }
+.case-study .b-figure-carousel::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--radius-3); }
+.case-study .b-logo-spec { display: flex; align-items: center; gap: var(--space-40); }
+.case-study .b-logo-spec img { height: 92px; width: auto; }
+@media (max-width: 1100px) {
+  .case-study .b-figure-grid { width: 100%; margin-left: 0; margin-right: 0; }
+}
+
+@media (max-width: 900px) {
+  .case-study .phone-mock--grid { width: 158px; height: 320px; }
+  .case-study .b-figure-grid .b-figure { width: 158px; }
+  .case-study .phone-mock--grid .device { transform: scale(0.3692); }
+}
+
+@media (max-width: 700px) {
+  .case-study .b-cover-glow { width: 320px; height: 320px; }
+  .case-study .b-figure-grid { gap: var(--space-14); }
+  .case-study .phone-mock--grid { width: 130px; height: 264px; }
+  .case-study .b-figure-grid .b-figure { width: 130px; }
+  .case-study .phone-mock--grid .device { transform: scale(0.3037); }
+  .case-study .b-logo-spec { flex-wrap: wrap; gap: var(--space-24); }
+  .case-study .b-logo-spec img { height: 76px; }
+}
+
+/* Coverflow phone gallery — flat screenshot cards slide coverflow-style;
+   the bezel is a separate fixed overlay with a transparent screen hole,
+   so only whichever card is centered appears to sit inside a real phone. */
+.case-study .phone-slide-sharp { position: absolute; z-index: 2; pointer-events: none; box-shadow: none; visibility: hidden; }
+
+/* Persona / journey sheets: one full-width sheet per slide, same controls as the phone sliders */
+.case-study .sheet-slider { margin: var(--media-space) 0; }
+.case-study .sheet-slider .swiper { overflow: hidden; margin-bottom: var(--space-44); }

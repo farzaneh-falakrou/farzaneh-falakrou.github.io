@@ -1,0 +1,44 @@
+---
+import { projects } from '../projects.mjs';
+
+const drawings = import.meta.glob<string>('../assets/plans/*.svg', {
+  query: '?raw', import: 'default', eager: true,
+});
+const plans = projects.filter(project => project.plan).sort((a, b) => a.plan.order - b.plan.order)
+  .map(({ slug, name, plan }) => {
+    const svg = drawings[`../assets/plans/${plan.asset}.svg`];
+    if (!svg) throw Error(`Missing plan for ${slug}`);
+    return { svg, slug, name: name.replaceAll('*', ''), layers: plan.layers };
+  });
+const number = (n: number) => String(n).padStart(2, '0');
+---
+<div class="project-plans" role="group" aria-label="Project drawings">
+  {plans.map(({ svg, slug, name, layers }, index) => (
+    <a class="product-plan" hidden={index !== 0} href={`/${slug}/`} data-name={name} aria-label={`View ${name} case study`}>
+      <Fragment set:html={svg} />
+      <span class="plan-key">
+        {layers.map((layer, i) => <span>{number(i + 1)} {layer}</span>)}
+      </span>
+    </a>
+  ))}
+  <div class="plan-nav">
+    <span aria-live="off" aria-atomic="true">
+      <small>01 / {number(plans.length)}</small>
+      <a href={`/${plans[0].slug}/`}>{plans[0].name} ↗</a>
+    </span>
+    <div class="plan-controls" hidden>
+      <button type="button" class="plan-toggle" aria-label="Pause automatic rotation">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <path d="M3 2h3v12H3zM10 2h3v12h-3z" />
+        </svg>
+      </button>
+      <button type="button" data-step="-1" aria-label="Previous drawing">←</button>
+      <button type="button" data-step="1" aria-label="Next drawing">→</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { initPlans } from '../scripts/project-plans';
+  document.querySelectorAll<HTMLElement>('.project-plans').forEach(initPlans);
+</script>

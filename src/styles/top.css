@@ -1,0 +1,7 @@
+/* Figures — phone screens get an iPhone frame; everything else is a plain image */
+.case-study .b-figure > img { display: block; max-width: 100%; height: auto; }
+.case-study .b-figure > img.b-img-key { width: 100%; mix-blend-mode: multiply; }
+/* Top-notch additions */
+.case-study .b-cover-image { border-radius: var(--radius-20); }
+.case-study .b-inline-link { color: var(--accent-text); }
+.case-study .b-flow-title { font-size: var(--text-11); font-weight: 500; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); margin: var(--space-48) 0 var(--space-10); }

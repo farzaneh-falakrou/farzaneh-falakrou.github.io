@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import { theme } from '../styles/theme.mjs';
+import { faces, faceCSS, fontCSS } from '../styles/fonts.mjs';
+import { projects } from '../projects.mjs';
+
+const siteName = 'Farzaneh Falakrou — Product Designer';
+const slug = Astro.url.pathname.split('/')[1];
+const project = projects.find(item => item.slug === slug);
+if (slug && !project) throw Error('Missing project metadata for ' + slug);
+const title = project
+  ? project.name.replaceAll('*', '') + ' — Product Design Case Study by Farzaneh Falakrou'
+  : siteName;
+const description = project?.summary ??
+  'Explore Farzaneh Falakrou’s product design portfolio, with UX research, interface design and interactive prototypes for finance, education, real estate and beauty.';
+const canonical = new URL(project ? '/' + slug + '/' : '/', Astro.site);
+const image = new URL('/share/' + (slug || 'portfolio') + '.jpg', Astro.site);
+const imageAlt = project?.alt ?? 'Selected product designs by Farzaneh Falakrou';
+---
+<!doctype html>
+<html lang="en" data-theme={theme}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical.href} />
+    {Astro.url.pathname === '/' && (
+      <meta name="google-site-verification" content="XxoDlyoUMCcPtK-SzGXL87WsKfS8I5nZfCKv9yasQFQ" />
+    )}
+    <meta property="og:type" content={project ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:image" content={image.href} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image.href} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+    {faces.map(({ url }) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <style is:inline set:html={fontCSS + faceCSS} />
+    <script src="../scripts/analytics.ts"></script>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dino Studio — Mid-Fidelity Wireframe</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="wf-header">
+    <div class="wf-logo">Dino Studio</div>
+    <div class="wf-hamburger wf-outline"><span></span><span></span><span></span></div>
+  </header>
+
+  <main>
+
+    <!-- Hero + search -->
+    <section class="wf-hero wf-section">
+      <div class="wf-hero-eyebrow">Natural History Museum · 75 species</div>
+      <h1 class="wf-hero-title">Find all <em>dinosaurs</em></h1>
+      <p class="wf-hero-sub">Search, filter, and explore 75 dinosaurs — where they lived, what they ate, and how they're classified.</p>
+
+      <div class="wf-search-row">
+        <div class="wf-search-field wf-outline"><span>Find a dinosaur, country, or diet</span></div>
+        <div class="wf-search-btn">Search</div>
+        <div class="wf-filter-btn wf-outline">
+          <svg width="18" height="18" viewBox="0 0 20 20" class="wf-icon">
+            <line x1="3" y1="6" x2="17" y2="6" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="8" cy="6" r="2" fill="currentColor"/>
+            <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="13" cy="10" r="2" fill="currentColor"/>
+            <line x1="3" y1="14" x2="17" y2="14" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="9" cy="14" r="2" fill="currentColor"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="wf-filter-bar wf-outline">
+        <div class="wf-field">
+          <span class="wf-field-label">Country</span>
+          <div class="wf-select wf-outline">All</div>
+        </div>
+        <div class="wf-field">
+          <span class="wf-field-label">Type</span>
+          <div class="wf-select wf-outline">All</div>
+        </div>
+        <div class="wf-field">
+          <span class="wf-field-label">Diet</span>
+          <div class="wf-select wf-outline">All</div>
+        </div>
+        <div class="wf-field">
+          <span class="wf-field-label">Min weight — Any</span>
+          <div class="wf-slider-track"></div>
+        </div>
+        <div class="wf-field">
+          <span class="wf-field-label">Min length — Any</span>
+          <div class="wf-slider-track"></div>
+        </div>
+        <div class="wf-btn-outline wf-outline">Clear all</div>
+        <div class="wf-btn-outline wf-outline">Copy link</div>
+      </div>
+    </section>
+
+    <!-- Map -->
+    <section class="wf-section">
+      <div class="wf-box wf-fill">
+          <h2 class="wf-h2">Dinosaur locations</h2>
+          <div class="wf-map">
+            <div id="wf-map-canvas" class="wf-map-canvas" role="group" aria-label="Map of dinosaur discovery sites"></div>
+          </div>
+      </div>
+    </section>
+
+    <!-- Detail panel -->
+    <section class="wf-section">
+      <div class="wf-box wf-fill">
+        <h2 class="wf-h2">Selected dinosaur detail</h2>
+        <div class="wf-detail">
+        <div>
+          <div class="wf-detail-img" style="background:#e0e0e0;"></div>
+        </div>
+        <div>
+          <h3 class="wf-detail-name">Aardonyx</h3>
+          <div class="wf-detail-meta">
+            <span>Herbivorous</span>
+            <span>Prosauropod</span>
+            <span>Early Jurassic</span>
+            <span>8 m long</span>
+          </div>
+
+          <div class="wf-detail-block">
+            <h4>Description</h4>
+            <p>Aardonyx is known from 2 immature individuals. Adults would have been much larger, probably over 10m. Aardonyx would have been largely bipedal but also capable of walking on all 4 legs — a transitional feature between basal sauropodomorphs and the larger sauropods that came later.</p>
+          </div>
+
+          <div class="wf-detail-block">
+            <h4>When lived</h4>
+            <p>Early Jurassic, 199–189 million years ago</p>
+          </div>
+
+          <div class="wf-detail-block">
+            <h4>Excavation sites</h4>
+            <p>Found in South Africa.</p>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts -->
+    <section class="wf-section">
+      <div class="wf-charts-grid">
+        <div class="wf-box wf-fill">
+          <h2 class="wf-h2">Dinosaur types</h2>
+          <div class="wf-chart-panel">
+            <div class="wf-legend-list">
+              <div class="wf-legend-item wf-c3"><span class="wf-legend-dot"></span>Sauropod</div>
+              <div class="wf-legend-item wf-c4"><span class="wf-legend-dot"></span>Large theropod</div>
+              <div class="wf-legend-item wf-c5"><span class="wf-legend-dot"></span>Small theropod</div>
+              <div class="wf-legend-item wf-c2"><span class="wf-legend-dot"></span>Ceratopsian</div>
+              <div class="wf-legend-item wf-c1"><span class="wf-legend-dot"></span>Armoured dinosaur</div>
+              <div class="wf-legend-item wf-other"><span class="wf-legend-dot"></span>Other</div>
+            </div>
+            <div class="wf-pie" style="background: conic-gradient(var(--wf-c3) 0deg 91.2deg, var(--wf-c4) 91.2deg 182.4deg, var(--wf-c5) 182.4deg 244.8deg, var(--wf-c2) 244.8deg 278.4deg, var(--wf-c1) 278.4deg 302.4deg, var(--wf-other) 302.4deg 360deg);"></div>
+          </div>
+        </div>
+        <div class="wf-box wf-fill">
+          <h2 class="wf-h2">Dinosaur diets</h2>
+          <div class="wf-chart-panel">
+            <div class="wf-legend-list">
+              <div class="wf-legend-item wf-d1"><span class="wf-legend-dot"></span>Herbivorous</div>
+              <div class="wf-legend-item wf-d2"><span class="wf-legend-dot"></span>Carnivorous</div>
+              <div class="wf-legend-item wf-d3"><span class="wf-legend-dot"></span>Omnivorous</div>
+            </div>
+            <div class="wf-donut" style="background: conic-gradient(var(--wf-d1) 0deg 196.8deg, var(--wf-d2) 196.8deg 331.2deg, var(--wf-d3) 331.2deg 360deg);"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../data/world.data.js"></script>
+  <script src="../data/occurrences.data.js"></script>
+  <script>
+    (function () {
+      var canvas = document.getElementById('wf-map-canvas');
+      if (!canvas || typeof L === 'undefined') return;
+
+      var map = L.map(canvas, {
+        scrollWheelZoom: true,
+        zoomControl: true,
+        attributionControl: false,
+        worldCopyJump: false,
+        maxBounds: [[-90, -180], [90, 180]],
+        maxBoundsViscosity: 1,
+        zoomSnap: 0,
+        zoomDelta: 0.5
+      }).setView([15, 10], 2);
+
+      (function () {
+        var geo = window.DINO_WORLD;
+        var occurrences = window.DINO_OCCURRENCES;
+        if (!geo || !occurrences) return;
+
+        L.geoJSON(geo, {
+          style: { fill: true, fillColor: '#f4f4f2', fillOpacity: 1, color: '#ccc', weight: 0.6 }
+        }).addTo(map);
+
+        Object.keys(occurrences).forEach(function (genus) {
+          occurrences[genus].forEach(function (site) {
+            var lng = site[0], lat = site[1];
+            L.circleMarker([lat, lng], {
+              radius: 4,
+              color: '#fff',
+              weight: 1,
+              fillColor: '#b04a2f',
+              fillOpacity: 1
+            }).bindTooltip(genus).addTo(map);
+          });
+        });
+
+        // Fit the whole world into the frame with no crop/void, and let the
+        // user zoom out no further than that — same approach as the prototype.
+        requestAnimationFrame(function () {
+          map.invalidateSize();
+          var fitZoom = map.getBoundsZoom([[-85.0511, -180], [85.0511, 180]], true);
+          map.setMinZoom(fitZoom);
+          map.setMaxBounds([[-85.0511, -180], [85.0511, 180]]);
+          if (map.getZoom() <= fitZoom) {
+            map.fitBounds([[-85.0511, -180], [85.0511, 180]], { animate: false });
+          }
+        });
+      })();
+    })();
+  </script>
+
+</body>
+</html>

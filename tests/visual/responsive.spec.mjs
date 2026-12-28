@@ -1,0 +1,137 @@
+import { resolveToken } from '../../scripts/tokens.mjs';
+import { theme } from '../../src/styles/theme.mjs';
+import { slugs } from '../../src/projects.mjs';
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/vimeo\.com\//, route => route.abort());
+});
+
+test('each contact link opens a keyboard-accessible dialog', async ({ page }) => {
+  await page.goto('/');
+  const dialog = page.getByRole('dialog');
+  for (const link of await page.locator('[data-open-modal]').all()) {
+    await link.click();
+    await expect(dialog).toBeVisible();
+    await expect(page.locator('#cmName')).toBeFocused();
+    for (const id of ['cmEmail', 'cmMsg']) {
+      await page.keyboard.press('Tab');
+      await expect(page.locator('#' + id)).toBeFocused();
+    }
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(link).toBeFocused();
+  }
+});
+
+test('stacked cards align and the homepage keeps its reading width', async ({ page }) => {
+  await page.goto('/');
+  for (const width of [320, 390, 640, 641, 759, 760, 768, 820, 900]) {
+    await page.setViewportSize({ width, height: 800 });
+    await expect(page.locator('#dock a[href="#about"]')).toBeVisible();
+    const columns = await page.locator('.work-card').evaluateAll(cards => cards.map(card =>
+      ['.work-name', '.work-preview'].map(sel => card.querySelector(sel).getBoundingClientRect().left)));
+    for (const [index, [title, image]] of columns.entries()) {
+      if (width < 760) expect(title).toBeCloseTo(image, 0);
+      else expect(title > image).toBe(index % 2 === 0);
+    }
+    for (const selector of ['.about-text', '.hero-sub-text']) {
+      expect((await page.locator(selector).boundingBox()).width).toBeGreaterThan(width * .78);
+    }
+  }
+});
+
+test('case studies keep the article centered and clear the dock', async ({ page }) => {
+  for (const path of slugs) {
+    await page.goto('/' + path + '/', { waitUntil: 'domcontentloaded' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 701, 760, 761, 768, 1100]) {
+      await page.setViewportSize({ width, height: 800 });
+      const article = await page.locator('.b-article').boundingBox();
+      const dock = await page.locator('#dock').boundingBox();
+      const label = await page.locator('.b-hero-eyebrow').boundingBox();
+      expect(label.y - dock.y - dock.height).toBeGreaterThan(15);
+      expect(article.width).toBeGreaterThan(Math.min(700, width * .85));
+      expect(article.x + article.width / 2).toBeCloseTo(width / 2, 0);
+    }
+  }
+});
+
+test('SplitSmart flow diagrams fit and can be selected by keyboard', async ({ page }) => {
+  await page.goto('/splitsmart-case-study/');
+  for (const width of [761, 760, 390]) {
+    await page.setViewportSize({ width, height: 700 });
+    const image = await page.locator('.b-flow-scroller img').first().boundingBox();
+    expect(image.height).toBeLessThanOrEqual(490);
+  }
+  const next = page.locator('.b-flow-dots button').last();
+  await next.press('Enter');
+  await expect(next).toHaveAttribute('aria-current', 'true');
+});
+
+test('compact cards and About adapt across tablet boundaries', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [760, 768, 820, 900, 901, 960, 961]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cards = await page.locator('.work-card').evaluateAll(nodes => nodes.map(card => ({
+      padding: getComputedStyle(card).paddingLeft,
+      height: card.offsetHeight,
+      fits: [...card.querySelectorAll('.work-footer, .work-tags')].every(el => el.scrollWidth <= el.clientWidth),
+    })));
+    for (const card of cards) {
+      expect(card.fits).toBe(true);
+      expect(card.padding).toBe(width <= 960 ? '16px' : '24px');
+    }
+    if (width <= 960) expect(cards[0].height + cards[1].height, String(width)).toBeLessThan(884);
+  }
+  for (const width of [1100, 1101, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const natural = width <= 1100 || theme === 'architectural';
+    await expect(page.locator('.about-title br').first()).toHaveCSS('display', natural ? 'none' : 'inline');
+    await expect(page.locator('.about-title')).toHaveCSS('text-wrap', natural ? 'balance' : 'wrap');
+  }
+});
+
+test('homepage footer keeps navigation compact and contact accessible', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const footer = page.locator('.footer');
+  await expect(footer.locator('[data-open-modal]')).toHaveCount(1);
+  await expect(footer.locator('a[href="#contact"]')).toHaveCount(0);
+  for (const width of [320, 370, 371, 390, 590, 640, 641, 900, 901, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await footer.evaluate(el => {
+      const grid = el.querySelector('.footer-inner');
+      return {
+        columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        overflow: [...el.querySelectorAll('.footer-inner, .footer-col, .footer-meta')]
+          .some(item => item.scrollWidth > item.clientWidth + 1),
+      };
+    });
+    expect(layout, String(width)).toEqual({ columns: width <= 370 ? 2 : width <= 900 ? 3 : 4, overflow: false });
+  }
+});
+
+test('featured artwork expands independently of the reading column', async ({ page, viewport }) => {
+  for (const slug of slugs) {
+    await page.goto('/' + slug + '/');
+    const feature = page.locator('.b-section > .b-feature').first();
+    const paragraph = page.locator('.b-section > p').first();
+    const article = page.locator('.b-article');
+    const width = async locator => (await locator.boundingBox()).width;
+    if (viewport.width > 1100) {
+      await expect(feature).toHaveCSS('width', resolveToken('--width-feature'));
+      await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
+      await page.evaluate(() => document.documentElement.style.setProperty('--width-feature', '820px'));
+      await expect(feature).toHaveCSS('width', '820px');
+      await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
+    } else {
+      const expected = viewport.width <= 700
+        ? viewport.width - 2 * parseFloat(resolveToken('--feature-gutter-small'))
+        : await width(article);
+      expect(await width(feature)).toBeCloseTo(expected, 0);
+      expect(await width(paragraph)).toBe(await width(article));
+    }
+  }
+});

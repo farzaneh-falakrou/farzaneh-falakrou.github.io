@@ -1,0 +1,210 @@
+---
+import ResearchCard from '../components/ResearchCard.astro';
+import StoryCard from '../components/StoryCard.astro';
+import CaseGallery from '../components/CaseGallery.astro';
+import CaseFigure from '../components/CaseFigure.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import CaseOpening from '../components/CaseOpening.astro';
+import Layout from '../layouts/Layout.astro';
+
+const metadata = {
+  Role: "Sole UI Designer",
+  Team: "Solo",
+  Timeline: "2 months · 2023",
+  Type: "Responsive web app",
+  Client: "CareerFoundry",
+};
+const sections = {
+  "hb-problem": "The problem",
+  "hb-audit": "Competitive audit",
+  "hb-stories": "User stories",
+  "hb-strategy": "Strategy",
+  "hb-flows": "User flows",
+  "hb-decisions": "Design decisions",
+  "hb-screens": "The screens",
+  "hb-gaps": "Retrospective",
+  "hb-conclusion": "Conclusion",
+};
+---
+
+<Layout>
+<CaseStudy id="hb" metadata={metadata} sections={sections} reflection="hb-conclusion">
+  <CaseOpening slot="opening" measure="longest"
+    eyebrow="Case study · Homelon · 2023"
+    cover="visuals/homelon-laptop-tablet-phone.png"
+    alt="Homelon search and map screens shown on laptop, tablet, and iPhone"
+  >
+    <Fragment slot="title"><span class="b-sentence"><span class="b-line">Real estate listings</span> <span class="b-line">bury buyers in information.</span></span> <span class="b-sentence"><span class="b-line">Homelon leads</span> <span class="b-line">with <em>comparison</em>.</span></span></Fragment>
+    Today's real estate apps overwhelm new buyers with dense listings and unclear navigation. Homelon, a real estate web app, puts side-by-side comparison at the center of the decision, helping first-time buyers move from overwhelmed to confident.
+  </CaseOpening>
+
+  <Fragment slot="hb-problem">
+    <h2>Real estate listings drown new buyers in <em>information</em>.</h2>
+    <p>Today's real estate apps overwhelm new buyers with dense listings and unclear navigation, making it hard to sift through options efficiently. Homelon's goal is to help first-time buyers make informed, financially confident decisions by simplifying how listings are presented and compared.</p>
+  </Fragment>
+
+  <Fragment slot="hb-audit">
+    <p>The user research brief covered user needs but skipped competitive analysis. I audited three apps — Trulia, ImmoScout, and Zoopla — to understand market conventions and identify the essential functions a real estate app needs before designing the user flow.</p>
+
+    <CaseFigure wide
+      src="visuals/homelon-competitive-analysis.png"
+      alt="Annotated audit of Trulia, a saved-listings app, and a saved-homes app, highlighting map filters, save/compare affordances, and listing card patterns"
+      caption={"The three apps audited, annotated."}
+    />
+  </Fragment>
+
+  <Fragment slot="hb-stories">
+    <p>From the user stories I was given, I prioritized the ones most critical to the real estate use case, using the competitive audit to judge relevance.</p>
+
+    <div class="b-stories">
+      <StoryCard number="01">
+        As a user, I want to <strong>search</strong> &amp; <strong>filter properties</strong>, so that I can find good matches based on my needs.
+      </StoryCard>
+      <StoryCard number="02">
+        As a user, I want to save or <strong>mark properties</strong> I am interested in, so that I can easily revisit them.
+      </StoryCard>
+      <StoryCard number="03">
+        As a user, I want to <strong>compare properties</strong> side by side, so that I can refine my options.
+      </StoryCard>
+      <StoryCard number="04">
+        As a user, I want to <strong>contact</strong> the right people, so that I can schedule a viewing.
+      </StoryCard>
+    </div>
+  </Fragment>
+
+  <Fragment slot="hb-strategy">
+    <h2>Not more listings. <em>Better comparison.</em></h2>
+    <p>More filters or denser listings would only add noise. What a buyer choosing between two similar properties actually needs is to hold them side by side and see where they differ. That reframes the job: not more information, but an <strong>informed, financially confident decision</strong> — and every screen that follows, from onboarding to the comparison table, serves that one idea.</p>
+  </Fragment>
+
+  <Fragment slot="hb-flows">
+    <p>After learning about what users need and studying the competition, the main features for the app became clear. Using this understanding, I created user flows to map out the steps users need to take to reach their goals. To make it easier to spot the key features of the app, I've used a light green color to highlight them.</p>
+
+    <CaseFigure wide featured
+      src="visuals/homelon-userflows.svg"
+      alt="User flow diagram with four flows: onboarding and preferences, search and filter for a property, save and compare (saving is an action reachable from Feed and View Info, with the Favourites page opened from the Feed and a compare sub-flow), and contact agent; key features highlighted in green"
+      caption={"User flows for the key features."}
+    />
+  </Fragment>
+
+  <Fragment slot="hb-decisions">
+    <h2>What each screen had to <em>prove</em>.</h2>
+
+    <h3>Wireframes to high-fidelity</h3>
+    <p>Based on the user flow, I started with low-fidelity wireframes to nail down the app's fundamental functionality. Mid-fidelity passes then tested layout, visual hierarchy, and spacing. From there, I defined the style guide and moved into high-fidelity screens.</p>
+
+    <CaseFigure wide featured
+      src="visuals/homelon-wireframes.png"
+      alt="Property detail screen progressing from a hand-drawn low-fidelity sketch, to a greyscale mid-fidelity layout, to the final high-fidelity Berlin Retreat screen"
+      caption={"Sketch to final screen."}
+    />
+
+    <h3>Moodboard</h3>
+    <p>The moodboard set the emotional target before any interface work started — Coral/Watermelon Red for energy and ambition, Sea Turtle Green for stability and growth, and Charcoal for professionalism. Every colour and shape decision that followed traces back to this board.</p>
+
+    <CaseFigure wide
+      caption={"The moodboard behind the palette."}
+    >
+      <img class="b-moodboard-img" src="visuals/homelon-moodboard.png" alt="Homelon moodboard — watermelon-inspired imagery pairing coral red, sea turtle green, and charcoal with natural, homely photography">
+    </CaseFigure>
+
+    <h3>Watermelon palette</h3>
+    <p>The palette pairs Sea Turtle Green — nature, stability — with Coral/Watermelon Red — energy, ambition — balanced by Charcoal for professionalism. Together, green and red strike a deliberate balance between <strong>stability and excitement</strong>: reassuring enough for a financial decision, energetic enough to feel like progress toward a goal.</p>
+
+    <CaseFigure wide
+      src="visuals/homelon-colors.png"
+      alt="Homelon colour palette: Sea Turtle Green, Coral Red, white, and charcoal as primary colours, with Aqua Squeeze, Misty Rose, light grey, and star dust as supporting tints"
+      caption={"The palette — primary colours and supporting tints, with hex values."}
+    />
+
+    <h3>One mark, two lockups</h3>
+    <p>The logo keeps the same rounded, filled shapes everywhere it appears, but isn't one fixed lockup — a compact icon-only mark runs inside the app itself, sized to a 32px grid, while the full wordmark carries the same shapes onto the website and tablet, where there's room for it.</p>
+
+    <CaseFigure
+      caption={"Icon mark and wordmark."}
+    >
+      <div class="b-logo-spec">
+        <img src="visuals/homelon-logo-spec-wordmark.png" alt="Homelon wordmark spacing spec: 32px left margin, 16px cap height reference">
+        <img src="visuals/homelon-logo-wordmark.png" alt="Full wordmark lockup at 144px, for the website and tablet">
+      </div>
+    </CaseFigure>
+
+    <h3>Typography</h3>
+    <p>Montserrat's bold, geometric letterforms carry headings, where the app needs to grab attention. Source Sans Pro handles body copy and UI text — a plainer companion built for legibility at small sizes.</p>
+
+    <CaseFigure wide
+      src="visuals/homelon-typography.png"
+      alt="Homelon type scale — Montserrat Bold and Semi Bold for headings, Source Sans Pro Regular through SemiBold for body and UI text"
+      caption={"Montserrat for headings, Source Sans Pro for everything else."}
+    />
+
+    <h3>Iconography</h3>
+    <p>Icons carry the same rounded-corner language as the rest of the interface, sized to a consistent 24px (or 20px where space is tight). The location pin pulls its colour directly from the watermelon palette rather than sitting in plain black.</p>
+
+    <CaseFigure wide
+      src="visuals/homelon-icons.png"
+      alt="Homelon icon set at 24px and 20px, rounded corners throughout, with a coral and green location pin at 24px and 32px"
+      caption={"One rounded-corner language, one accent pin."}
+    />
+
+    <h3>UI elements</h3>
+    <p>Buttons, inputs, toggles, and tabs all round to the same corner radius as the icons and logo, so no control on screen reads like it was borrowed from a different design system.</p>
+
+    <CaseFigure wide featured
+      src="visuals/homelon-ui-elements.png"
+      alt="Homelon UI kit — buttons, top bars, tabs, steppers, toggles, checkboxes, range sliders, inputs, dropdowns, and search bars, all sharing rounded corners"
+      caption={"Buttons, inputs, and cards, one shared corner radius."}
+    />
+  </Fragment>
+
+  <Fragment slot="hb-screens">
+    <h2>Comparison, <em>close</em> at hand.</h2>
+
+    <h3>Search</h3>
+    <p>From the search screen, users see both listings and a map on the same screen — scrolling through listings with a swipe-up gesture or tapping into the map to search visually. A hamburger menu and filter controls sit alongside the search so buyers can narrow results without leaving the flow.</p>
+
+    <CaseGallery phone slides={[
+      { src: "visuals/homelon-search-mapwide.png", alt: "Homelon search screen showing a wider map view with listing pins", caption: "Map view of listings." },
+      { src: "visuals/homelon-search.png", alt: "Homelon search screen with listings and map", caption: "Search — listings and map in one view." },
+      { src: "visuals/homelon-search-listresults.png", alt: "Homelon search results screen listing properties", caption: "Search results list." },
+      { src: "visuals/homelon-filter.png", alt: "Homelon filter screen", caption: "Filter controls alongside search." },
+    ]} />
+
+    <h3>Favourite &amp; Compare</h3>
+    <p>Saved listings aren't just a bookmark list. Selecting properties in Favourites triggers multi-select — pick two or more, then compare them side by side across size, build year, and local factors like schools, shops, and traffic. Tabs for About, Energy, and Cost let the comparison go deeper on demand. This is the app's core decision-making tool: no more holding two listings in memory while scrolling back and forth.</p>
+
+    <CaseGallery phone slides={[
+      { src: "visuals/homelon-favourites.png", alt: "Homelon favourites screen with saved listings", caption: "Saved listings." },
+      { src: "visuals/homelon-compare-01.png", alt: "Homelon favourites screen in multi-select mode, no properties chosen yet", caption: "Entering multi-select to compare." },
+      { src: "visuals/homelon-compare-02.png", alt: "Homelon favourites screen with two properties selected, ready to compare", caption: "Two properties selected." },
+      { src: "visuals/homelon-compare-03.png", alt: "Homelon comparison screen showing two properties side by side across size, build year, bedrooms, schools, shops, and traffic", caption: "The comparison itself." },
+    ]} />
+
+    <h3>Property Info &amp; Contacts</h3>
+    <p>The property detail screen surfaces everything — visual and written — a buyer needs to decide and act, with a direct path to contacting an agent and a confirmation once that message is sent.</p>
+
+    <CaseGallery phone slides={[
+      { src: "visuals/homelon-property-info.png", alt: "Homelon property detail screen", caption: "Property details." },
+      { src: "visuals/homelon-send-message.png", alt: "Homelon send message to agent screen", caption: "Contacting the agent." },
+      { src: "visuals/homelon-confirmation.png", alt: "Homelon confirmation screen after sending a message", caption: "Confirmation once sent." },
+    ]} />
+  </Fragment>
+
+  <Fragment slot="hb-gaps">
+
+    <div class="b-gaps">
+      <ResearchCard title="Challenges">
+        The project's duration was short, requiring me to focus primarily on the UI aspect of the app. Despite being given the user research, I conducted additional research into competitor apps and user flow — vital for a thorough understanding of requirements and for refining the UI to meet the project's needs.
+      </ResearchCard>
+      <ResearchCard title="Future Steps">
+        I'd add an affordability estimate to the comparison table, showing estimated monthly cost alongside size, schools, and traffic. Default mortgage rates give an initial figure, and buyers can adjust the rate and term to match their own situation — keeping financial information next to lifestyle factors, no separate calculator needed.
+      </ResearchCard>
+    </div>
+  </Fragment>
+
+  <Fragment slot="hb-conclusion">
+    <p>Homelon simplifies real estate search by putting comparison at the center of the decision, not buried behind separate listing pages.</p>
+    <p class="note">Working under a tight deadline meant prioritizing ruthlessly — a single cohesive moodboard early on kept the design language consistent across every screen without requiring extra iteration later. The clearest next steps are laid out above — validating the design with real buyers and rounding out the visual language it started with.</p>
+  </Fragment>
+</CaseStudy>
+</Layout>

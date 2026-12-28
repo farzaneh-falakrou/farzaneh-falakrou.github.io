@@ -1,0 +1,14 @@
+/* Brand mark — Path A (D-14): mix-blend-mode: difference.
+   color: var(--bg) (cream #ebe8e2). Over cream background → difference → ink.
+   Over dark sections (--ink #1a1a1a) → difference → near-cream. No JS needed. */
+.brand {
+  position: fixed;
+  top: 60px;
+  left: 40px;
+  z-index: 60;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  color: var(--bg);
+  mix-blend-mode: difference;
+}

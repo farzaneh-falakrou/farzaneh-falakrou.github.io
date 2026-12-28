@@ -1,0 +1,138 @@
+/* Current portfolio foundations. Preserve role-specific values even where magnitudes match. */
+:root {
+  --bg: #ebe8e2;
+  --bg-2: #e3dfd6;
+  --bg-3: #dcd6c9;
+  --ink: #1a1a1a;
+  --ink-2: #2a2a2a;
+  --muted: #5a5a5a;
+  --muted-2: #60605c;
+  --line: #d5d0c5;
+  --line-2: #c6c0b3;
+  --accent: #ff5a36;
+  --accent-display: #da4019;
+  --accent-text: #b03412;
+  --accent-soft: #ffd8c8;
+  --black: #000;
+  --viewer: #f5f3ee;
+  --success: #147642;
+  --error: #bc3926;
+  --surface: #ffffff;
+  --dark: #1a1612;
+  --dark-2: #261f1a;
+
+  /* Display and reading sizes */
+
+  --type-hero: clamp(40px, 6.35vw, 116px);
+  --type-hero-small: clamp(40px, 13vw, 64px);
+  --type-section: clamp(48px, 6vw, 84px);
+  --type-project: clamp(36px, 4vw, 52px);
+  --type-contact: clamp(56px, 7vw, 100px);
+  --type-case: clamp(52px, 6.3vw, 90px);
+  --type-case-small: clamp(34px, 10.3vw, 60px);
+  --type-case-wide: min(4.55vw, 84px);
+  --type-case-long: min(var(--type-case-wide), 12cqi);
+  --type-case-longest: min(var(--type-case-wide), 11.5cqi);
+  --leading-case-wide: .99;
+  --type-next: clamp(40px, 5.5vw, 72px);
+  --type-about-small: clamp(36px, 9vw, 48px);
+  --text-10: 10px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-17: 17px;
+  --text-18: 18px;
+  --text-19: 19px;
+  --text-20: 20px;
+  --text-21: 21px;
+  --text-22: 22px;
+  --text-23: 23px;
+  --text-24: 24px;
+  --text-26: 26px;
+  --text-28: 28px;
+  --text-32: 32px;
+  --text-34: 34px;
+  --text-36: 36px;
+  --text-40: 40px;
+  --text-44: 44px;
+
+  /* Spacing and layout */
+
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-9: 9px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-22: 22px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+  --space-88: 88px;
+  --space-100: 100px;
+  --space-130: 130px;
+  --space-140: 140px;
+
+  /* Widths */
+
+  --width-article: 720px;
+  --width-feature: 944px;
+  --width-case: 1320px;
+  --width-work: 1500px;
+
+  /* Corners */
+
+  --radius-3: 3px;
+  --radius-4: 4px;
+  --radius-6: 6px;
+  --radius-8: 8px;
+  --radius-10: 10px;
+  --radius-12: 12px;
+  --radius-14: 14px;
+  --radius-16: 16px;
+  --radius-20: 20px;
+  --radius-24: 24px;
+  --radius-100: 100px;
+  --radius-999: 999px;
+
+  /* Navigation, depth and motion */
+
+  --dock-label: #e8e5df;
+  --dock-divider: #3a3a3a;
+  --dock-hover: #ffaa8a;
+  --shadow-dock: 0 8px 32px rgba(0,0,0,0.18);
+  --shadow-dialog: 0 30px 80px rgba(0,0,0,0.35);
+  --on-dark-muted: rgba(235,232,226,0.55);
+  --on-dark-faint: #999690;
+  --duration-fast: 0.15s;
+  --duration-control: 0.2s;
+  --duration-dock: 0.3s;
+  --duration-brand: 480ms;
+  --duration-card: 250ms;
+  --duration-gallery: 450ms;
+  --duration-viewer-in: 170ms;
+  --duration-viewer-out: 150ms;
+  --duration-zoom: 333ms;
+  --duration-status: 2s;
+  --duration-pin: 2.2s;
+  --duration-plan: 1420ms;
+  --duration-plan-cycle: 6.5s;
+  --duration-marquee: 36s;
+}

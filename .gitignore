@@ -1,0 +1,78 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# claude
+.claude/
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+legacy/
+# local junk / archived scratch (screenshots, stale workspaces)
+_attic/
+
+# tool scratch
+.playwright-mcp/
+.superpowers/
+
+# design sketches — kept locally, not in repo
+.planning/
+
+# local preview config
+serve.json
+
+# CV — kept local, not deployed yet
+cv/
+
+# motivation letters — used for applications, never deployed
+letter/
+
+# design specs — kept local, not deployed
+docs/
+
+__pycache__/
+
+# internal notes for AI assistants — not for the public repo
+CLAUDE.md
+
+# Astro
+.astro/
+/dist/
+
+# Local-only visual reference
+/.design-guide/
+
+# Local visual comparisons
+/tests/visual/baseline/
+/test-results/
