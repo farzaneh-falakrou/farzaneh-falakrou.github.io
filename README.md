@@ -50,7 +50,9 @@ To add a project, create its CaseStudy page and add one entry to `src/projects.m
 
 ## Publishing
 
-The workflow checks pull requests and publishes only successful pushes to `go-live`. Feature branch pushes do not publish. Before the first Astro release, reconcile the branch with the latest `go-live` changes and switch the repository's Pages source to GitHub Actions. Ensure the github-pages environment allows the go-live branch. The repository root no longer contains a built homepage.
+Develop on `astro`. Pull requests and pushes to `astro` run the build and site checks. Only successful pushes to `main` deploy the generated `dist/` directory through GitHub Actions. Keep the Pages source set to GitHub Actions and allow `main` in the github-pages environment. The repository root contains Astro sources.
+
+For a rollback to the static site, select the saved `archive/go-live-before-migration` branch at the repository root in Pages settings and allow that branch in the deployment environment. Restore GitHub Actions before deploying Astro again.
 
 Review the contact form, media, interactive demos and external prototype links before a release. The static checks do not submit forms or test external services.
 
