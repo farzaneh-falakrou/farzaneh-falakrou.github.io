@@ -1,3 +1,5 @@
+import config from '../astro.config.mjs';
+import sharp from 'sharp';
 import { projects, routes as urls } from '../src/projects.mjs';
 import { theme } from '../src/styles/theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -14,10 +16,34 @@ for (const project of projects) {
   }
 }
 const pages = new Map(routes.map(path => [path, load(readFileSync('dist/' + path))]));
+const absolute = path => new URL(path, config.site).href;
+const sitemap = load(readFileSync('dist/sitemap.xml'), { xml: true });
+assert.deepEqual(sitemap('loc').toArray().map(el => sitemap(el).text()), urls.map(absolute));
+assert.ok(readFileSync('dist/robots.txt', 'utf8').includes('Sitemap: ' + absolute('/sitemap.xml')));
 const errors = [];
+const descriptions = new Set();
+const titles = new Set();
 let checked = 0;
 for (const [path, $] of pages) {
   assert.equal($('html').attr('data-theme'), theme, path + ' theme differs from build setting');
+  const canonical = absolute('/' + path.replace(/index\.html$/, ''));
+  const description = $('meta[name="description"]').attr('content')?.trim();
+  assert.ok(description && !descriptions.has(description), path + ' requires a unique description');
+  descriptions.add(description);
+  const title = $('title').text().trim();
+  assert.ok(title && !titles.has(title), path + ' requires a unique title');
+  titles.add(title);
+  assert.equal($('link[rel="canonical"]').attr('href'), canonical);
+  assert.equal($('meta[property="og:url"]').attr('content'), canonical);
+  const slug = path === 'index.html' ? 'portfolio' : path.split('/')[0];
+  const preview = '/share/' + slug + '.jpg';
+  for (const [field, value] of Object.entries({ title, description, image: absolute(preview) })) {
+    assert.equal($('meta[property="og:' + field + '"]').attr('content'), value);
+    assert.equal($('meta[name="twitter:' + field + '"]').attr('content'), value);
+  }
+  assert.ok($('meta[property="og:image:alt"]').attr('content'));
+  const { width, height, format } = await sharp('dist' + preview).metadata();
+  assert.deepEqual([width, height, format], [1200, 630, 'jpeg']);
   const page = new URL(path, 'https://portfolio.local/');
   for (const selector of ['title', 'h1', 'main#main h1', 'a.skip-link[href="#main"]', 'nav#dock', path === 'index.html' ? '#contactForm' : '.case-footer']) {
     assert.equal($(selector).length, 1, path + ' requires one ' + selector);

@@ -17,6 +17,12 @@ Open the local address printed by Astro. Use the directory paths during developm
 - `npm test` runs the checker, builds the site and checks the published routes, local links, anchors and asset references.
 - `npm run preview` serves the last build from `dist/`. Run `npm test` again after edits.
 
+## Search and sharing
+
+Set the production origin once in `astro.config.mjs`. The layout uses it for canonical and social links. The sitemap and robots endpoints use that same origin. Only the homepage and projects listed in `src/projects.mjs` appear in the sitemap.
+
+Edit the homepage title and description in `src/layouts/Layout.astro`. Each project supplies its own `summary` for search and sharing. The build reuses the project name, artwork, alt text and product backdrop to create a 1200 × 630 JPEG at `/share/<slug>.jpg`. The first four projects form the homepage preview at `/share/portfolio.jpg`. Both portfolio themes share these product images.
+
 ## Accessibility
 
 Every page uses the skip link in `Navigation.astro` and one focusable `main#main`. Keep navigation and the footer outside that landmark. Research cards default to h3. Use `heading="h4"` under an h3. The shared title class sets the typography at either level.
