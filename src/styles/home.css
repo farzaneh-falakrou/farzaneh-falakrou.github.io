@@ -50,7 +50,7 @@ body { text-rendering: auto; }
   display: inline-flex; gap: var(--space-48); animation: scroll 36s linear infinite;
 }
 .marquee span { font-size: var(--text-14); letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.8; }
-.marquee span.dot { color: var(--accent); opacity: 1; }
+.marquee span.dot { color: var(--accent-on-dark); opacity: 1; }
 @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
 /* ═══════════════════════════════════════════════════════════
@@ -105,7 +105,7 @@ body { text-rendering: auto; }
 }
 .work-preview::after {
   content: ''; position: absolute; inset: 0;
-  background: radial-gradient(circle at 30% 28%, rgba(255,90,54,0.07), transparent 60%);
+  background: radial-gradient(circle at 30% 28%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%);
   pointer-events: none;
 }
 
@@ -225,7 +225,7 @@ body { text-rendering: auto; }
 }
 .contact-eyebrow {
   font-family: var(--font-emphasis); font-style: italic;
-  color: var(--accent); font-size: var(--text-22); margin-bottom: var(--space-24);
+  color: var(--accent-on-dark); font-size: var(--text-22); margin-bottom: var(--space-24);
 }
 .contact-title {
   font-family: var(--font-heading);
@@ -233,7 +233,7 @@ body { text-rendering: auto; }
   line-height: 1; letter-spacing: -0.03em;
   margin-bottom: var(--space-48);
 }
-.contact-title em { font-style: italic; color: var(--accent); }
+.contact-title em { font-style: italic; color: var(--accent-on-dark); }
 .contact-cta {
   display: inline-flex; align-items: center; gap: var(--space-12);
   padding: var(--space-18) var(--space-36);
@@ -250,7 +250,7 @@ body { text-rendering: auto; }
   font-size: var(--text-13); color: var(--on-dark-muted);
 }
 .contact-alt a { transition: color var(--duration-fast); }
-.contact-alt a:hover { color: var(--accent); }
+.contact-alt a:hover { color: var(--accent-on-dark); }
 
 /* ── Contact modal (Web3Forms — no backend) ── */
 html:has(#contactModal[open]) { overflow: hidden; }
@@ -277,7 +277,7 @@ html:has(#contactModal[open]) { overflow: hidden; }
   color: var(--muted); background: var(--bg-2); transition: all var(--duration-fast);
 }
 .modal-close:hover { background: var(--accent); color: var(--ink); }
-.modal-eyebrow { font-family: var(--font-emphasis); font-style: italic; color: var(--accent); font-size: var(--text-18); margin-bottom: var(--space-10); }
+.modal-eyebrow { font-family: var(--font-emphasis); font-style: italic; color: var(--accent-text); font-size: var(--text-18); margin-bottom: var(--space-10); }
 .modal-title { font-family: var(--font-heading); font-size: var(--text-40); font-weight: 400; line-height: 1; letter-spacing: -0.02em; margin-bottom: var(--space-10); }
 .modal-sub { font-size: var(--text-15); color: var(--muted); margin-bottom: var(--space-28); }
 .mform { display: flex; flex-direction: column; gap: var(--space-16); }
@@ -292,7 +292,7 @@ html:has(#contactModal[open]) { overflow: hidden; }
   transition: border-color var(--duration-fast), background var(--duration-fast);
 }
 .mfield input::placeholder, .mfield textarea::placeholder { color: var(--muted-2); }
-.mfield input:focus, .mfield textarea:focus { outline: none; border-color: var(--accent); background: var(--surface); }
+.mfield input:focus, .mfield textarea:focus { outline: none; border-color: var(--accent-indicator); background: var(--surface); }
 .mfield textarea { resize: vertical; min-height: 120px; }
 .mform-hp { position: absolute; left: -9999px; opacity: 0; }
 .mform-submit {
@@ -326,10 +326,10 @@ html:has(#contactModal[open]) { overflow: hidden; }
 .footer-col { font-size: var(--text-13); line-height: 1.9; }
 .footer-col-label {
   font-size: var(--text-10); text-transform: uppercase; letter-spacing: 0.1em;
-  color: var(--accent); margin-bottom: var(--space-12);
+  color: var(--accent-on-dark); margin-bottom: var(--space-12);
 }
 .footer-col a { color: rgba(235,232,226,0.7); transition: color var(--duration-fast); }
-.footer-col a:hover { color: var(--accent); }
+.footer-col a:hover { color: var(--accent-on-dark); }
 
 .footer-meta {
   max-width: var(--width-work); margin: var(--space-64) auto 0;

@@ -26,7 +26,7 @@
 #vb .b-flow-dots button::after {
   content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--line-2);
 }
-#vb .b-flow-dots button[aria-current="true"]::after { background: var(--accent); transform: scale(1.25); }
+#vb .b-flow-dots button[aria-current="true"]::after { background: var(--accent-indicator); transform: scale(1.25); }
 #vb .b-article em { font-family: var(--font-emphasis); font-style: italic; font-size: var(--text-18); color: var(--ink); }
 #vb .b-table {
   margin: var(--space-28) 0; width: 100%;
@@ -60,16 +60,16 @@
   padding: var(--space-24) var(--space-28);
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-12);
 }
-#vb .b-aside-eyebrow { font-family: var(--font-emphasis); font-style: italic; color: var(--accent); font-size: var(--text-14); margin-bottom: var(--space-8); }
+#vb .b-aside-eyebrow { font-family: var(--font-emphasis); font-style: italic; color: var(--accent-text); font-size: var(--text-14); margin-bottom: var(--space-8); }
 #vb .b-aside-cite { font-size: var(--text-12); color: var(--muted); margin-top: var(--space-14); padding-top: var(--space-14); border-top: 1px solid var(--line); }
-#vb .b-aside-cite a { color: var(--accent); }
+#vb .b-aside-cite a { color: var(--accent-text); }
 
 #vb .b-pullquote {
   margin: var(--space-48) -40px;
   font-family: var(--font-emphasis); font-size: var(--text-36); line-height: 1.18;
   color: var(--ink); text-align: center;
 }
-#vb .b-pullquote em { font-style: italic; color: var(--accent); }
+#vb .b-pullquote em { font-style: italic; color: var(--accent-display); }
 
 #vb .b-figure-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-16); margin: var(--media-space) 0; }
 #vb .b-figure-grid .b-figure-frame .img { height: 220px; }
@@ -81,7 +81,7 @@
   padding: var(--space-24) 0; border-top: 1px solid var(--line);
 }
 #vb .b-tradeoff:last-child { border-bottom: 1px solid var(--line); }
-#vb .b-tradeoff-num { font-family: var(--font-emphasis); font-style: italic; color: var(--accent); font-size: var(--text-28); line-height: 1; }
+#vb .b-tradeoff-num { font-family: var(--font-emphasis); font-style: italic; color: var(--accent-display); font-size: var(--text-28); line-height: 1; }
 #vb .b-tradeoff h4 { font-family: var(--font-heading); font-size: var(--text-24); font-weight: 400; line-height: 1.2; margin-bottom: var(--space-8); }
 #vb .b-tradeoff p { font-size: var(--text-16); }
 #vb .b-tradeoff p + p { margin-top: var(--space-10); color: var(--muted); }
@@ -90,7 +90,7 @@
 #vb .b-gap-card .img { height: 100px; font-size: var(--text-11); }
 
 /* Reflection — italic editorial */
-#vb .b-reflection p em { color: var(--accent); }
+#vb .b-reflection p em { color: var(--accent-text); }
 
 
 @media (max-width: 760px) {

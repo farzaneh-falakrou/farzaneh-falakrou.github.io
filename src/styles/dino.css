@@ -39,7 +39,7 @@
   background: var(--line-2); cursor: pointer;
   transition: background var(--duration-fast) ease, transform var(--duration-fast) ease;
 }
-#db .b-theme-dot.is-active { background: var(--accent); transform: scale(1.25); }
+#db .b-theme-dot.is-active { background: var(--accent-indicator); transform: scale(1.25); }
 
 /* Centered via negative margins rather than a translate() transform, so
    a pin's inline top/left (its actual target position) and its hover
@@ -50,7 +50,7 @@
 #db .b-pin {
   position: absolute; right: 10px; margin-top: -20px;
   width: 40px; height: 40px; border-radius: 50%;
-  background: var(--accent); color: var(--surface); border: none;
+  background: var(--accent); color: var(--ink); border: none;
   font-family: var(--font-body); font-size: var(--text-15); font-weight: 700;
   display: flex; align-items: center; justify-content: center;
   box-shadow: 0 0 0 4px rgba(255,255,255,0.85), 0 6px 14px rgba(26,22,18,0.22);
@@ -58,13 +58,13 @@
   transition: transform var(--duration-fast) ease, background var(--duration-fast) ease;
 }
 #db .b-pin:hover, #db .b-pin:focus-visible { transform: scale(1.15); }
-#db .b-pin[aria-expanded="true"] { background: var(--ink); }
+#db .b-pin[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
 /* A slow pulsing ring says "hover/tap me" without needing a label — it
    stops for good the first time any pin on the page has been opened, so
    it reads as an invitation, not a permanent distraction. */
 #db .b-pin::before {
   content: ''; position: absolute; inset: 0; border-radius: 50%;
-  background: var(--accent); opacity: 0.55;
+  background: var(--accent); opacity: 0.55; z-index: -1; pointer-events: none;
   animation: b-pin-pulse 2.2s ease-out infinite;
 }
 #db .b-pin.is-seen::before { animation: none; display: none; }
@@ -113,7 +113,7 @@
 #db .b-reqs h4 { font-family: var(--font-emphasis); font-style: italic; font-size: var(--text-18); color: var(--ink); margin-bottom: var(--space-10); }
 #db .b-reqs ul { list-style: none; display: flex; flex-direction: column; gap: var(--space-8); }
 #db .b-reqs li { font-size: var(--text-15); padding-left: var(--space-18); position: relative; }
-#db .b-reqs li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+#db .b-reqs li::before { content: '—'; position: absolute; left: 0; color: var(--accent-text); }
 
 /* Gap cards — two-column */
 #db .b-gap-card h4 { font-family: var(--font-heading); font-size: var(--text-22); font-weight: 400; line-height: 1.15; }

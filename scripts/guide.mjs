@@ -1,3 +1,4 @@
+import { contrastRatio } from './contrast.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { load } from 'cheerio';
 import { css, tokens, resolveToken } from './tokens.mjs';
@@ -51,17 +52,8 @@ const spacing = list(k => k.startsWith('--space-'), (k,v) =>
 const corners = list(k => k.startsWith('--radius-'), (k,v) =>
   `<div><div class="corner" style="border-radius:var(${k})"></div><code>${k}</code></div>`);
 const inventory = list(() => true, (k,v) => `<div><code>${k}</code><span>${v}</span></div>`);
-function luminance(key) {
-  let hex = resolveToken('--' + key).slice(1);
-  if (hex.length === 3) hex = hex.replace(/./g,'$&$&');
-  return hex.match(/../g).reduce((sum, pair, i) => {
-    const x = parseInt(pair,16)/255;
-    return sum + [0.2126,0.7152,0.0722][i] * (x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
-  },0);
-}
-const contrast = [['ink','bg'],['accent','bg'],['accent','surface'],['muted-2','surface'],['accent-display','bg'],['accent-text','bg'],['accent-text','surface'],['muted','surface'],['ink','accent']].map(([a,b]) => {
-  const [low,high] = [luminance(a),luminance(b)].sort((x,y)=>x-y);
-  const ratio = (high+.05)/(low+.05);
+const contrast = [['ink','bg'],['accent','bg'],['accent','surface'],['muted-2','surface'],['accent-display','bg'],['accent-text','bg'],['accent-text','surface'],['muted','surface'],['ink','accent'],['accent-on-dark','ink'],['accent-on-dark','ink-2'],['accent-indicator','bg']].map(([a,b]) => {
+  const ratio = contrastRatio(resolveToken('--' + a), resolveToken('--' + b));
   return `<div><code>${a} on ${b}</code><span>${ratio.toFixed(2)}:1 · ${ratio>=4.5?'Normal text':ratio>=3?'Large text only':'Below 3:1'}</span></div>`;
 }).join('');
 const page = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -72,7 +64,7 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <h1>Portfolio <em>foundations</em></h1>
 <p>Current styles from the homepage and four published studies. The components below come from the built site. Links are disabled in this reference.</p>
 <nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
-<section id="color"><h2>01 &nbsp; Website palette</h2><p>Use the bright orange for graphics and dark backgrounds. On light backgrounds, use the deeper shades for headlines and small text.</p>
+<section id="color"><h2>01 &nbsp; Website palette</h2><p>Use <code>--accent-text</code> for labels and links on light backgrounds. Reserve <code>--accent-display</code> for large text and <code>--accent-indicator</code> for controls on light backgrounds. Use <code>--accent-on-dark</code> on ink. Bright fills take ink text. Preview a replacement with <code>npm run theme:accent -- "#126ac5" --dry-run</code>. Remove <code>--dry-run</code> to update the palette. Change typefaces in <code>src/styles/fonts.mjs</code>.</p>
 <div class="grid">${swatches}</div>
 <p>Product interfaces keep their own colors. Each project card also has a background chosen for its image. Those colors stay with the project.</p>
 <details><summary>Supporting interface colors</summary><p>Additional neutrals, navigation states, form feedback and the image viewer have specific uses. Find their values in the token inventory below.</p></details></section>

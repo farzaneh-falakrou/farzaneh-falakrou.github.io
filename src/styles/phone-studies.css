@@ -32,11 +32,11 @@
   flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; padding: 0;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
   display: flex; align-items: center; justify-content: center; cursor: pointer;
-  font-size: var(--text-18); line-height: 1; font-family: Arial, sans-serif;
+  font-size: var(--text-18); line-height: 1; font-family: var(--font-body);
   box-shadow: 0 4px 10px rgba(26,22,18,0.06); transition: background var(--duration-fast), color var(--duration-fast);
 }
 #hb .phone-slider-nav span { display: block; transform: translateY(-1px); }
-#hb .phone-slider-nav:hover { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+#hb .phone-slider-nav:hover { background: var(--accent); color: var(--ink); border-color: var(--accent); }
 #hb .phone-slider-nav.swiper-button-disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 #hb .phone-slider-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-20); margin-top: var(--space-4); }
 #hb .phone-slider-caption { text-align: center; min-height: 18px; }
@@ -74,12 +74,12 @@
   box-shadow: 0 4px 10px rgba(26,22,18,0.1);
   display: grid; place-items: center;
 }
-#hb .b-story-avatar svg { width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; }
-#hb .b-story-card .num { font-family: var(--font-emphasis); font-style: italic; color: var(--accent); font-size: var(--text-20); margin-bottom: var(--space-8); }
+#hb .b-story-avatar svg { width: 22px; height: 22px; fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; }
+#hb .b-story-card .num { font-family: var(--font-emphasis); font-style: italic; color: var(--accent-text); font-size: var(--text-20); margin-bottom: var(--space-8); }
 #hb .b-story-card p { font-size: var(--text-15); line-height: 1.55; color: var(--ink-2); }
 #hb .b-story-card p strong { color: var(--ink); font-weight: 600; }
 #hb .b-story-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); justify-self: center; }
-#hb .b-gap-card h4 { font-family: var(--font-emphasis); font-style: italic; color: var(--accent); font-size: var(--text-22); font-weight: 400; line-height: 1.15; }
+#hb .b-gap-card h4 { font-family: var(--font-emphasis); font-style: italic; color: var(--accent-text); font-size: var(--text-22); font-weight: 400; line-height: 1.15; }
 @media (max-width: 1100px) {
   #hb .b-figure-grid { width: 100%; margin-left: 0; margin-right: 0; }
 }

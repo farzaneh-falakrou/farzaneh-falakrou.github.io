@@ -1,5 +1,8 @@
 /* Change a role here to retheme its uses across pages. */
 :root {
+  --accent-on-dark: var(--accent);
+  --accent-indicator: var(--accent-display);
+
   --font-emphasis: var(--font-heading);
   --font-caption: var(--font-body);
   --font-meta: var(--font-body);

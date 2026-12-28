@@ -4,4 +4,4 @@
 
 #hb .phone-slider .swiper-pagination { position: static; margin-top: var(--space-14); display: flex; justify-content: center; gap: var(--space-6); }
 #hb .phone-slider .swiper-pagination-bullet { width: 6px; height: 6px; background: var(--line); opacity: 1; margin: 0; }
-#hb .phone-slider .swiper-pagination-bullet-active { background: var(--accent); }
+#hb .phone-slider .swiper-pagination-bullet-active { background: var(--accent-indicator); }
