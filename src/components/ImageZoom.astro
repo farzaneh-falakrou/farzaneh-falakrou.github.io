@@ -1,0 +1,62 @@
+<div class="zoomview" id="zoomview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Zoomed image">
+  <button class="zoomview-close" type="button" data-zoom-close aria-label="Close">×</button>
+  <div class="zoomview-stage" id="zoomStage"></div>
+  <div class="zoomview-hint">Scroll or pinch to zoom · drag to move · Esc to close</div>
+</div>
+
+<script is:inline src="../assets/panzoom/panzoom.min.js"></script>
+<script is:inline>
+  (function () {
+    const view = document.getElementById('zoomview');
+    const stage = document.getElementById('zoomStage');
+    if (!view || !stage || typeof Panzoom !== 'function') return;
+    let pz = null, wheelHandler = null, lastFocus = null;
+    const svgCache = {};
+
+    function mount(node) {
+      stage.innerHTML = '';
+      stage.appendChild(node);
+      pz = Panzoom(node, {
+        maxScale: 12, minScale: 0.5, step: 0.3,
+        canvas: true, cursor: 'grab', animate: false
+      });
+      wheelHandler = pz.zoomWithWheel;
+      stage.addEventListener('wheel', wheelHandler);
+    }
+
+    function openImg(src, alt) {
+      lastFocus = document.activeElement;
+      view.classList.add('open'); view.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (/\.svg(\?|$)/i.test(src)) {
+        if (svgCache[src]) { mount(svgCache[src].cloneNode(true)); return; }
+        fetch(src).then(r => r.text()).then(txt => {
+          const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
+          const svg = doc.documentElement;
+          svg.removeAttribute('width'); svg.removeAttribute('height');
+          svgCache[src] = svg.cloneNode(true);
+          mount(svg);
+        }).catch(() => {
+          const img = new Image(); img.src = src; img.alt = alt || ''; mount(img);
+        });
+      } else {
+        const img = new Image(); img.src = src; img.alt = alt || ''; mount(img);
+      }
+    }
+
+    function close() {
+      if (wheelHandler) { stage.removeEventListener('wheel', wheelHandler); wheelHandler = null; }
+      if (pz) { pz.destroy(); pz = null; }
+      stage.innerHTML = '';
+      view.classList.remove('open'); view.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    }
+
+    document.querySelectorAll('[data-zoom]').forEach(function (el) {
+      el.addEventListener('click', function () { openImg(el.currentSrc || el.src, el.alt); });
+    });
+    view.querySelectorAll('[data-zoom-close]').forEach(function (el) { el.addEventListener('click', close); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && view.classList.contains('open')) close(); });
+  })();
+</script>

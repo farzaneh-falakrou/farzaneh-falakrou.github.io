@@ -1,0 +1,34 @@
+---
+interface Props {
+  project: string;
+  number: string;
+  year: string;
+  tags: string[];
+  stats: string;
+  image: string;
+  alt: string;
+}
+const { project, number, year, tags, stats, image, alt } = Astro.props;
+---
+<article class="work-card">
+  <div class="work-preview" data-project={project}>
+    <img src={`/${project}/${image}`} alt={alt} />
+  </div>
+  <div class="work-body">
+    <div>
+      <div class="work-head-row">
+        <span class="work-num">{number}.</span>
+        <span class="work-year">{year}</span>
+      </div>
+      <h3 class="work-name"><slot name="name" /></h3>
+      <p class="work-desc"><slot /></p>
+      <div class="work-tags">
+        {tags.map(tag => <span class="work-tag">{tag}</span>)}
+      </div>
+    </div>
+    <div class="work-footer">
+      <a class="work-cta" href={`/${project}/`}>Read the case study <span class="work-cta-arr">↗</span></a>
+      <span class="work-stats">{stats}</span>
+    </div>
+  </div>
+</article>

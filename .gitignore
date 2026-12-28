@@ -65,3 +65,7 @@ __pycache__/
 
 # internal notes for AI assistants — not for the public repo
 CLAUDE.md
+
+# Astro
+.astro/
+/dist/

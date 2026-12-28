@@ -1,0 +1,44 @@
+---
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+---
+<a class="brand" href={base + '#hero'} aria-label="Farzaneh Falakrou — home">
+  <span class="brand-word">farzaneh<span class="brand-end"></span><span class="brand-dot" aria-hidden="true"></span></span>
+</a>
+<nav class="dock" id="dock" aria-label="Main">
+  {['Home', 'Work', 'About'].map((label, index) => {
+    const id = index === 0 ? 'hero' : label.toLowerCase();
+    return <a class:list={{ active: home && index === 0 }} href={base + '#' + id} data-anchor={home ? id : undefined}>{label}</a>;
+  })}
+  <div class="dock-sep"></div>
+  <a class="dock-cta" href={base + '#contact'} data-open-modal={home || undefined} aria-label="Get in touch"><span class="dock-cta-label">Get in touch</span> ↗</a>
+</nav>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('#dock')!;
+  let lastY = window.scrollY;
+  window.addEventListener('scroll', () => {
+    dock.classList.toggle('hidden', window.scrollY > lastY && window.scrollY > 200);
+    lastY = window.scrollY;
+  }, { passive: true });
+  window.addEventListener('pageshow', () => {
+    lastY = window.scrollY;
+    dock.classList.remove('hidden');
+  });
+
+  // Position the rolling dot against the final letter after fonts load.
+  const word = document.querySelector<HTMLElement>('.brand-word')!;
+  const end = document.querySelector<HTMLElement>('.brand-end')!;
+  const dot = document.querySelector<HTMLElement>('.brand-dot')!;
+  function placeDot() {
+    const box = word.getBoundingClientRect();
+    const size = dot.offsetWidth;
+    const left = end.getBoundingClientRect().left - box.left + size * 0.55;
+    dot.style.left = left + 'px';
+    dot.style.top = (box.height * 0.74 - size / 2) + 'px';
+    dot.style.setProperty('--dx-h', (-size * 1.55 - left) + 'px');
+  }
+  new ResizeObserver(placeDot).observe(document.body);
+  document.fonts.ready.then(placeDot);
+</script>

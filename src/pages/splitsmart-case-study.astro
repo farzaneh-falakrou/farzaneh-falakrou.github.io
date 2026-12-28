@@ -1,0 +1,304 @@
+---
+import CaseFooter from '../components/CaseFooter.astro';
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import '../styles/splitsmart.css';
+---
+
+<Layout title="SplitSmart — Case Study">
+<!-- ══════════════════════════════════════════════════════════════
+     VARIANT B — BALANCED
+     ══════════════════════════════════════════════════════════════ -->
+<section id="vb">
+
+  <Navigation />
+
+  <section class="b-hero">
+    <div class="b-hero-eyebrow">Case study · SplitSmart · Redesign 2026</div>
+    <h1>Every expense app tracks the group's money. SplitSmart tracks <em>yours</em>.</h1>
+    <p class="b-hero-sub">Legacy expense-splitters hand you a ledger and leave the rest to you. SplitSmart closes two gaps they don't — it puts the next action next to the balance, and turns your share of every group into a budget you can actually see.</p>
+    <a class="b-hero-cta" href="https://farzaneh-falakrou.github.io/splitsmart-app/dashboard.html" target="_blank" rel="noopener">View the prototype <span>↗</span></a>
+  </section>
+
+  <div class="b-cover">
+    <img src="visuals/splitsmart-cover.png" alt="SplitSmart Overview dashboard shown on a MacBook Pro" style="width: 100%; max-width: 1100px; height: auto; display: block; margin: 0 auto;">
+  </div>
+
+  <section class="b-meta">
+    <div><div class="b-meta-label">Role</div><div class="b-meta-value">Sole UX/UI Designer<br>Product builder</div></div>
+    <div><div class="b-meta-label">Team</div><div class="b-meta-value">Original: Chingu team<br>Redesign: independent</div></div>
+    <div><div class="b-meta-label">Timeline</div><div class="b-meta-value">Original project: 2024<br>Redesign: 2026</div></div>
+    <div><div class="b-meta-label">Type</div><div class="b-meta-value">Website</div></div>
+    <div><div class="b-meta-label">Client</div><div class="b-meta-value">Chingu</div></div>
+  </section>
+
+  <div class="b-body">
+    <aside class="b-toc">
+      <div class="b-toc-label">Contents</div>
+      <ol class="b-toc-list">
+        <li class="active"><a href="#vb-problem"><span class="num">01</span> The problem</a></li>
+        <li><a href="#vb-audit"><span class="num">02</span> Competitive audit</a></li>
+        <li><a href="#vb-strategy"><span class="num">03</span> Strategy</a></li>
+        <li><a href="#vb-ia"><span class="num">04</span> Information architecture</a></li>
+        <li><a href="#vb-decisions"><span class="num">05</span> Design decisions</a></li>
+        <li><a href="#vb-testing"><span class="num">06</span> Usability testing</a></li>
+        <li><a href="#vb-redesign"><span class="num">07</span> Settle Up redesign</a></li>
+        <li><a href="#vb-gaps"><span class="num">08</span> Gaps and limitations</a></li>
+        <li><a href="#vb-conclusion"><span class="num">09</span> Conclusion</a></li>
+      </ol>
+    </aside>
+
+    <article class="b-article">
+
+      <section>
+        <div class="b-section-mark" id="vb-problem"><span class="num">01</span><span class="label">The problem</span></div>
+        <h2>Every app answers one question. It was never the <em>only</em> one.</h2>
+        <p>When you are managing a Paris Trip group, a Home Bills group, and a Work Lunch group simultaneously, you are not just tracking debts. You are managing your own money. Every expense logged by a friend is a cost that lands on your personal budget — but expense apps only show the group's side of that equation.</p>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-audit"><span class="num">02</span><span class="label">Competitive audit</span></div>
+        <p>I audited four apps — Splitwise, Tricount, Settle Up, and Venmo Groups — mapping tap depth to key actions and examining what financial information each surfaces at the home view.</p>
+        <p><strong>Shared findings across all four apps:</strong></p>
+        <p>— <strong>Home screen shows groups or friends, not actions.</strong> Balances were visible, but to settle or send a reminder you had to navigate into a group first. No app combined a balance with its primary action in the same view.</p>
+        <p>— <strong>No personal budget layer.</strong> Every app stopped at the group ledger. Your share of costs across all active groups was never aggregated or tracked against a personal cap.</p>
+        <div class="b-aside">
+          <div class="b-aside-eyebrow">Field note —</div>
+          <p>Splitwise's own support forums surfaced this last gap repeatedly, with users requesting personal budget tracking — a feature the team acknowledged but deprioritised.</p>
+          <div class="b-aside-cite">feedback.splitwise.com · accessed 2026-05</div>
+        </div>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-strategy"><span class="num">03</span><span class="label">Strategy</span></div>
+        <h2><em>Two layers</em>. One app.</h2>
+        <p>Shared expenses are still your expenses. A Paris Trip costs the group £1,050. But it costs <em>you</em> £350. That number belongs in your personal budget, not only in the group ledger.</p>
+        <p><strong>Layer 1 — Shared expense management.</strong><br>Split costs, track group balances, settle debts, send reminders.</p>
+        <p><strong>Layer 2 — Personal budget intelligence.</strong><br>A dedicated Budget screen that:</p>
+        <p>— Isolates your share of costs across all active groups<br>— Tracks your total spend against a monthly cap you set<br>— Shows whether your daily pace keeps you under cap — your average spend per day against what the cap allows</p>
+        <p>These two layers are not separate features — they are the same financial reality seen from two angles: the group's ledger and your personal budget.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/splitsmart-home-clean.png" alt="Home screen wireframe — net position, action queue, budget per group" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply;">
+          </div>
+          <figcaption>Home Screen — Low-Fidelity Wireframe</figcaption>
+        </figure>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/splitsmart-budget-clean.png" alt="Budget screen wireframe — personal cap, month history, spending breakdown" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply;">
+          </div>
+          <figcaption>Budget Screen — Low-Fidelity Wireframe</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-ia"><span class="num">04</span><span class="label">Information architecture</span></div>
+        <p>Before moving to high fidelity, I mapped the full app hierarchy: every screen, how they connect, and where key actions live. This made it possible to validate the two-layer structure — shared and personal — before committing to interface work, and to confirm that the Budget screen could sit as a peer to the Overview / Dashboard rather than buried inside it.</p>
+
+        <div class="b-flow-scroller">
+          <figure class="b-figure">
+            <img src="visuals/flows/flow-a-add-expense-t.png" alt="Add-expense flow — entry from the Overview header or a group detail opens the Add expense screen (group pre-filled, title, amount, date, category, paid by, split equally); a save-or-cancel decision either returns to the entry point on cancel or, on Add expense, saves and recalculates balances for the whole group before returning to origin">
+            <figcaption>Add an expense user flow.</figcaption>
+          </figure>
+          <figure class="b-figure">
+            <img src="visuals/flows/flow-b-settle-up-t.png" alt="Settle-up flow — entry from the Settle up nav, the Overview debts card, or a group detail opens the Settle up screen (net balance, you'll receive / you owe / all clear); a decision to clear everyone (batch: pay all or remind all with the minimum number of transfers) or one person branches to a per-person screen where, depending on whether you're owed or you owe, you send a reminder or pay via Apple/Google Pay, bank, or PayPal — each path reducing open balances">
+            <figcaption>Settle up user flow.</figcaption>
+          </figure>
+        </div>
+        <div class="b-flow-dots" data-flow-dots aria-hidden="true"></div>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-decisions"><span class="num">05</span><span class="label">Design decisions</span></div>
+        <h2>What each screen had to <em>prove</em>.</h2>
+
+        <h3>Overview / Dashboard — action next to position</h3>
+        <p>The core decision was to place a balance and its settle action in the same view. When the next step is already visible, the user does not need to decide where to go — they simply act.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/app-dashboard.png" alt="Overview screen — overall balance with amounts owed and owed to you, debts across all groups with inline settle, spending over time, by-category breakdown, and groups list" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+          </div>
+          <figcaption>Overview / Dashboard — high fidelity.</figcaption>
+        </figure>
+
+        <h3>Budget screen — personal, not group</h3>
+        <p>Rather than showing group totals, the Budget screen translates shared expenses into a personal financial picture: your share, your cap, your pace against it.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/budget-screen.png" alt="Budget screen — this-month total against the monthly cap with daily pacing, by-group and by-category breakdowns, and 12-month history" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+          </div>
+          <figcaption>Budget screen — high fidelity.</figcaption>
+        </figure>
+
+        <h3>Settle up — consolidated by person</h3>
+        <p>Balances are grouped by person across every group, not group by group, and ordered by what needs action. What you owe and what you're owed sit side by side with the fewest transfers to clear them; already-settled people drop to an <em>all clear</em> list at the bottom.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/app-friends.png" alt="Per-person balances screen — each person carries one balance consolidated across all shared groups: what you owe or are owed, with settle up or send reminder inline, and settled people marked all clear" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+          </div>
+          <figcaption>Settle up — high fidelity before usability testing.</figcaption>
+        </figure>
+
+        <h3>Groups page — your share first</h3>
+        <p>Each group card leads with what you spent in it, with what you owe and are owed right beside it. An earlier version gave every group its own budget. I cut that layer so the Budget screen stays the one place where your budget lives.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/app-groups.png" alt="Groups screen — each group card leads with what you spent, alongside what you owe, what you're owed, and members" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+          </div>
+          <figcaption>Groups page — high fidelity.</figcaption>
+        </figure>
+
+        <h3>Group detail — the group in context, not in isolation</h3>
+        <p>A group leads with position and action: what you spent, owed, and owe, with settle inline. The key move is in the Debts card — <em>settling happens across all groups</em>, so no group pretends to be a closed ledger. The expense list shows <em>your share</em> beside each amount — the number that actually matters to the reader.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/app-group-detail.png" alt="Group detail screen — a single group's position with you spent, owed to you, and you owe, debts within the group settled across all groups, members with their share of total expenses, and an expense ledger showing category, date, who paid, amount, and your share per line" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+          </div>
+          <figcaption>Group detail — high fidelity.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-testing"><span class="num">06</span><span class="label">Usability testing</span></div>
+        <h2>Five participants, <em>ten minutes</em> each.</h2>
+        <p><em>5 participants · 10 minutes each · unmoderated</em></p>
+
+        <table class="b-table">
+          <thead>
+            <tr><th>Metric</th><th>Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Average time to identify balance</td><td>~4 seconds</td></tr>
+            <tr><td>Average taps to settle a balance</td><td>1–2 taps</td></tr>
+            <tr><td>Task completion rate, core user flows</td><td>88%</td></tr>
+            <tr><td>Participants needing assistance</td><td>0 of 5</td></tr>
+            <tr><td>Understood budget status immediately</td><td>4 of 5</td></tr>
+            <tr><td>Expected to settle everyone at once</td><td>3 of 5</td></tr>
+          </tbody>
+        </table>
+
+        <p>Participants completed 88% of tasks across the core user flows, with no major navigation issues. Balance, settlement, and budget status were understood quickly across the board.</p>
+
+        <p><strong>Key finding:</strong> Three of five participants expected to clear everything in one pass — settling all the people they owed at once — rather than opening each balance and paying it one by one. They thought in terms of <em>who</em> they owe and wanted a single action to settle up, not a debt-at-a-time flow. This directly drove the redesign of the Settle up screen.</p>
+
+        <p><strong>Open question:</strong> One participant expected the settle action directly on the balance card, one tap earlier than the current flow allows. This wasn't addressed in the redesign and remains a potential improvement.</p>
+
+        <h3>Selected reactions.</h3>
+        <div class="b-quotes">
+          <p class="b-quote">"I expected to settle everyone at once, not one by one."</p>
+          <p class="b-quote">"I can immediately tell what I actually spent."</p>
+          <p class="b-quote">"Feels simpler than other expense-splitting apps."</p>
+        </div>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-redesign"><span class="num">07</span><span class="label">Settle Up redesign</span></div>
+        <p>Based on the testing findings, I redesigned Settle up so people could settle everyone at once instead of working through debts one at a time. Pay all and Remind all now clear every balance across all groups in a single move, in the fewest transfers — and a single row still settles one person on its own.</p>
+
+        <figure class="b-figure">
+          <div class="b-figure-frame">
+            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
+            <img src="visuals/app-settle-up.png" alt="Redesigned Settle up screen — net balance with amounts to receive and amounts owed consolidated by person across groups, Remind all and Pay all to clear everything in the minimum number of transfers, and an all-clear list of settled people" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+          </div>
+          <figcaption>The rebuilt Settle up screen after usability testing.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <div class="b-section-mark" id="vb-gaps"><span class="num">08</span><span class="label">Gaps and limitations</span></div>
+
+        <div class="b-gaps b-gaps--two">
+          <div class="b-gap-card">
+            <div class="num">Gap 01</div>
+            <h4>No percentage-based or weighted splits.</h4>
+            <p>Every expense currently divides equally between members. Real groups rarely work that way: one person earns more, one person missed part of a trip, one person ordered less. Without support for custom splits by percentage, share count, or exact amount, SplitSmart forces a fairness assumption that doesn't hold in practice. This is the most functionally limiting constraint in the current design.</p>
+          </div>
+          <div class="b-gap-card">
+            <div class="num">Gap 02</div>
+            <h4>No multi-currency support.</h4>
+            <p>The app assumes a single currency throughout. For international group trips — the core use case the Paris Trip example was designed around — this is a significant constraint that would need to be addressed before the app could serve its intended audience fully.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="b-reflection" id="vb-conclusion">
+        <div class="b-reflection-mark">09 · Conclusion</div>
+        <p>SplitSmart is built on the idea that you shouldn't have to juggle the group's ledger and your own budget separately. The app ties them together, so shared expenses land where they actually belong: in your personal financial picture.</p>
+      </section>
+
+    </article>
+  </div>
+
+</section>
+
+<CaseFooter project="dino_studio_case_study" name="Dino Studio">A museum's worth of dinosaur data. One scroll to explore <em>all</em> of it.</CaseFooter>
+
+<script is:inline>
+  // Scrollspy: highlight the TOC item for the section in view
+  (function () {
+    const tocLinks = [...document.querySelectorAll('a[href^="#vb-"]')];
+    if (!tocLinks.length) return;
+    const targets = tocLinks
+      .map(a => document.getElementById(a.getAttribute('href').slice(1)))
+      .filter(Boolean);
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          tocLinks.forEach(a => {
+            a.closest('li').classList.toggle('active', a.getAttribute('href') === '#' + id);
+          });
+        }
+      });
+    }, { rootMargin: '-100px 0px -65% 0px', threshold: 0 });
+    targets.forEach(el => observer.observe(el));
+  })();
+
+
+
+  // Flow scroller — pagination dots (show position, tap to jump)
+  (function() {
+    const scroller = document.querySelector('.b-flow-scroller');
+    const wrap = document.querySelector('[data-flow-dots]');
+    if (!scroller || !wrap) return;
+    const figs = [...scroller.querySelectorAll('figure')];
+    if (figs.length < 2) return;
+    figs.forEach((_, i) => {
+      const d = document.createElement('span');
+      if (i === 0) d.classList.add('active');
+      d.addEventListener('click', () => {
+        const left = figs[i].offsetLeft - (scroller.clientWidth - figs[i].offsetWidth) / 2;
+        scroller.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      });
+      wrap.appendChild(d);
+    });
+    const dots = [...wrap.children];
+    function update() {
+      const center = scroller.scrollLeft + scroller.clientWidth / 2;
+      let idx = 0, best = Infinity;
+      figs.forEach((f, i) => {
+        const d = Math.abs((f.offsetLeft + f.offsetWidth / 2) - center);
+        if (d < best) { best = d; idx = i; }
+      });
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+    }
+    scroller.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</Layout>
