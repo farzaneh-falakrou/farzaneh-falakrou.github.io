@@ -1,14 +1,13 @@
 /* Cover and responsive grid for every case study. */
 .case-study .b-cover-body { display: flex; justify-content: center; }
 .case-study .b-cover-image { width: 100%; max-width: 1100px; height: auto; display: block; }
-/* Allow selected artwork to use the remaining desktop column. */
+/* All study sections share the divider edges beside the desktop index. */
 @media (width > 1100px) {
   .case-study .b-body {
     grid-template-columns: 196px minmax(0, 1fr);
     gap: var(--space-64);
   }
-  .case-study .b-body .b-article { max-width: var(--width-feature); min-width: 0; }
-  .b-body .b-section > :where(:not(.b-feature, .b-section-mark)) { max-width: var(--width-article); }
+  .case-study .b-body .b-article { max-width: var(--width-case-content); min-width: 0; }
 }
 
 @media (max-width: 1100px) {

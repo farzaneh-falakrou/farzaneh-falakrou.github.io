@@ -113,7 +113,7 @@ test('homepage footer keeps navigation compact and contact accessible', async ({
   }
 });
 
-test('featured artwork expands independently of the reading column', async ({ page, viewport }) => {
+test('desktop study blocks align with dividers and mobile artwork keeps its inset', async ({ page, viewport }) => {
   for (const slug of slugs) {
     await page.goto('/' + slug + '/');
     const feature = page.locator('.b-section > .b-feature').first();
@@ -121,11 +121,20 @@ test('featured artwork expands independently of the reading column', async ({ pa
     const article = page.locator('.b-article');
     const width = async locator => (await locator.boundingBox()).width;
     if (viewport.width > 1100) {
-      await expect(feature).toHaveCSS('width', resolveToken('--width-feature'));
-      await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
-      await page.evaluate(() => document.documentElement.style.setProperty('--width-feature', '820px'));
-      await expect(feature).toHaveCSS('width', '820px');
-      await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
+      for (const size of [resolveToken('--width-case-content'), '820px']) {
+        if (size === '820px') {
+          await page.evaluate(value => document.documentElement.style.setProperty('--width-case-content', value), size);
+        }
+        await expect(article).toHaveCSS('width', size);
+        const misaligned = await article.evaluate(root => {
+          const { left, right } = root.querySelector('.b-section-mark').getBoundingClientRect();
+          return [...root.querySelectorAll('.b-section > *')].filter(el => {
+            const box = el.getBoundingClientRect();
+            return box.width && (Math.abs(box.left - left) > 1 || Math.abs(box.right - right) > 1);
+          }).map(el => el.className || el.localName);
+        });
+        expect(misaligned, slug).toEqual([]);
+      }
     } else {
       const expected = viewport.width <= 700
         ? viewport.width - 2 * parseFloat(resolveToken('--feature-gutter-small'))

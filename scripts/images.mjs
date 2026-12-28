@@ -1,4 +1,5 @@
 import sharp from 'sharp';
+import { resolveToken } from './tokens.mjs';
 import { load } from 'cheerio';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile, copyFile } from 'node:fs/promises';
@@ -10,6 +11,7 @@ import { fileURLToPath } from 'node:url';
 // to the static portfolio pages, leaving standalone demos and originals intact.
 export async function buildImages({ dir, pages }) {
   const dist = fileURLToPath(dir);
+  const caseWidth = resolveToken('--width-case-content');
   const cache = 'node_modules/.cache/portfolio-images';
   const output = join(dist, '_previews');
   await Promise.all([cache, output].map(path => mkdir(path, { recursive: true })));
@@ -30,7 +32,8 @@ export async function buildImages({ dir, pages }) {
       if (cover) img.attr('fetchpriority', 'high');
       if (!img.attr('srcset') && ['png','jpeg','webp'].includes(format) && !(frames > 1) && width > 320) {
         const phone = img.hasClass('phone-slide-img');
-        const sizes = phone ? '193px' : cover ? 'min(100vw, 1100px)' : 'min(100vw, 720px)';
+        const maxWidth = img.closest('.b-article').length ? caseWidth : resolveToken('--width-article');
+        const sizes = phone ? '193px' : cover ? 'min(100vw, 1100px)' : `min(100vw, ${maxWidth})`;
         const widths = phone ? [200, 400, 600] : [400, 800, 1200, cover ? 2200 : 1600];
         const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 16);
         const variants = [];
