@@ -11,6 +11,7 @@ const skills = ['UX Research', 'Product Design', 'Design Systems', 'Interaction'
 
 <Layout title="Farzaneh Falakrou — Portfolio">
 <Navigation home />
+<main id="main" tabindex="-1">
 
   <!-- ─────────── HERO ─────────── -->
   <section class="hero" id="hero">
@@ -117,6 +118,7 @@ const skills = ['UX Research', 'Product Design', 'Design Systems', 'Interaction'
     </div>
   </section>
 
+</main>
   <!-- ─────────── FOOTER ─────────── -->
   <footer class="footer" data-darken>
     <div class="footer-inner">
@@ -158,7 +160,7 @@ const skills = ['UX Research', 'Product Design', 'Design Systems', 'Interaction'
         <input type="hidden" name="access_key" value="bf0d75ec-45ff-4a29-82ec-f34efbba672a">
         <input type="hidden" name="subject" value="New message from your portfolio">
         <input type="hidden" name="from_name" value="Portfolio contact form">
-        <input type="checkbox" name="botcheck" class="mform-hp" tabindex="-1" autocomplete="off">
+        <input type="checkbox" name="botcheck" hidden autocomplete="off">
         <div class="mform-row">
           <div class="mfield">
             <label for="cmName">Name</label>

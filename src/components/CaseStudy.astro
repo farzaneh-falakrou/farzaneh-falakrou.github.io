@@ -28,8 +28,9 @@ for (const slot of Object.keys(Astro.slots)) {
   if (slot !== 'opening' && !Object.hasOwn(sections, slot)) throw Error('Unlisted study section ' + slot);
 }
 ---
-<section id={id} class:list={['case-study', { 'case-study--serif-emphasis': serifEmphasis }]}>
+<div id={id} class:list={['case-study', { 'case-study--serif-emphasis': serifEmphasis }]}>
   <Navigation />
+  <main id="main" tabindex="-1">
   <slot name="opening" />
   <section class="b-meta">
     {Object.entries(metadata).map(([label, value]) => (
@@ -63,7 +64,8 @@ for (const slot of Object.keys(Astro.slots)) {
       })}
     </article>
   </div>
-</section>
+  </main>
+</div>
 <CaseFooter />
 <ImageZoom />
 

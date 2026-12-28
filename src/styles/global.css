@@ -14,6 +14,17 @@ body {
 }
 a { text-decoration: none; color: inherit; }
 button { font-family: inherit; cursor: pointer; border: none; background: none; }
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: var(--space-16);
+  left: var(--space-16);
+  padding: var(--space-12) var(--space-16);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: var(--text-16);
+}
+.skip-link:not(:focus) { transform: translateY(calc(-100% - var(--space-24))); }
 .brand {
   position: absolute; top: 40px; left: 80px; z-index: 60;
   display: inline-block;

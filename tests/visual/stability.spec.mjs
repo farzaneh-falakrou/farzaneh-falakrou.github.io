@@ -44,7 +44,7 @@ test('diagrams reserve space before the first image arrives', async ({ page }) =
   const before = await flow.boundingBox();
   expect(before.height).toBeGreaterThan(400);
   await flow.scrollIntoViewIfNeeded();
-  await flow.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
+  await expect(() => flow.locator('img').evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())))).toPass({ timeout: 5000 });
   expect((await flow.boundingBox()).height).toBeCloseTo(before.height, 0);
 });
 
@@ -57,7 +57,7 @@ test('video waits for activation and retains a direct fallback', async ({ page }
   await page.goto('/dino_studio_case_study/');
   const video = page.locator('.b-video');
   await video.scrollIntoViewIfNeeded();
-  await video.locator('img').evaluate(img => img.decode());
+  await expect(() => video.locator('img').evaluate(img => img.decode())).toPass({ timeout: 5000 });
   expect(requests).toHaveLength(0);
   const height = (await video.boundingBox()).height;
   await video.getByRole('link').press('Enter');

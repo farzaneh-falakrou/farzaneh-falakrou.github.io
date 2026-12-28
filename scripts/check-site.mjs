@@ -19,7 +19,7 @@ let checked = 0;
 for (const [path, $] of pages) {
   assert.equal($('html').attr('data-theme'), theme, path + ' theme differs from build setting');
   const page = new URL(path, 'https://portfolio.local/');
-  for (const selector of ['title', 'h1', 'nav#dock', path === 'index.html' ? '#contactForm' : '.case-footer']) {
+  for (const selector of ['title', 'h1', 'main#main h1', 'a.skip-link[href="#main"]', 'nav#dock', path === 'index.html' ? '#contactForm' : '.case-footer']) {
     assert.equal($(selector).length, 1, path + ' requires one ' + selector);
   }
   if (path === 'index.html') {

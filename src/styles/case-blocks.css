@@ -29,7 +29,7 @@
   text-transform: var(--case-marker);
   color: var(--accent-text);
 }
-.b-gap-card h4 {
+.b-gap-card .b-gap-title {
   font-family: var(--font-heading);
   font-size: var(--type-panel-heading);
   font-weight: var(--weight-heading);

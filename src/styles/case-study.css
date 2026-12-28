@@ -81,7 +81,7 @@
 .case-study .b-article h2 em { font-style: var(--style-emphasis); color: var(--accent-display); font-size: inherit; }
 .case-study .b-article p + p { margin-top: var(--space-20); }
 .case-study .b-article strong { font-weight: 500; color: var(--ink); }
-.case-study .b-article h3 {
+.case-study .b-article h3:not(.b-gap-title) {
   font: 500 var(--type-subheading)/1.35 var(--font-body); color: var(--ink);
   letter-spacing: -0.02em; text-wrap: balance;
   margin: var(--space-36) 0 var(--space-14);

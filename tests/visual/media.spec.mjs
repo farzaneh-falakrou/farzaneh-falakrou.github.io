@@ -13,7 +13,7 @@ for (const [route, selector] of [
     const image = page.locator(selector).first();
     await expect(image).toHaveAttribute('aria-haspopup', 'dialog');
     await image.evaluate(el => el.scrollIntoView({ block: 'center' }));
-    await image.evaluate(el => el.decode());
+    await expect(() => image.evaluate(el => el.decode())).toPass({ timeout: 5000 });
     const original = await image.evaluate(el => el.src);
     expect(await image.evaluate(el => el.currentSrc)).toContain('/_previews/');
     await image.hover();
@@ -77,7 +77,7 @@ test('gallery targets and reduced motion across studies', async ({ page }) => {
     if (path.startsWith('split')) {
       const flow = page.locator('.b-flow-scroller img').first();
       await flow.scrollIntoViewIfNeeded();
-      await flow.evaluate(el => el.decode());
+      await expect(() => flow.evaluate(el => el.decode())).toPass({ timeout: 5000 });
       expect((await flow.boundingBox()).width).toBeGreaterThan(320);
     } else if (path.startsWith('dino')) {
       const pin = page.locator('.b-pin').first();
@@ -135,11 +135,11 @@ test('four-stage comparisons use one zoom target and show both halves on phones'
   }
   const group = groups.first();
   await group.scrollIntoViewIfNeeded();
-  await group.locator('img').first().evaluate(img => img.decode());
+  await expect(() => group.locator('img').first().evaluate(img => img.decode())).toPass({ timeout: 5000 });
   if (viewport.width <= 700) {
     for (const [index, row] of (await group.locator('span').all()).entries()) {
       const img = row.locator('img');
-      await img.evaluate(el => el.decode());
+      await expect(() => img.evaluate(el => el.decode())).toPass({ timeout: 5000 });
       const box = await row.boundingBox();
       const bounds = await img.boundingBox();
       expect(bounds.width).toBeCloseTo(2 * box.width, 0);

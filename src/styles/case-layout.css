@@ -113,7 +113,7 @@
   .case-study .b-body { padding: var(--space-40) var(--case-gutter) var(--space-64); }
   .case-study { --section-gap: var(--section-gap-small); --feature-gap: var(--feature-gap-small); }
   .case-study .b-section-mark { padding-top: var(--space-12); }
-  .case-study .b-article h3 { margin-top: var(--space-24); }
+  .case-study .b-article h3:not(.b-gap-title) { margin-top: var(--space-24); }
   .case-study .b-reflection p { font-size: var(--text-22); }
 }
 @media (max-width: 600px) {

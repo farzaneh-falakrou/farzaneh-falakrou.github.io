@@ -38,7 +38,7 @@ for (const route of routes) {
         await expect(cover).toHaveCSS(suffix ? 'margin-bottom' : 'margin-top', resolveToken('--case-cover-gap' + suffix));
       }
       await expect(page.locator('.b-cover-image')).toBeInViewport();
-      const title = page.locator('.b-gap-card h4').first();
+      const title = page.locator('.b-gap-card .b-gap-title').first();
       await expect(title).toHaveCSS('color', rgb('--ink'));
       await expect(title).toHaveCSS('font-weight', resolveToken('--weight-heading'));
       await expect(page.locator('.b-gap-card').first()).toHaveCSS('border-radius',

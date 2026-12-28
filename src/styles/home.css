@@ -344,7 +344,6 @@ html:has(#contactModal[open]) { overflow: hidden; }
 .mfield input::placeholder, .mfield textarea::placeholder { color: var(--muted-2); opacity: 1; }
 .mfield input:focus, .mfield textarea:focus { outline: none; border-color: var(--accent-indicator); background: var(--surface); }
 .mfield textarea { resize: vertical; min-height: 120px; }
-.mform-hp { position: absolute; left: -9999px; opacity: 0; }
 .mform-submit {
   align-self: flex-start; margin-top: var(--space-4);
   display: inline-flex; align-items: center; gap: var(--space-10);

@@ -95,6 +95,7 @@ import { scrollBehavior } from './motion';
     }
 
     pins.forEach((pin) => {
+      // The visual popover repeats this description and stays out of the accessibility tree.
       pin.setAttribute('aria-description', pin.dataset.note);
       pin.addEventListener('click', (e) => {
         e.stopPropagation();

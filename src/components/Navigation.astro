@@ -3,6 +3,8 @@ interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const base = home ? '' : '/';
 ---
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
 <a class="brand" href={base + '#hero'} aria-label="Farzaneh Falakrou — home">
   <span class="brand-word">farzaneh<span class="brand-end"></span><span class="brand-dot" aria-hidden="true"></span></span>
 </a>
@@ -15,6 +17,7 @@ const base = home ? '' : '/';
   {!home && <button type="button" class="dock-contents" hidden>Contents</button>}
   <a class="dock-cta" href={base + '#contact'} data-open-modal={home || undefined} aria-label="Get in touch"><span class="dock-cta-label">Get in touch</span> ↗</a>
 </nav>
+</header>
 
 <script>
   const dock = document.querySelector<HTMLElement>('#dock')!;

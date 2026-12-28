@@ -17,6 +17,12 @@ Open the local address printed by Astro. Use the directory paths during developm
 - `npm test` runs the checker, builds the site and checks the published routes, local links, anchors and asset references.
 - `npm run preview` serves the last build from `dist/`. Run `npm test` again after edits.
 
+## Accessibility
+
+Every page uses the skip link in `Navigation.astro` and one focusable `main#main`. Keep navigation and the footer outside that landmark. Research cards default to h3. Use `heading="h4"` under an h3. The shared title class sets the typography at either level.
+
+The image build supplies dimensions so the shared viewer can open even while a preview loads. Run `npx playwright test accessibility.spec.mjs` against a fresh build to check keyboard navigation, zoom and taxonomy panning.
+
 ## Editing the portfolio
 
 | Location | Purpose |
