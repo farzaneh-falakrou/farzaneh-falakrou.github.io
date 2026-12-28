@@ -46,7 +46,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 
 | File in src/styles | Responsibility |
 | --- | --- |
-| tokens.css | Color, project tints, font families, type sizes, spacing, widths, corners, elevation and durations |
+| tokens.css | Portfolio colors, font families, type sizes, spacing, widths, corners, elevation and durations |
 | global.css | Base elements, wordmark, navigation and responsive dock |
 | home.css | Homepage, ProjectCard and contact form |
 | case-study.css | Shared hero, metadata, article, contents and footer |
@@ -54,7 +54,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | phone-studies.css | Homelon and Top-notch galleries, zoom and research figures |
 | dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart's separate responsive layout |
 
-Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep project identity colors confined to project previews. Reuse the current arrows, numbering and image treatments in the Astro components.
+Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep product palettes in their own products and screenshots. Card backdrops are local to the .work-preview background rules in home.css. The guide lists website colors by role and keeps utility values in the inventory. Reuse the current arrows, numbering and image treatments in the Astro components.
 
 The CSS inventory records existing decisions. It does not imply that every use passes accessibility checks. Keep contrast, keyboard focus, motion, small image legibility and alternative text on the manual review list. Check the dock and project cards by keyboard. Check navigation with reduced motion and case studies with long titles at both sides of their responsive breakpoints.
 

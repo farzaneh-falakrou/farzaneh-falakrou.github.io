@@ -37,8 +37,17 @@ const article = frame(study, 'Case study opening and article', `<div id="vb">
 const footer = frame(study, 'Next project and links', sample(study,'.case-footer'));
 const dock = frame(home, 'Navigation', '<div style="height:140px">' + sample(home,'.brand') + sample(home,'.dock') + '</div>');
 const list = (test, render) => [...tokens].filter(([key,v]) => test(key,v)).map(([key,v]) => render(key,v)).join('');
-const swatches = list((k,v) => v.startsWith('#'), (k,v) =>
-  `<div><div class="color" style="background:var(${k})"></div><code>${k}</code><br>${v}</div>`);
+// Opt in by role so a utility or a project color cannot become a brand swatch.
+const palette = [
+  ['bg', 'Canvas'], ['surface', 'Card surface'], ['ink', 'Text and dark sections'],
+  ['accent', 'Orange accent'], ['muted', 'Secondary text'], ['line', 'Divider'],
+];
+const swatches = palette.map(([name, label]) => {
+  const key = '--' + name;
+  assert(tokens.has(key), 'Missing palette token ' + key);
+  return `<div><div class="color" style="background:var(${key})"></div>
+    <strong>${label}</strong><br><code>${key}</code><br>${tokens.get(key)}</div>`;
+}).join('');
 const spacing = list(k => k.startsWith('--space-'), (k,v) =>
   `<div><code>${k}</code><div class="measure" style="width:var(${k})"></div></div>`);
 const corners = list(k => k.startsWith('--radius-'), (k,v) =>
@@ -65,7 +74,10 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <h1>Portfolio <em>foundations</em></h1>
 <p>Current styles from the homepage and four published studies. The components below come from the built site. Links are disabled in this reference.</p>
 <nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
-<section id="color"><h2>01 &nbsp; Color</h2><p>Warm neutrals carry the text. Orange marks emphasis and action. The four preview tints belong to specific projects.</p><div class="grid">${swatches}</div></section>
+<section id="color"><h2>01 &nbsp; Website palette</h2><p>The portfolio uses warm neutrals and orange. These six roles define the main palette.</p>
+<div class="grid">${swatches}</div>
+<p>Product interfaces keep their own colors. Each project card also has a background chosen for its image. Those colors stay with the project.</p>
+<details><summary>Supporting interface colors</summary><p>Additional neutrals, navigation states, form feedback and the image viewer have specific uses. Find their values in the token inventory below.</p></details></section>
 <section id="type"><h2>02 &nbsp; Typography</h2>
 <div class="type"><code>Instrument Serif · Display</code><div class="display">Selected <em>work</em></div>
 <code>Inter · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>

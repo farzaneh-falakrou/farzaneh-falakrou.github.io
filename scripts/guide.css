@@ -13,6 +13,7 @@ section { padding:50px 0; border-top:1px solid var(--line-2) }
 .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:22px 14px; margin-top:32px; font-size:13px }
 code { font:13px ui-monospace,monospace }
 .color,.corner { height:80px; border:1px solid #0001; margin-bottom:8px; border-radius:var(--radius-8) }
+summary { cursor:pointer; font-weight:500 }
 .corner { background:var(--surface); height:54px }
 .measure { background:var(--accent); height:8px; margin-top:6px }
 .type { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:28px; margin-top:32px }

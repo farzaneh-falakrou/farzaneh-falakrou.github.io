@@ -6,6 +6,7 @@ const parse = name => postcss.parse(readFileSync(dir + name, 'utf8'), { from: di
 const tokens = new Map();
 const errors = [];
 parse('tokens.css').walkDecls(({ prop, value }) => {
+  if (prop.startsWith('--preview-')) errors.push('Keep project backgrounds on .work-preview');
   if (tokens.has(prop)) errors.push('Duplicate token ' + prop);
   tokens.set(prop, value);
 });
@@ -19,7 +20,9 @@ for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && n !== 'tok
       // Popover arrows and the wordmark dot are positioned in JavaScript.
       if (!tokens.has(token) && !['--dx-h', '--arrow-x'].includes(token)) fail('Undefined ' + token);
     }
-    if (/#[a-f\d]{3,8}\b/i.test(value)) fail('Use a color token for ' + value);
+    const previewBackground = name === 'home.css' && prop === 'background' &&
+      /^\.work-preview(?:\[data-project="[\w-]+"\])?$/.test(decl.parent.selector);
+    if (!previewBackground && /#[a-f\d]{3,8}\b/i.test(value)) fail('Use a color token for ' + value);
     if (['font-size','border-radius'].includes(prop) && /\dpx/.test(value)) fail('Use a token for ' + prop);
     if (/^(margin|padding|gap|column-gap|row-gap)(-|$)/.test(prop)) {
       for (const [, size] of value.matchAll(/(?:^|\s)(\d+)px/g)) {

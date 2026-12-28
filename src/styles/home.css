@@ -92,7 +92,7 @@ body { text-rendering: auto; }
 .work-preview {
   min-height: 320px; border-radius: var(--radius-16);
   display: grid; place-items: center;
-  background: linear-gradient(135deg, var(--bg-2) 0%, var(--preview-end) 100%);
+  background: linear-gradient(135deg, var(--bg-2) 0%, #cec7ba 100%);
   position: relative; overflow: hidden;
   box-shadow: inset 0 0 0 1px rgba(26,26,26,0.06);
 }
@@ -373,12 +373,13 @@ body { text-rendering: auto; }
   .footer-meta { flex-direction: column; align-items: flex-start; gap: var(--space-8); margin-top: var(--space-40); }
 }
 
-.work-preview[data-project="splitsmart-case-study"] { background:var(--preview-split); }
+/* Art direction for individual thumbnail backgrounds, scoped to each card. */
+.work-preview[data-project="splitsmart-case-study"] { background: #e0d8f7; }
 .work-preview[data-project="splitsmart-case-study"] img { transform: scale(1.16); }
 
-.work-preview[data-project="dino_studio_case_study"] { background:var(--preview-dino); }
+.work-preview[data-project="dino_studio_case_study"] { background: #f4efe1; }
 .work-preview[data-project="dino_studio_case_study"] img { transform: scale(1.15); }
 
-.work-preview[data-project="homelon_case_study"] { background:var(--preview-homelon); }
+.work-preview[data-project="homelon_case_study"] { background: #d9ead7; }
 
-.work-preview[data-project="top_notch_case_study"] { background:var(--preview-beauty); }
+.work-preview[data-project="top_notch_case_study"] { background: #d8e4f9; }
