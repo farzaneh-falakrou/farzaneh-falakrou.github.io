@@ -45,7 +45,7 @@ body { text-rendering: auto; }
   background: var(--ink); color: var(--bg);
   padding: var(--space-18) 0; overflow: hidden;
   white-space: nowrap; border-radius: var(--radius-4);
-  margin: 0 var(--space-40) 60px;
+  margin: 0 var(--space-40) var(--home-section-inset);
 }
 .marquee-track {
   display: inline-flex; animation: scroll var(--duration-marquee) linear infinite;
@@ -73,7 +73,14 @@ body { text-rendering: auto; }
 /* ═══════════════════════════════════════════════════════════
    WORK — Asymmetric Split rows (from 004 D)
    ─────────────────────────────────────────────────────────── */
-.work { padding: 60px var(--home-gutter) 70px; scroll-margin-top: var(--space-40); }
+.work {
+  padding: var(--home-section-inset) var(--home-gutter) 70px;
+  /* Clear the dock without pulling the preceding skills strip into view. */
+  scroll-margin-top: min(var(--home-section-inset), var(--contents-top) - var(--home-section-inset));
+}
+@media (max-width: 600px) {
+  .work { --contents-top: var(--contents-top-small); }
+}
 .work-head {
   display: flex; align-items: end; justify-content: space-between;
   margin-bottom: var(--space-56);

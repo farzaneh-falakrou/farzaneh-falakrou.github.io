@@ -5,7 +5,7 @@
   scroll-snap-type: x proximity;
 }
 .case-study .b-flow-scroller > figure { flex: 1 1 0; min-width: 0; margin: 0; scroll-snap-align: start; }
-.case-study .b-flow-scroller > figure img { height: auto; width: auto; max-width: 100%; max-height: min(560px, 70svh); margin-inline: auto; cursor: zoom-in; display: block; border-radius: var(--radius-media); }
+.case-study .b-flow-scroller > figure img { width: 100%; height: auto; max-height: var(--diagram-height); object-fit: contain; margin-inline: auto; cursor: zoom-in; display: block; border-radius: var(--radius-media); }
 .case-study .b-flow-dots { display: none; }
 .case-study .b-pullquote {
   margin: var(--space-48) -40px;

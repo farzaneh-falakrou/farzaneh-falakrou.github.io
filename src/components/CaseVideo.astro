@@ -1,0 +1,30 @@
+---
+import CaseFigure from './CaseFigure.astro';
+interface Props { vimeoId: string; poster: string; title: string; caption: string }
+const { vimeoId, poster, title, caption } = Astro.props;
+const url = 'https://vimeo.com/' + vimeoId;
+---
+<CaseFigure framed embedded caption={caption}>
+  <div class="b-video">
+    <a href={url} data-vimeo={vimeoId} aria-label={'Play ' + title}>
+      <img src={poster} alt={title} />
+      <span aria-hidden="true">▶ &nbsp; Play video</span>
+    </a>
+  </div>
+  <a class="b-video-link" href={url} target="_blank" rel="noopener">Watch on Vimeo ↗</a>
+</CaseFigure>
+
+<script>
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.b-video [data-vimeo]')) {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = link.querySelector('img')!.alt;
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.src = 'https://player.vimeo.com/video/' + link.dataset.vimeo + '?autoplay=1&dnt=1';
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  }
+</script>

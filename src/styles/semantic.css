@@ -4,6 +4,8 @@
   --accent-indicator: var(--accent-display);
 
   --on-accent: var(--ink);
+  --home-section-inset: 60px;
+  --diagram-height: min(560px, 70svh);
   --contents-top: var(--space-100);
   --contents-top-small: 124px;
   --dock-bg: rgba(26,26,26,0.92);

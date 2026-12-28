@@ -44,11 +44,11 @@ Review the contact form, media, interactive demos and external prototype links b
 
 ## Design system
 
-Run `npm run guide` and open `.design-guide/index.html`. This local HTML reference includes the built components, searchable CSS values, responsive previews and contrast notes. Google Fonts need a connection. The generated guide is ignored by Git and sits outside the Pages artifact. Regenerate it after changes. Never put it in public or dist.
+Run `npm run guide` and open `.design-guide/index.html`. This local HTML reference includes the built components, searchable CSS values, responsive previews and contrast notes. The guide embeds the local fonts. The generated guide is ignored by Git and sits outside the Pages artifact. Regenerate it after changes. Never put it in public or dist.
 
 | File in src/styles | Responsibility |
 | --- | --- |
-| fonts.mjs | Heading, body and wordmark families, fallback stacks and Google Fonts requests |
+| fonts.mjs | Heading, body and wordmark families, fallback stacks and local preload list |
 | semantic.css | Shared typography roles, case study gutters, project card padding, gap and corners |
 | tokens.css | Portfolio colors, type sizes, spacing, widths, corners, elevation and durations |
 | global.css | Base elements, wordmark, navigation and responsive dock |
@@ -61,7 +61,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 
 ### Theme presets
 
-A normal build uses the original design. Select a preset for one process with `PORTFOLIO_THEME=architectural npm run dev` or `PORTFOLIO_THEME=architectural npm run guide`. Restart the dev server to switch. Run `npm run guide` to rebuild the original site and local documentation. Each build loads only the selected font request.
+A normal build uses the original design. Select a preset for one process with `PORTFOLIO_THEME=architectural npm run dev` or `PORTFOLIO_THEME=architectural npm run guide`. Restart the dev server to switch. Run `npm run guide` to rebuild the original site and local documentation. Each page preloads only the active preset’s WOFF2 files.
 
 - `theme.mjs` selects the preset. `fonts.mjs` maps its font roles. The base settings live in `tokens.css` and `semantic.css`. The architectural palette and type settings live in `themes/architectural.css`.
 - A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
@@ -97,6 +97,8 @@ The shared component generates `.b-toc` from the section titles. At 700px and be
 
 Use `<CaseFigure src="/example.png" alt="…" caption="…" />` for one image. Add `wide` or `framed` as needed. For annotations and embeds, supply the media inside the component instead of passing src.
 
+Use `CaseVideo` with vimeoId, poster, title and caption to defer the player until activation and keep a direct link available. Diagram previews use their build-time dimensions and --diagram-height to reserve space. The Work anchor uses the shared dock clearance minus --home-section-inset.
+
 Use `<CaseGallery slides={slides} />` for multiple images. Each slide needs src, alt and caption. Use phone for device frames, sharp for the flat overlay on the centered phone, and autoHeight for variable heights. For narrated slides, supply title, objective and success on every slide. Controls and captions are generated automatically.
 
 Set --duration-* values in tokens.css or the theme preset. Use ms or s. `src/scripts/motion.ts` reads these for Swiper and PhotoSwipe and respects reduced motion.
@@ -113,7 +115,7 @@ Edit `--media-space`, `--media-space-small`, `--radius-media` and `--caption-gap
 
 - Preview a new accent with `npm run theme:accent -- "#126ac5" --dry-run`. Omit `--dry-run` to replace the five accent values in tokens.css. A dark seed may be lightened for ink buttons and a light seed darkened for text. The command generates a starting palette. Keep a Git checkpoint to recover manually tuned shades. No page edits are needed. Rebuild the guide with `npm run guide`.
 
-- To switch a font, change its name, supported Google Fonts axes and fallback in `fonts.mjs`. Set axes to `null` for an installed font. The layout and guide share the generated CSS. Check long titles, italic emphasis and the wordmark dot after switching.
+- To switch a font, set its name, variable weight range or static weights, italic availability and fallback in `fonts.mjs`. Keep licensed Latin WOFF2 files in `public/fonts/<family-slug>/` with the license. Use names such as `wght-normal.woff2` or `400-italic.woff2`. The layout and guide share the generated CSS. Check long titles, italic emphasis and the wordmark dot after switching.
 - To change a use across the site, edit its mapping in `semantic.css`. For example, set `--type-caption` to `var(--text-15)` or `--radius-card` to `var(--radius-20)`. Check the image corners alongside the card. Responsive exceptions stay in the relevant page styles.
 - For site colors, display sizes, widths or motion, edit the named settings in `tokens.css`. Use opaque hex for the guide’s contrast pairs. Run `npm test` and refresh the local guide after changes.
 

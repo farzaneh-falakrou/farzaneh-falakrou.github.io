@@ -1,3 +1,4 @@
+import { faceCSS } from '../src/styles/fonts.mjs';
 import { theme } from '../src/styles/theme.mjs';
 import { contrastPairs, contrastRatio } from './contrast.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -7,6 +8,8 @@ import assert from 'node:assert/strict';
 
 const read = path => readFileSync(path, 'utf8');
 const family = role => resolveToken('--font-' + role).split(',')[0].replaceAll("'", '');
+const fonts = '<style>' + faceCSS.replace(/url\(([^)]+)\)/g, (_, url) =>
+  'url(data:font/woff2;base64,' + readFileSync('dist' + url, 'base64') + ')') + '</style>';
 const home = load(read('dist/index.html'));
 const study = load(read('dist/splitsmart-case-study/index.html'));
 assert.equal(home('html').attr('data-theme'), theme, 'Rebuild with the selected theme before generating the guide');
@@ -25,8 +28,7 @@ const sample = ($, selector, base = '/') => {
 // Embed Astro's compiled styles and fragments without executing page scripts.
 function frame($, title, body) {
   const styles = $('link[rel=stylesheet][href^="/_astro/"]').toArray()
-    .map(link => read('dist' + $(link).attr('href'))).join('\n') + $('style').text();
-  const fonts = $.html($('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'));
+    .map(link => read('dist' + $(link).attr('href'))).join('\n') + $('style').text().replace(faceCSS, '');
   const doc = `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8">${fonts}
     <style>${styles}html,body{min-height:0}body{display:flow-root}#demo{display:flow-root}
     .work-card{margin:18px}.b-article{margin:40px auto;padding:0 20px}</style>
@@ -71,7 +73,7 @@ const contrast = contrastPairs.flatMap(([a, backgrounds]) => backgrounds.map(b =
 })).join('');
 const page = `<!doctype html><html lang="en" data-theme="${theme}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Farzaneh Falakrou · Design system</title>
-${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
+${fonts}
 <style>${css}${read('scripts/guide.css')}</style>
 <header><b>farzaneh<i>.</i></b><small>Design system &nbsp; / &nbsp; Local reference</small></header>
 <h1>Portfolio <em>foundations</em></h1>

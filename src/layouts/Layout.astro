@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { theme } from '../styles/theme.mjs';
-import { fontCSS, fontUrl } from '../styles/fonts.mjs';
+import { faces, faceCSS, fontCSS } from '../styles/fonts.mjs';
 
 interface Props {
   title: string;
@@ -16,12 +16,8 @@ const { title, description } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
-    <style is:inline set:html={fontCSS} />
-    {fontUrl && <>
-      <link rel="preconnect" href="https://fonts.googleapis.com" />
-      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-      <link href={fontUrl} rel="stylesheet" />
-    </>}
+    {faces.map(({ url }) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <style is:inline set:html={fontCSS + faceCSS} />
     <slot name="head" />
   </head>
   <body>

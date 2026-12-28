@@ -76,7 +76,7 @@ import '../styles/image-zoom.css';
   }
 
   for (const image of document.querySelectorAll<HTMLImageElement>('.b-figure img, .swiper-slide img')) {
-    if (image.closest('.b-logo-spec')) continue;
+    if (image.closest('.b-logo-spec, .b-video')) continue;
     const trigger: HTMLElement = image.closest('a') ?? image;
     trigger.classList.add('zoom-trigger');
     trigger.setAttribute('aria-haspopup', 'dialog');

@@ -1,21 +1,29 @@
 import { theme } from './theme.mjs';
 
-// Google Fonts axes must be supported by the selected family.
-// Set axes to null for an installed system font.
-const body = { role: 'body', name: 'Inter', axes: 'wght@300;400;500;600;700', fallback: 'system-ui, sans-serif' };
-const display = { role: 'heading', name: 'Space Grotesk', axes: 'wght@400;500;600;700', fallback: 'sans-serif' };
-const faces = theme === 'architectural' ? [
-  display, body,
-  { ...display, role: 'wordmark', axes: null },
-  { role: 'mono', name: 'IBM Plex Mono', axes: 'wght@400;500', fallback: 'monospace' },
-] : [
-  { role: 'heading', name: 'Instrument Serif', axes: 'ital@0;1', fallback: 'serif' },
-  body,
-  { role: 'wordmark', name: 'Poppins', axes: 'wght@600', fallback: 'system-ui, sans-serif' },
-];
+// Each family owns its local Latin WOFF2 files. Reusing a family doesn't load it twice.
+const inter = { name: 'Inter', variable: '100 900', fallback: 'system-ui, sans-serif' };
+const space = { name: 'Space Grotesk', variable: '300 700', fallback: 'sans-serif' };
+const roles = theme === 'architectural' ? {
+  heading: space, body: inter, wordmark: space,
+  mono: { name: 'IBM Plex Mono', weights: [400, 500], fallback: 'monospace' },
+} : {
+  heading: { name: 'Instrument Serif', weights: [400], italic: true, fallback: 'serif' },
+  body: inter,
+  wordmark: { name: 'Poppins', weights: [600], fallback: 'system-ui, sans-serif' },
+};
 
-const requests = faces.filter(face => face.axes !== null).map(({ name, axes }) =>
-  'family=' + encodeURIComponent(name).replaceAll('%20', '+') + (axes ? ':' + axes : ''));
-export const fontUrl = requests.length ? 'https://fonts.googleapis.com/css2?' + requests.join('&') + '&display=swap' : null;
-export const fontCSS = ':root {\n' + faces.map(({ role, name, fallback }) =>
+export const families = [...new Set(Object.values(roles))];
+export const fontCSS = ':root {\n' + Object.entries(roles).map(([role, { name, fallback }]) =>
   `  --font-${role}: '${name}', ${fallback};`).join('\n') + '\n}';
+
+export const faces = families.flatMap(({ name, variable, weights, italic }) => {
+  const slug = name.toLowerCase().replaceAll(' ', '-');
+  return (variable ? ['wght'] : weights).flatMap(weight =>
+    (italic ? ['normal', 'italic'] : ['normal']).map(style => ({
+      name, style, weight: variable || weight,
+      url: `/fonts/${slug}/${weight}-${style}.woff2`,
+    })));
+});
+
+export const faceCSS = faces.map(({ name, style, weight, url }) =>
+  `@font-face{font-family:'${name}';font-weight:${weight};font-style:${style};font-display:block;src:url(${url}) format('woff2')}`).join('\n');
