@@ -60,6 +60,7 @@
   --section-gap-small: var(--space-48);
   --section-divider: 1px solid var(--rule-meta);
   --type-section-number: var(--text-24);
+  --feature-gutter-small: var(--space-8);
   --feature-gap: var(--space-48);
   --feature-gap-small: var(--space-36);
   --type-feature-caption: max(var(--type-caption), var(--text-12));

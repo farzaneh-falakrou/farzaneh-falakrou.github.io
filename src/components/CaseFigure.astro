@@ -3,6 +3,7 @@ interface Props {
   caption: string;
   wide?: boolean;
   featured?: boolean;
+  fourStages?: boolean;
   framed?: boolean;
   embedded?: boolean;
   annotated?: boolean;
@@ -11,7 +12,7 @@ interface Props {
   alt?: string;
   blend?: boolean;
 }
-const { caption, wide, featured, framed, embedded, annotated, slide, src, alt, blend } = Astro.props;
+const { caption, wide, featured, fourStages, framed, embedded, annotated, slide, src, alt, blend } = Astro.props;
 if (!src && !Astro.slots.has('default')) throw Error('Missing media for ' + caption);
 if (src && !alt) throw Error('Missing figure alt text for ' + src);
 ---
@@ -22,6 +23,11 @@ if (src && !alt) throw Error('Missing figure alt text for ' + src);
       {src && <img src={src} alt={alt} class:list={{ 'b-blend': blend }} />}
       <slot />
     </div>
+  ) : fourStages && src ? (
+    <a class="b-stages" href={src}>
+      <span><img src={src} alt={alt} /></span>
+      <span><img src={src} alt="" aria-hidden="true" data-stage-copy /></span>
+    </a>
   ) : src ? <img src={src} alt={alt} /> : <slot />}
   <figcaption>{caption}</figcaption>
 </figure>

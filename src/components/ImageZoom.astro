@@ -16,7 +16,7 @@ import '../styles/image-zoom.css';
 
   function show(image: HTMLImageElement) {
     if (busy) return;
-    const rect = image.getBoundingClientRect();
+    const rect = (image.closest('.b-stages') ?? image).getBoundingClientRect();
     hint.style.left = Math.min(innerWidth, rect.right) - 42 + 'px';
     hint.style.top = Math.max(0, rect.top) + 12 + 'px';
     hint.classList.add('visible');
@@ -29,7 +29,10 @@ import '../styles/image-zoom.css';
     busy = true;
     hide();
     trigger.focus({ preventScroll: true });
-    const rect = image.getBoundingClientRect();
+    // A mobile stage strip shows two clipped views of the same original.
+    // Use the tapped view to map the pointer back into that original.
+    const copy = event?.target instanceof HTMLImageElement && event.target.hasAttribute('data-stage-copy');
+    const rect = (copy ? event.target as HTMLImageElement : image).getBoundingClientRect();
     const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
     const y = event?.detail ? (event.clientY - rect.top) / rect.height : 0.5;
     // Preview density can change independently of the original zoom source.
@@ -76,7 +79,7 @@ import '../styles/image-zoom.css';
   }
 
   for (const image of document.querySelectorAll<HTMLImageElement>('.b-figure img, .swiper-slide img')) {
-    if (image.closest('.b-logo-spec, .b-video')) continue;
+    if (image.closest('.b-logo-spec, .b-video, [data-stage-copy]')) continue;
     const trigger: HTMLElement = image.closest('a') ?? image;
     trigger.classList.add('zoom-trigger');
     trigger.setAttribute('aria-haspopup', 'dialog');

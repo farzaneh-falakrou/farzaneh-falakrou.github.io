@@ -1,7 +1,7 @@
 .case-study .b-article { min-width: 0; }
 .case-study .b-flow-scroller {
   position: relative; display: flex; gap: var(--space-28); align-items: flex-start; overflow-x: auto;
-  margin: var(--media-space) 0; padding: var(--space-4); min-width: 0; max-width: 100%;
+  margin: var(--media-space) 0; padding: var(--space-4); min-width: 0;
   scroll-snap-type: x proximity;
 }
 .case-study .b-flow-scroller > figure { flex: 1 1 0; min-width: 0; margin: 0; scroll-snap-align: start; }

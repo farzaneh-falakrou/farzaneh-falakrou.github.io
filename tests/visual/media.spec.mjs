@@ -123,3 +123,40 @@ for (const project of ['homelon_case_study', 'top_notch_case_study']) {
     }
   });
 }
+
+test('four-stage comparisons use one zoom target and show both halves on phones', async ({ page, viewport }) => {
+  await page.goto('/top_notch_case_study/');
+  const groups = page.locator('.b-stages');
+  await expect(groups).toHaveCount(3);
+  for (const group of await groups.all()) {
+    await expect(group).toHaveAttribute('aria-haspopup', 'dialog');
+    await expect(group.locator('[tabindex]')).toHaveCount(0);
+    await expect(group.locator('span:visible')).toHaveCount(viewport.width <= 700 ? 2 : 1);
+  }
+  const group = groups.first();
+  await group.scrollIntoViewIfNeeded();
+  await group.locator('img').first().evaluate(img => img.decode());
+  if (viewport.width <= 700) {
+    for (const [index, row] of (await group.locator('span').all()).entries()) {
+      const img = row.locator('img');
+      await img.evaluate(el => el.decode());
+      const box = await row.boundingBox();
+      const bounds = await img.boundingBox();
+      expect(bounds.width).toBeCloseTo(2 * box.width, 0);
+      expect(bounds.x).toBeCloseTo(box.x - index * box.width, 0);
+      await row.click();
+      const full = page.locator('.pswp__img').last();
+      await expect(full).toBeVisible();
+      await expect.poll(async () => {
+        const rect = await full.boundingBox();
+        return Math.floor(2 * (viewport.width / 2 - rect.x) / rect.width);
+      }).toBe(index);
+      await page.keyboard.press('Escape');
+      await expect(page.locator('.pswp')).toHaveCount(0);
+    }
+  }
+  await group.press('Enter');
+  await expect(page.locator('.pswp')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(group).toBeFocused();
+});

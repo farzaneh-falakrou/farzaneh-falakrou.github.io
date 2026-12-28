@@ -127,7 +127,10 @@ test('featured artwork expands independently of the reading column', async ({ pa
       await expect(feature).toHaveCSS('width', '820px');
       await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
     } else {
-      expect(await width(feature)).toBe(await width(article));
+      const expected = viewport.width <= 700
+        ? viewport.width - 2 * parseFloat(resolveToken('--feature-gutter-small'))
+        : await width(article);
+      expect(await width(feature)).toBeCloseTo(expected, 0);
       expect(await width(paragraph)).toBe(await width(article));
     }
   }

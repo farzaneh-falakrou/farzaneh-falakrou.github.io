@@ -12,7 +12,7 @@
 .case-study .phone-mock--hero { width: 220px; height: 446px; }
 .case-study .phone-mock--hero .device { transform: scale(0.5140); }
 .case-study .phone-slider { margin: var(--media-space) 0; }
-.case-study .phone-coverflow-wrap { position: relative; }
+.case-study .phone-coverflow-wrap { position: relative; overflow: clip; }
 .case-study .phone-coverflow { width: 100%; padding: var(--space-40) 0; overflow: visible; }
 .case-study .phone-coverflow .swiper-slide { width: 193px; display: flex; justify-content: center; }
 .case-study .phone-slide-img {
@@ -45,7 +45,6 @@
 .case-study .phone-slider-nav.swiper-button-disabled { opacity: 0.35; cursor: default; pointer-events: none; }
 .case-study .phone-slider-controls { display: flex; align-items: center; justify-content: center; gap: var(--space-20); margin-top: var(--space-4); }
 .case-study .phone-slider-caption { text-align: center; min-height: 18px; }
-.case-study .b-article { overflow-x: hidden; }
 .case-study .b-figure-body { display: flex; justify-content: center; padding: var(--space-8) 0; }
 .case-study .b-figure-grid {
   display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-24);

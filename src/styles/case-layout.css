@@ -9,7 +9,6 @@
   }
   .case-study .b-body .b-article { max-width: var(--width-feature); min-width: 0; }
   .b-body .b-section > :where(:not(.b-feature, .b-section-mark)) { max-width: var(--width-article); }
-  .b-body .phone-coverflow-wrap { overflow: clip; }
 }
 
 @media (max-width: 1100px) {
@@ -119,4 +118,21 @@
 }
 @media (max-width: 600px) {
   .case-study { --contents-top: var(--contents-top-small); }
+}
+
+/* One original strip, one zoom target. On phones each row reveals half. */
+.b-stages, .b-stages > span { display: block; }
+.b-stages > span + span { display: none; }
+.b-stages img { display: block; width: 100%; height: auto; border-radius: var(--radius-media); }
+@media (max-width: 700px) {
+  .case-study .b-section > :is(.b-feature, .b-flow-scroller) {
+    margin-inline: calc(var(--feature-gutter-small) - var(--case-gutter));
+  }
+  .case-study .b-section > .b-feature figcaption {
+    padding-inline: calc(var(--case-gutter) - var(--feature-gutter-small));
+  }
+  .b-stages > span { overflow: clip; }
+  .b-stages > span + span { display: block; margin-top: var(--space-12); }
+  .b-stages img { width: 200%; max-width: none; }
+  .b-stages [data-stage-copy] { transform: translateX(-50%); }
 }
