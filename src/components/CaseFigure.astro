@@ -2,6 +2,7 @@
 interface Props {
   caption: string;
   wide?: boolean;
+  featured?: boolean;
   framed?: boolean;
   embedded?: boolean;
   annotated?: boolean;
@@ -10,11 +11,11 @@ interface Props {
   alt?: string;
   blend?: boolean;
 }
-const { caption, wide, framed, embedded, annotated, slide, src, alt, blend } = Astro.props;
+const { caption, wide, featured, framed, embedded, annotated, slide, src, alt, blend } = Astro.props;
 if (!src && !Astro.slots.has('default')) throw Error('Missing media for ' + caption);
 if (src && !alt) throw Error('Missing figure alt text for ' + src);
 ---
-<figure class:list={['b-figure', { 'b-figure-wide': wide, 'b-annotated': annotated, 'b-theme-slide': slide }]}>
+<figure class:list={['b-figure', { 'b-figure-wide': wide, 'b-feature': featured, 'b-annotated': annotated, 'b-theme-slide': slide }]}>
   {framed ? (
     <div class="b-figure-frame">
       {embedded && <div class="b-figure-chrome"><span></span><span></span><span></span></div>}

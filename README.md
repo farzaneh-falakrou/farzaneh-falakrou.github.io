@@ -107,7 +107,7 @@ The shared component generates `.b-toc` from the section titles. At 1100px and b
 
 ### Case study media
 
-Use `<CaseFigure src="/example.png" alt="…" caption="…" />` for one image. Add `wide` or `framed` as needed. For annotations and embeds, supply the media inside the component instead of passing src.
+Use `<CaseFigure src="/example.png" alt="…" caption="…" />` for one image. Add `wide` or `framed` as needed. For a detailed screenshot, flow or comparison, add `featured` to a direct child of a study section (or `b-feature` on a gallery wrapper). Above 1100px it can grow to `--width-feature` while ordinary figures and text stay within `--width-article`. For annotations and embeds, supply the media inside the component instead of passing src.
 
 Use `CaseVideo` with vimeoId, poster, title and caption to defer the player until activation and keep a direct link available. Diagram previews use their build-time dimensions and --diagram-height to reserve space. The Work anchor uses the shared dock clearance minus --home-section-inset.
 

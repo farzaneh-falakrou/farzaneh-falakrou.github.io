@@ -100,7 +100,7 @@ const sections = {
     <h3>Overview / Dashboard — action next to position</h3>
     <p>The core decision was to place a balance and its settle action in the same view. When the next step is already visible, the user does not need to decide where to go — they simply act.</p>
 
-    <CaseFigure framed
+    <CaseFigure framed featured
       src="visuals/app-dashboard.png"
       alt="Overview screen — overall balance with amounts owed and owed to you, debts across all groups with inline settle, spending over time, by-category breakdown, and groups list"
       caption={"Overview / Dashboard — high fidelity."}
@@ -109,7 +109,7 @@ const sections = {
     <h3>Budget screen — personal, not group</h3>
     <p>Rather than showing group totals, the Budget screen translates shared expenses into a personal financial picture: your share, your cap, your pace against it.</p>
 
-    <CaseFigure framed
+    <CaseFigure framed featured
       src="visuals/budget-screen.png"
       alt="Budget screen — this-month total against the monthly cap with daily pacing, by-group and by-category breakdowns, and 12-month history"
       caption={"Budget screen — high fidelity."}
@@ -118,7 +118,7 @@ const sections = {
     <h3>Settle up — consolidated by person</h3>
     <p>Balances are grouped by person across every group, not group by group, and ordered by what needs action. What you owe and what you're owed sit side by side with the fewest transfers to clear them; already-settled people drop to an <em>all clear</em> list at the bottom.</p>
 
-    <CaseFigure framed
+    <CaseFigure framed featured
       src="visuals/app-friends.png"
       alt="Per-person balances screen — each person carries one balance consolidated across all shared groups: what you owe or are owed, with settle up or send reminder inline, and settled people marked all clear"
       caption={"Settle up — high fidelity before usability testing."}
@@ -127,7 +127,7 @@ const sections = {
     <h3>Groups page — your share first</h3>
     <p>Each group card leads with what you spent in it, with what you owe and are owed right beside it. An earlier version gave every group its own budget. I cut that layer so the Budget screen stays the one place where your budget lives.</p>
 
-    <CaseFigure framed
+    <CaseFigure framed featured
       src="visuals/app-groups.png"
       alt="Groups screen — each group card leads with what you spent, alongside what you owe, what you're owed, and members"
       caption={"Groups page — high fidelity."}
@@ -136,7 +136,7 @@ const sections = {
     <h3>Group detail — the group in context, not in isolation</h3>
     <p>A group leads with position and action: what you spent, owed, and owe, with settle inline. The key move is in the Debts card — <em>settling happens across all groups</em>, so no group pretends to be a closed ledger. The expense list shows <em>your share</em> beside each amount — the number that actually matters to the reader.</p>
 
-    <CaseFigure framed
+    <CaseFigure framed featured
       src="visuals/app-group-detail.png"
       alt="Group detail screen — a single group's position with you spent, owed to you, and you owe, debts within the group settled across all groups, members with their share of total expenses, and an expense ledger showing category, date, who paid, amount, and your share per line"
       caption={"Group detail — high fidelity."}
@@ -178,7 +178,7 @@ const sections = {
   <Fragment slot="vb-redesign">
     <p>Based on the testing findings, I redesigned Settle up so people could settle everyone at once instead of working through debts one at a time. Pay all and Remind all now clear every balance across all groups in a single move, in the fewest transfers — and a single row still settles one person on its own.</p>
 
-    <CaseFigure framed
+    <CaseFigure framed featured
       src="visuals/app-settle-up.png"
       alt="Redesigned Settle up screen — net balance with amounts to receive and amounts owed consolidated by person across groups, Remind all and Pay all to clear everything in the minimum number of transfers, and an all-clear list of settled people"
       caption={"The rebuilt Settle up screen after usability testing."}

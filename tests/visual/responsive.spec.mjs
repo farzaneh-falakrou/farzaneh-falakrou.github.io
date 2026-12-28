@@ -1,3 +1,4 @@
+import { resolveToken } from '../../scripts/tokens.mjs';
 import { theme } from '../../src/styles/theme.mjs';
 import { slugs } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
@@ -109,5 +110,25 @@ test('homepage footer keeps navigation compact and contact accessible', async ({
       };
     });
     expect(layout, String(width)).toEqual({ columns: width <= 370 ? 2 : width <= 900 ? 3 : 4, overflow: false });
+  }
+});
+
+test('featured artwork expands independently of the reading column', async ({ page, viewport }) => {
+  for (const slug of slugs) {
+    await page.goto('/' + slug + '/');
+    const feature = page.locator('.b-section > .b-feature').first();
+    const paragraph = page.locator('.b-section > p').first();
+    const article = page.locator('.b-article');
+    const width = async locator => (await locator.boundingBox()).width;
+    if (viewport.width > 1100) {
+      await expect(feature).toHaveCSS('width', resolveToken('--width-feature'));
+      await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
+      await page.evaluate(() => document.documentElement.style.setProperty('--width-feature', '820px'));
+      await expect(feature).toHaveCSS('width', '820px');
+      await expect(paragraph).toHaveCSS('width', resolveToken('--width-article'));
+    } else {
+      expect(await width(feature)).toBe(await width(article));
+      expect(await width(paragraph)).toBe(await width(article));
+    }
   }
 });
