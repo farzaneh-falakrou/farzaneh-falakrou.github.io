@@ -4,8 +4,8 @@ header,nav,#widths { display:flex; align-items:center; flex-wrap:wrap; gap:1.2em
 header { justify-content:space-between; border-bottom:1px solid var(--ink) }
 b { font:600 var(--text-28) var(--font-wordmark); letter-spacing:-.04em }
 i { color:var(--accent-text) }
-em { color:var(--accent-display) }
-h1,h2,.display { font:400 clamp(50px,8vw,116px)/1 var(--font-heading); letter-spacing:-.035em; margin:55px 0 24px }
+em { color:var(--accent-display); font-style:var(--style-emphasis) }
+h1,h2,.display { font:var(--weight-heading) clamp(50px,8vw,116px)/1 var(--font-heading); letter-spacing:var(--tracking-heading,-.035em); margin:55px 0 24px }
 h2 { font-size:clamp(35px,4vw,60px); margin:0 0 20px }
 p { max-width:65ch; margin:1em 0; color:var(--ink-2) }
 nav { font-size:14px }

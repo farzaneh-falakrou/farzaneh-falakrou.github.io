@@ -3,6 +3,24 @@
   --accent-on-dark: var(--accent);
   --accent-indicator: var(--accent-display);
 
+  --on-accent: var(--ink);
+  --dock-bg: rgba(26,26,26,0.92);
+  --footer-bg: var(--ink);
+  --footer-text: var(--bg);
+  --footer-accent: var(--accent-on-dark);
+  --footer-link: rgba(235,232,226,0.7);
+  --footer-button-edge: none;
+
+  --weight-heading: 400;
+  --style-emphasis: italic;
+  /* Unset theme-wide overrides use the local type role's fallback. */
+  --tracking-heading: initial;
+  --leading-heading: initial;
+  --tracking-label: initial;
+  --type-marker: initial;
+  --case-marker: none;
+  --font-marker: var(--font-emphasis);
+  --font-tag: var(--font-body);
   --font-emphasis: var(--font-heading);
   --font-caption: var(--font-body);
   --font-meta: var(--font-body);
@@ -30,6 +48,16 @@
   --media-space: var(--space-32);
   --media-space-small: var(--space-24);
   --caption-gap: var(--space-12);
+  --rule-meta: var(--line);
+  --rule-figure: none;
+  --figure-inset: 0;
+  --shadow-story: 0 8px 20px rgba(26,22,18,0.05);
+  --shadow-card-hover: 0 8px 24px rgba(0,0,0,0.06);
+  --portrait-filter: none;
+  --radius-control: var(--radius-100);
+  --radius-panel: var(--radius-12);
+  --radius-story: var(--radius-14);
+  --radius-dialog: var(--radius-24);
   --radius-media: var(--radius-8);
   --radius-card: var(--radius-24);
   --radius-preview: var(--radius-16);

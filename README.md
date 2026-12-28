@@ -56,6 +56,15 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | phone-studies.css | Homelon and Top-notch galleries and research figures |
 | dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
 
+### Theme presets
+
+A normal build uses the original design. Select a preset for one process with `PORTFOLIO_THEME=architectural npm run dev` or `PORTFOLIO_THEME=architectural npm run guide`. Restart the dev server to switch. Run `npm run guide` to rebuild the original site and local documentation. Each build loads only the selected font request.
+
+- `theme.mjs` selects the preset. `fonts.mjs` maps its font roles. The base settings live in `tokens.css` and `semantic.css`. The architectural palette and type settings live in `themes/architectural.css`.
+- A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
+- Pair `--accent` with `--on-accent` for controls. Set `--footer-bg`, `--footer-text` and `--footer-accent` together. Review shadows, rules, portraits and corners at both widths.
+- Run `npm run test:themes` after installing the default screenshot baselines. It tests both presets at 14 widths including the 640/641 and 700/701 boundaries, checks interaction and contrast, compares default screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
+
 ### Case study media
 
 Include `ImageZoom.astro` once per study. It enhances images in `.b-figure` and Swiper slides, excluding logo specifications and generated screen overlays. Use descriptive alt text. Keep annotation positions in percentages relative to the image. Phone bezels stay in the gallery. PhotoSwipe loads on first use.
@@ -70,7 +79,7 @@ Edit `--media-space`, `--media-space-small`, `--radius-media` and `--caption-gap
 - To change a use across the site, edit its mapping in `semantic.css`. For example, set `--type-caption` to `var(--text-15)` or `--radius-card` to `var(--radius-20)`. Check the image corners alongside the card. Responsive exceptions stay in the relevant page styles.
 - For site colors, display sizes, widths or motion, edit the named settings in `tokens.css`. Use opaque hex for the guide’s contrast pairs. Run `npm test` and refresh the local guide after changes.
 
-Use `--accent-display` for large headline emphasis on light surfaces and `--accent-text` for smaller accent labels. Use `--accent-on-dark` for text on ink, `--accent-indicator` for active dots and focus borders on light surfaces, and `--accent` for decoration and bright fills with ink text. Case study typography shares a 700px breakpoint even where the page grids change at different widths.
+Use `--accent-display` for large headline emphasis on light surfaces and `--accent-text` for smaller accent labels. Use `--accent-on-dark` for text on ink, `--accent-indicator` for active dots and focus borders on light surfaces, and `--accent` for decoration and fills paired with `--on-accent`. Case study typography shares a 700px breakpoint even where the page grids change at different widths.
 
 Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep product palettes in their own products and screenshots. Card backdrops are local to the .work-preview background rules in home.css. The guide lists website colors by role and keeps utility values in the inventory. Reuse the current arrows, numbering and image treatments in the Astro components.
 

@@ -1,3 +1,4 @@
+import { theme } from '../src/styles/theme.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { load } from 'cheerio';
 import assert from 'node:assert/strict';
@@ -14,6 +15,7 @@ const pages = new Map(routes.map(path => [path, load(readFileSync('dist/' + path
 const errors = [];
 let checked = 0;
 for (const [path, $] of pages) {
+  assert.equal($('html').attr('data-theme'), theme, path + ' theme differs from build setting');
   const page = new URL(path, 'https://portfolio.local/');
   for (const selector of ['title', 'h1', 'nav#dock', path === 'index.html' ? '#contactForm' : '.case-footer']) {
     assert.equal($(selector).length, 1, path + ' requires one ' + selector);

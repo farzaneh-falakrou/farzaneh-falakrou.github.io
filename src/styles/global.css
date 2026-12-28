@@ -1,5 +1,6 @@
 @import './tokens.css';
 @import './semantic.css';
+@import './themes/architectural.css';
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; }
@@ -50,9 +51,9 @@ body.dark-section .brand { color: var(--bg); }
 .dock {
   position: fixed; top: 38px; left: 50%; transform: translateX(-50%);
   z-index: 60;
-  background: rgba(26,26,26,0.92); backdrop-filter: blur(10px);
+  background: var(--dock-bg); backdrop-filter: blur(10px);
   padding: var(--space-6);
-  border-radius: var(--radius-100);
+  border-radius: var(--radius-control);
   display: flex; gap: 2px;
   box-shadow: var(--shadow-dock);
   transition: transform var(--duration-dock) ease;
@@ -60,14 +61,14 @@ body.dark-section .brand { color: var(--bg); }
 .dock.hidden { transform: translate(-50%, -120px); }
 .dock a {
   padding: var(--space-10) var(--space-22); font-size: var(--text-13); color: var(--dock-label);
-  border-radius: var(--radius-100); transition: all var(--duration-fast);
+  border-radius: var(--radius-control); transition: all var(--duration-fast);
   display: flex; align-items: center; gap: var(--space-8);
   cursor: pointer;
 }
 .dock a:hover { background: var(--ink-2); color: var(--accent-on-dark); }
-.dock a.active { background: var(--accent); color: var(--ink); }
+.dock a.active { background: var(--accent); color: var(--on-accent); }
 .dock-sep { width: 1px; background: var(--dock-divider); margin: var(--space-6) var(--space-4); }
-.dock .dock-cta { background: var(--accent); color: var(--ink); font-weight: 500; }
+.dock .dock-cta { background: var(--accent); color: var(--on-accent); font-weight: 500; }
 .dock .dock-cta:hover { background: var(--dock-hover); color: var(--ink); }
 
 @media (max-width: 960px) {

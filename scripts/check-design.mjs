@@ -21,6 +21,7 @@ for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && !sheets.in
     if (!previewBackground && /#[a-f\d]{3,8}\b/i.test(value)) fail('Use a color token for ' + value);
     if (['font-family', 'font'].includes(prop) && value !== 'inherit' && !value.includes('var('))
       fail('Use a shared font role');
+    if (prop === 'font-style' && value === 'italic') fail('Use --style-emphasis');
     if (prop === 'color' && /var\(\s*--accent\s*[,)]/.test(value))
       fail('Use --accent-text, --accent-display or --accent-on-dark for text');
     if (['font-size','border-radius'].includes(prop) && /\dpx/.test(value)) fail('Use a token for ' + prop);
@@ -42,7 +43,10 @@ for (const [foreground, backgrounds, minimum] of [
   ['accent-display', ['bg', 'surface'], 3],
   ['accent-indicator', ['bg', 'surface'], 3],
   ['accent-on-dark', ['ink', 'ink-2'], 4.5],
-  ['ink', ['accent', 'dock-hover'], 4.5],
+  ['on-accent', ['accent'], 4.5],
+  ['ink', ['dock-hover'], 4.5],
+  ['footer-text', ['footer-bg'], 4.5],
+  ['footer-accent', ['footer-bg'], 4.5],
   ['accent-text', ['accent-soft'], 3],
 ]) {
   for (const background of backgrounds) {

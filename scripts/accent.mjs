@@ -1,8 +1,10 @@
+import { theme } from '../src/styles/theme.mjs';
 import { readFileSync, writeFileSync } from 'node:fs';
 import postcss from 'postcss';
 import { channels, contrastRatio } from './contrast.mjs';
 import { resolveToken } from './tokens.mjs';
 
+if (theme !== 'default') throw Error('This command updates the default palette. Edit the selected preset in src/styles/themes instead.');
 const args = process.argv.slice(2);
 const [seed, ...extra] = args.filter(arg => arg !== '--dry-run');
 if (!seed || extra.length) throw Error('Usage: npm run theme:accent -- "#126ac5" [--dry-run]');

@@ -1,8 +1,16 @@
+import { theme } from './theme.mjs';
+
 // Google Fonts axes must be supported by the selected family.
 // Set axes to null for an installed system font.
-const faces = [
+const body = { role: 'body', name: 'Inter', axes: 'wght@300;400;500;600;700', fallback: 'system-ui, sans-serif' };
+const display = { role: 'heading', name: 'Space Grotesk', axes: 'wght@400;500;600;700', fallback: 'sans-serif' };
+const faces = theme === 'architectural' ? [
+  display, body,
+  { ...display, role: 'wordmark', axes: null },
+  { role: 'mono', name: 'IBM Plex Mono', axes: 'wght@400;500', fallback: 'monospace' },
+] : [
   { role: 'heading', name: 'Instrument Serif', axes: 'ital@0;1', fallback: 'serif' },
-  { role: 'body', name: 'Inter', axes: 'wght@300;400;500;600;700', fallback: 'system-ui, sans-serif' },
+  body,
   { role: 'wordmark', name: 'Poppins', axes: 'wght@600', fallback: 'system-ui, sans-serif' },
 ];
 

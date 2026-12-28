@@ -12,8 +12,9 @@
     "preview": "astro preview",
     "test": "npm run check:design && npm run check && npm run build && node scripts/check-site.mjs && node scripts/guide.mjs",
     "theme:accent": "node scripts/accent.mjs",
-    "check:design": "node scripts/check-design.mjs",
+    "check:design": "PORTFOLIO_THEME=default node scripts/check-design.mjs && PORTFOLIO_THEME=architectural node scripts/check-design.mjs",
     "guide": "npm run build && node scripts/guide.mjs",
+    "test:themes": "node scripts/test-themes.mjs",
     "test:visual": "npm run build && playwright test"
   },
   "dependencies": {
