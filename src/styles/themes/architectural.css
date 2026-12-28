@@ -68,6 +68,5 @@
   --about-wrap: balance;
   --shadow-card-hover: none;
   --rule-meta: var(--ink);
-  --rule-figure: 1px solid var(--accent);
   --figure-inset: var(--space-12);
 }
