@@ -4,10 +4,7 @@
 .case-study .b-figure-row .b-figure { flex: 1; margin: 0; min-width: 0; }
 @media (max-width: 640px) { .case-study .b-figure-row { flex-direction: column; } }
 
-/* Annotated figures — image at full width, findings surfaced as
-   click-to-open popovers anchored to numbered pins on the image itself,
-   instead of a side list. Same 720px column as any other figure: no
-   breakout needed once the notes aren't competing for horizontal space. */
+/* Anchor annotations to the displayed image at every figure width. */
 .case-study .b-annotated .b-figure-frame { position: relative; }
 
 /* Dark/light pair of the same screenshot, swiped or scrolled between
@@ -25,29 +22,34 @@
   .case-study .b-annotated .b-pin::before { animation: none; display: none; }
 }
 
-/* Centered via negative margins rather than a translate() transform, so
-   a pin's inline top/left (its actual target position) and its hover
-   transform (a plain scale) never fight over the same property. Default
-   sits on the right edge, vertically centered on its "top"; pins over
-   content that isn't full-width override left/right/margin inline to
-   center on wherever the feature actually is. */
+/* Keep the button and popover anchor fixed as the disc changes size. */
 .case-study .b-pin {
-  position: absolute; right: 10px; margin-top: -20px;
-  width: 40px; height: 40px; border-radius: 50%;
-  background: var(--accent); color: var(--on-accent); border: none;
-  font-family: var(--font-body); font-size: var(--text-15); font-weight: 700;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 4px rgba(255,255,255,0.85), 0 6px 14px rgba(26,22,18,0.22);
-  cursor: pointer; z-index: 2; padding: 0;
-  transition: transform var(--duration-fast) ease, background var(--duration-fast) ease;
+  position: absolute; right: var(--space-10); margin-top: calc(var(--annotation-target) / -2);
+  width: var(--annotation-target); height: var(--annotation-target); border-radius: 50%;
+  color: var(--on-accent); font: 700 var(--text-15) var(--font-body);
+  display: grid; place-items: center; z-index: 2; padding: 0;
+  transition: transform var(--duration-fast) ease;
+}
+.case-study .b-pin::after {
+  content: ''; position: absolute; inset: var(--annotation-inset); border-radius: 50%;
+  z-index: -1; pointer-events: none; background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--surface) 85%, transparent), 0 6px 14px rgba(26,22,18,0.22);
+  transition: background var(--duration-fast) ease;
+}
+@media (max-width: 700px) {
+  .case-study .b-pin { --annotation-inset: var(--annotation-inset-small); font-size: var(--text-13); }
+  .case-study .b-pin::after {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--surface) 85%, transparent), 0 4px 10px rgba(26,22,18,0.2);
+  }
 }
 .case-study .b-pin:hover, .case-study .b-pin:focus-visible { transform: scale(1.15); }
-.case-study .b-pin[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
+.case-study .b-pin[aria-expanded="true"] { color: var(--surface); }
+.case-study .b-pin[aria-expanded="true"]::after { background: var(--ink); }
 /* A slow pulsing ring says "hover/tap me" without needing a label — it
    stops for good the first time any pin on the page has been opened, so
    it reads as an invitation, not a permanent distraction. */
 .case-study .b-pin::before {
-  content: ''; position: absolute; inset: 0; border-radius: 50%;
+  content: ''; position: absolute; inset: var(--annotation-inset); border-radius: 50%;
   background: var(--accent); opacity: 0.55; z-index: -1; pointer-events: none;
   animation: b-pin-pulse var(--duration-pin) ease-out infinite;
 }

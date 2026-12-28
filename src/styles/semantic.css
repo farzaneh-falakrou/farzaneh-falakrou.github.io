@@ -12,6 +12,9 @@
   --hero-width: 1850px;
   --hero-columns: minmax(0, 1.13fr) minmax(0, 1fr);
   --home-section-inset: 60px;
+  --annotation-target: var(--space-40);
+  --annotation-inset: 0px;
+  --annotation-inset-small: var(--space-4);
   --diagram-height: min(560px, 70svh);
   --contents-top: var(--space-100);
   --contents-top-small: 124px;

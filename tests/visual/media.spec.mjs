@@ -160,3 +160,23 @@ test('four-stage comparisons use one zoom target and show both halves on phones'
   await page.keyboard.press('Escape');
   await expect(group).toBeFocused();
 });
+
+test.describe('Touch annotations', () => {
+  test.use({ hasTouch: true });
+  test('Dino annotations keep their full touch area around the smaller disc', async ({ page }) => {
+    await page.goto('/dino_studio_case_study/');
+    const pin = page.locator('.b-pin').first();
+    for (const width of [320, 390, 700, 701, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      const dimensions = await pin.evaluate(el => [
+        el.offsetWidth, el.offsetHeight, getComputedStyle(el, '::after').width,
+      ]);
+      expect(dimensions).toEqual([40, 40, width <= 700 ? '32px' : '40px']);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await pin.scrollIntoViewIfNeeded();
+    await pin.tap({ position: { x: 2, y: 20 } });
+    await expect(pin).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('.b-popover.is-open')).toBeInViewport();
+  });
+});

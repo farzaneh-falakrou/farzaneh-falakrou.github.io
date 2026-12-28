@@ -113,11 +113,11 @@ const sections = {
       caption={"Wireframe with second-round usability findings — tap a pin for detail."}
     >
       <img src="visuals/dino-usability-02.png" alt="Second-round usability testing wireframe of the homepage, map, and search flows">
-      <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
-      <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
-      <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
       <button type="button" class="b-pin" aria-expanded="false" style="top: 73%" data-note="It looks more like a count chart than a timeline.">4</button>
-      <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
+      <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
       <div class="b-popover" role="tooltip"></div>
     </CaseFigure>
 
@@ -156,8 +156,8 @@ const sections = {
           caption={"The shipped page, top to bottom, in dark mode — tap a pin for detail."}
         >
           <img src="visuals/dino-result.png" alt="Full shipped page in dark mode — search and map, dinosaur detail, and charts in one continuous scroll">
-          <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-          <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
           <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
           <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
           <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
@@ -167,8 +167,8 @@ const sections = {
           caption={"The shipped page, top to bottom, in light mode — tap a pin for detail."}
         >
           <img src="visuals/dino-result-light.png" alt="Full shipped page in light mode — search and map, dinosaur detail, and charts in one continuous scroll">
-          <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-          <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+          <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: calc(var(--annotation-target) / -2);" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
           <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
           <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
           <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
