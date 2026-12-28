@@ -25,6 +25,9 @@ const imageAlt = project?.alt ?? 'Selected product designs by Farzaneh Falakrou'
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical.href} />
+    {Astro.url.pathname === '/' && (
+      <meta name="google-site-verification" content="XxoDlyoUMCcPtK-SzGXL87WsKfS8I5nZfCKv9yasQFQ" />
+    )}
     <meta property="og:type" content={project ? 'article' : 'website'} />
     <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />

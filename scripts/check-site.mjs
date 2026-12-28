@@ -35,6 +35,9 @@ for (const [path, $] of pages) {
   titles.add(title);
   assert.equal($('link[rel="canonical"]').attr('href'), canonical);
   assert.equal($('meta[property="og:url"]').attr('content'), canonical);
+  const verification = $('head meta[name="google-site-verification"]');
+  assert.equal(verification.length, path === 'index.html' ? 1 : 0, path + ' Search Console tag count');
+  if (verification.length) assert.ok(verification.attr('content')?.trim(), 'Missing Search Console token');
   const slug = path === 'index.html' ? 'portfolio' : path.split('/')[0];
   const preview = '/share/' + slug + '.jpg';
   for (const [field, value] of Object.entries({ title, description, image: absolute(preview) })) {
