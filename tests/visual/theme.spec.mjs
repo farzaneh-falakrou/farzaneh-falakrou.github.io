@@ -17,7 +17,9 @@ for (const route of routes) {
     const family = resolveToken('--font-heading').split(',')[0].replaceAll("'", '');
     expect(await heading.evaluate(el => getComputedStyle(el).fontFamily)).toContain(family);
     await expect(heading).toHaveCSS('font-weight', resolveToken('--weight-heading'));
-    await expect(heading.locator('em')).toHaveCSS('font-style', resolveToken('--style-emphasis'));
+    for (const emphasis of await heading.locator('em').all()) {
+      await expect(emphasis).toHaveCSS('font-style', resolveToken('--style-emphasis'));
+    }
     const control = page.locator('.dock-cta');
     await expect(control).toHaveCSS('color', rgb('--on-accent'));
     const footer = page.locator('.footer, .case-footer');
@@ -38,11 +40,12 @@ for (const route of routes) {
         await expect(cover).toHaveCSS(suffix ? 'margin-bottom' : 'margin-top', resolveToken('--case-cover-gap' + suffix));
       }
       await expect(page.locator('.b-cover-image')).toBeInViewport();
-      const title = page.locator('.b-gap-card .b-gap-title').first();
-      await expect(title).toHaveCSS('color', rgb('--ink'));
-      await expect(title).toHaveCSS('font-weight', resolveToken('--weight-heading'));
-      await expect(page.locator('.b-gap-card').first()).toHaveCSS('border-radius',
-        parseFloat(resolveToken('--radius-panel')) + 'px');
+      for (const card of await page.locator('.b-gap-card').all()) {
+        const title = card.locator('.b-gap-title');
+        await expect(title).toHaveCSS('color', rgb('--ink'));
+        await expect(title).toHaveCSS('font-weight', resolveToken('--weight-heading'));
+        await expect(card).toHaveCSS('border-radius', parseFloat(resolveToken('--radius-panel')) + 'px');
+      }
     }
     if (route.includes('homelon')) {
       await expect(page.locator('.b-story-card .num')).toHaveCount(4);

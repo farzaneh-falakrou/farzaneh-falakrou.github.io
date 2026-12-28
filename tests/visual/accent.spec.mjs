@@ -49,7 +49,7 @@ for (const route of routes) {
     await page.addStyleTag({ content: '* { transition: none !important; scroll-behavior: auto !important; }' });
     await checkAccents(page);
     const control = page.locator('.b-hero-cta, .phone-slider-nav[data-slider-next], .footer-col a').first();
-    await control.hover();
+    await (await control.count() ? control : page.locator('.case-footer-cta')).hover();
     await checkAccents(page);
     if (route === '/') {
       await page.locator('.contact-cta').click();

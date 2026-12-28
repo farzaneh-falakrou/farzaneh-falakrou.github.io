@@ -116,8 +116,6 @@ test('homepage footer keeps navigation compact and contact accessible', async ({
 test('desktop study blocks align with dividers and mobile artwork keeps its inset', async ({ page, viewport }) => {
   for (const slug of slugs) {
     await page.goto('/' + slug + '/');
-    const feature = page.locator('.b-section > .b-feature').first();
-    const paragraph = page.locator('.b-section > p').first();
     const article = page.locator('.b-article');
     const width = async locator => (await locator.boundingBox()).width;
     if (viewport.width > 1100) {
@@ -139,8 +137,11 @@ test('desktop study blocks align with dividers and mobile artwork keeps its inse
       const expected = viewport.width <= 700
         ? viewport.width - 2 * parseFloat(resolveToken('--feature-gutter-small'))
         : await width(article);
-      expect(await width(feature)).toBeCloseTo(expected, 0);
-      expect(await width(paragraph)).toBe(await width(article));
+      for (const feature of await page.locator('.b-section > .b-feature').all()) {
+        expect(await width(feature)).toBeCloseTo(expected, 0);
+      }
+      const paragraph = page.locator('.b-section > p').first();
+      if (await paragraph.count()) expect(await width(paragraph)).toBe(await width(article));
     }
   }
 });

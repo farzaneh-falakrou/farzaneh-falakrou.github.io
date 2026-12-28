@@ -4,12 +4,12 @@ import { projects } from '../projects.mjs';
 const drawings = import.meta.glob<string>('../assets/plans/*.svg', {
   query: '?raw', import: 'default', eager: true,
 });
-const plans = projects.filter(project => project.plan).sort((a, b) => a.plan.order - b.plan.order)
-  .map(({ slug, name, plan }) => {
-    const svg = drawings[`../assets/plans/${plan.asset}.svg`];
-    if (!svg) throw Error(`Missing plan for ${slug}`);
-    return { svg, slug, name: name.replaceAll('*', ''), layers: plan.layers };
-  });
+const plans = projects.flatMap(({ slug, name, plan }) => {
+  if (!plan) return [];
+  const svg = drawings[`../assets/plans/${plan.asset}.svg`];
+  if (!svg) throw Error(`Missing plan for ${slug}`);
+  return [{ svg, slug, name: name.replaceAll('*', ''), layers: plan.layers, order: plan.order }];
+}).sort((a, b) => a.order - b.order);
 const number = (n: number) => String(n).padStart(2, '0');
 ---
 <div class="project-plans" role="group" aria-label="Project drawings">
