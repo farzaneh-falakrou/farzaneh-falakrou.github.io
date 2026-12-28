@@ -113,6 +113,7 @@
   line-height: var(--leading-heading, 1.1); font-weight: var(--weight-heading); letter-spacing: var(--tracking-heading, -0.02em);
   margin: 0 0 var(--space-48);
 }
+.case-footer-title > span { display: block; text-wrap: balance; }
 .case-footer-title em { font-style: var(--style-emphasis); color: var(--footer-accent); }
 .case-footer-cta {
   display: inline-flex; align-items: center; gap: var(--space-12);

@@ -6,7 +6,11 @@ const { slug, teaser, name } = nextProject(Astro.url.pathname);
 <footer class="case-footer">
   <div class="case-footer-main">
     <div class="case-footer-eyebrow">— Next case study</div>
-    <h3 class="case-footer-title"><Emphasis text={teaser} /></h3>
+    <h3 class="case-footer-title">
+      {teaser.split(/(?<=[.!?])\s+/).map((sentence, index) => (
+        <span>{index > 0 && ' '}<Emphasis text={sentence} /></span>
+      ))}
+    </h3>
     <a class="case-footer-cta" href={`/${slug}/`}>View {name.replaceAll('*', '')} <span>↗</span></a>
   </div>
   <div class="case-footer-alt">
