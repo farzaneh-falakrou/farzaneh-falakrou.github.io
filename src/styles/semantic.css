@@ -4,6 +4,8 @@
   --accent-indicator: var(--accent-display);
 
   --on-accent: var(--ink);
+  --contents-top: var(--space-100);
+  --contents-top-small: 124px;
   --dock-bg: rgba(26,26,26,0.92);
   --footer-bg: var(--ink);
   --footer-text: var(--bg);

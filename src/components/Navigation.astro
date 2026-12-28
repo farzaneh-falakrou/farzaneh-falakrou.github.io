@@ -12,6 +12,7 @@ const base = home ? '' : '/';
     return <a class:list={{ active: home && index === 0 }} href={base + '#' + id} data-anchor={home ? id : undefined}>{label}</a>;
   })}
   <div class="dock-sep"></div>
+  {!home && <button type="button" class="dock-contents" hidden>Contents</button>}
   <a class="dock-cta" href={base + '#contact'} data-open-modal={home || undefined} aria-label="Get in touch"><span class="dock-cta-label">Get in touch</span> ↗</a>
 </nav>
 
@@ -26,6 +27,49 @@ const base = home ? '' : '/';
     lastY = window.scrollY;
     dock.classList.remove('hidden');
   });
+
+  // Use the article's own index so mobile and desktop share links and order.
+  const trigger = dock.querySelector<HTMLButtonElement>('.dock-contents');
+  const contents = document.querySelector<HTMLElement>('.b-toc');
+  if (trigger && contents && 'showPopover' in HTMLElement.prototype) {
+    const mobile = matchMedia('(max-width: 700px)');
+    const links = Array.from(contents.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
+    contents.setAttribute('aria-label', 'Case study contents');
+    trigger.popoverTargetElement = contents;
+
+    const syncLayout = () => {
+      if (contents.matches(':popover-open')) contents.hidePopover();
+      contents.popover = mobile.matches ? 'auto' : null;
+      trigger.hidden = !mobile.matches;
+    };
+    syncLayout();
+    mobile.addEventListener('change', syncLayout);
+
+    contents.addEventListener('toggle', () => {
+      if (!contents.matches(':popover-open')) return;
+      let current: HTMLAnchorElement | undefined;
+      for (const link of links) {
+        link.removeAttribute('aria-current');
+        const section = document.getElementById(link.hash.slice(1));
+        if (section && section.getBoundingClientRect().top <= window.innerHeight * 0.3) current = link;
+      }
+      current?.setAttribute('aria-current', 'location');
+      const selected = current ?? links[0];
+      selected.focus({ preventScroll: true });
+      contents.scrollTop = Math.max(0, selected.offsetTop - contents.clientHeight / 2);
+    });
+    contents.addEventListener('click', event => {
+      const link = event.target instanceof Element && event.target.closest('a');
+      if (!link || !contents.matches(':popover-open') || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      contents.hidePopover();
+      // Keep native fragment navigation, including history and back.
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
+  }
 
   // Position the rolling dot against the final letter after fonts load.
   const word = document.querySelector<HTMLElement>('.brand-word')!;

@@ -59,30 +59,41 @@ body.dark-section .brand { color: var(--bg); }
   transition: transform var(--duration-dock) ease;
 }
 .dock.hidden { transform: translate(-50%, -120px); }
-.dock a {
+.dock a, .dock-contents {
   padding: var(--space-10) var(--space-22); font-size: var(--text-13); color: var(--dock-label);
-  border-radius: var(--radius-control); transition: all var(--duration-fast);
+  border-radius: var(--radius-control); transition: background-color var(--duration-fast), color var(--duration-fast);
   display: flex; align-items: center; gap: var(--space-8);
   cursor: pointer;
 }
-.dock a:hover { background: var(--ink-2); color: var(--accent-on-dark); }
+.dock a:hover, .dock-contents:hover { background: var(--ink-2); color: var(--accent-on-dark); }
 .dock a.active { background: var(--accent); color: var(--on-accent); }
 .dock-sep { width: 1px; background: var(--dock-divider); margin: var(--space-6) var(--space-4); }
 .dock .dock-cta { background: var(--accent); color: var(--on-accent); font-weight: 500; }
 .dock .dock-cta:hover { background: var(--dock-hover); color: var(--ink); }
 
 @media (max-width: 960px) {
-  .dock a { padding: var(--space-8) var(--space-14); font-size: var(--text-12); }
+  .dock a, .dock-contents { padding: var(--space-8) var(--space-14); font-size: var(--text-12); }
   .dock-cta { white-space: nowrap; }
   .brand { font-size: var(--text-23); left: 24px; }
 }
 @media (max-width: 600px) {
   .dock { top: 76px; padding: var(--space-4); gap: 0; max-width: calc(100vw - 24px); }
-  .dock a { padding: var(--space-8) var(--space-10); font-size: var(--text-11); white-space: nowrap; }
+  .dock a, .dock-contents { padding: var(--space-8) var(--space-10); font-size: var(--text-11); white-space: nowrap; }
   .dock-cta .dock-cta-label { display: none; }
   .brand { top: 20px; left: 20px; font-size: var(--text-20); }
 }
-.dock:focus-within { transform: translateX(-50%); }
+.dock-contents[hidden] { display: none; }
+.dock-contents::after {
+  content: ''; width: 5px; height: 5px; border: solid currentColor;
+  border-width: 0 1px 1px 0; transform: translateY(-1px) rotate(45deg);
+}
+@media (max-width: 340px) {
+  .dock:has(.dock-contents) :is(a, button) { padding-inline: var(--space-6); }
+}
+.dock:focus-within:not(:has(.dock-contents:focus:not(:focus-visible))),
+body:has(.b-toc:popover-open) .dock { transform: translateX(-50%); }
+body:has(.b-toc:popover-open) .dock-contents { color: var(--accent-on-dark); }
+body:has(.b-toc:popover-open) .dock-contents::after { transform: translateY(1px) rotate(225deg); }
 @media (prefers-reduced-motion: reduce) {
   .dock { transition: none; }
 }
