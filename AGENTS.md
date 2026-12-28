@@ -1,7 +1,8 @@
 # Portfolio changes
 
-Read the README design system section and src/styles/{fonts.mjs,tokens.css,semantic.css} before editing the interface. Keep product colors and card backdrops out of the global website palette. Use the existing Astro components and shared styles. Preserve the current appearance, project-specific responsive differences and published URLs unless a change is requested. Keep draft work and local references out of public and dist.
-
-Run npm test after edits. Use npm run test:visual for style changes when local baselines exist. Review .design-guide/index.html and the affected pages at desktop and mobile widths. Report any contrast, motion or interaction concerns separately from a consolidation.
-
-GitHub Pages publishes go-live. Work in the assigned worktree and leave publication to an explicit release request.
+- Check `git status -sb` and `git worktree list`. Stay in the assigned worktree. For new parallel tasks, use a separate branch and worktree based on the latest `origin/astro`. Leave other chats’ work alone. Keep unrelated changes in separate commits.
+- For a new project, follow [Adding a case study](CASE_STUDIES.md) and its tested starter. Preserve published URLs and section anchors. Keep drafts and private references outside `public/` and `dist/`.
+- Before interface work, read the [design system](README.md#design-system) and `src/styles/{fonts.mjs,tokens.css,semantic.css}`. Reuse Astro components, semantic roles and shared classes. Change a repeated pattern once at its source. Keep product colors, including Dino’s frozen palette, and card backdrops separate from site themes.
+- Preserve the approved appearance, project-specific responsive differences and interactions unless asked to change them. Keep visual work separate from storytelling. For proposed visual changes, show comparisons across affected pages in both themes before applying. Include every study for shared changes.
+- Run `npm test` after edits. For interface work, run `npm run test:layouts` for both themes and `npm run test:visual` when local baselines exist. Review `.design-guide/index.html` and affected pages on desktop and mobile. Report contrast, motion and interaction concerns separately from a consolidation.
+- Local builds default to the original theme. GitHub Actions uses the architectural theme. The `astro` branch runs checks. Successful pushes to `main` publish to GitHub Pages. [Publish](README.md#publishing) only on explicit request.

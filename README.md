@@ -1,6 +1,6 @@
 # Farzaneh Falakrou — portfolio
 
-Astro generates a static homepage and four case studies. The public site lives at the root of farzaneh-falakrou.github.io. The existing project directory names and explicit index.html URLs are preserved in the build.
+Astro generates a static homepage and case studies. The public site lives at the root of farzaneh-falakrou.github.io. The existing project directory names and explicit index.html URLs are preserved in the build.
 
 ## Local development
 
@@ -14,7 +14,8 @@ npm run dev
 Open the local address printed by Astro. Use the directory paths during development, for example `/splitsmart-case-study/`.
 
 - `npm run check` checks Astro and TypeScript.
-- `npm test` runs the checker, builds the site and checks the published routes, local links, anchors and asset references.
+- `npm run check:projects` checks registry entries, page files, card images and optional CAD artwork.
+- `npm test` runs the project, design and Astro checks, builds the site and checks the published routes, local links, anchors and asset references.
 - `npm run preview` serves the last build from `dist/`. Run `npm test` again after edits.
 
 ## Search and sharing
@@ -36,7 +37,7 @@ The image build supplies dimensions so the shared viewer can open even while a p
 | `src/pages/index.astro` | Homepage and contact form |
 | `src/projects.mjs` | Ordered list for cards, numbering, next links and tested routes |
 | `src/scripts/` | Shared motion and gallery behavior, plus page interactions |
-| `src/pages/*study.astro` | Individual case studies and page-specific behavior |
+| `src/pages/<slug>.astro` | Individual case studies and page-specific behavior |
 | `src/components/` | Navigation, project cards, case structure, figures, galleries and zoom viewer |
 | `src/layouts/Layout.astro` | Document head, fonts and global styles |
 | `src/styles/global.css` | Base rules and navigation |
@@ -46,7 +47,7 @@ The image build supplies dimensions so the shared viewer can open even while a p
 
 Only put public files in `public/`. Keep drafts, logs and backup files outside it. The original project notes remain at the repository root in their project folders. Never edit generated files in `dist/`.
 
-To add a project, create its CaseStudy page and add one entry to `src/projects.mjs` with the matching slug. Move the entry to reorder cards and the circular next-project links together. Use paired asterisks for emphasis. Add tests for custom interactions. SplitSmart and Dino Studio link to live prototypes maintained in separate repositories.
+Start with [Adding a case study](CASE_STUDIES.md) for the page template, registry example and release checklist. Move the entry to reorder cards and the circular next-project links together. Use paired asterisks for emphasis. Add tests for custom interactions. SplitSmart and Dino Studio link to live prototypes maintained in separate repositories.
 
 ## Publishing
 
@@ -69,7 +70,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | home.css | Homepage, ProjectCard and contact form |
 | case-study.css | Shared hero, metadata, article, contents and footer |
 | case-blocks.css | Shared cards, quotes, evidence tables and field notes |
-| case-layout.css | Shared responsive layout for all four studies |
+| case-layout.css | Shared responsive layout for all studies |
 | phone-studies.css | Homelon and Top-notch galleries and research figures |
 | dino.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
 
@@ -90,6 +91,8 @@ Change panel padding, grid gaps, quote insets, type sizes and result weight in `
 
 ### Shared case study structure
 
+Keep the reading column aligned with dividers and artwork. The approved desktop maximum is 944px, with 17px body text and 1.7 line height. Tablet content caps at 720px. Adjust the shared width tokens and `--type-article` / `--leading-article` if this changes. Avoid page-specific padding corrections.
+
 Use `CaseStudy.astro` for every study. It supplies the `.case-study` class, shared styles, navigation, project details, numbered sections, Contents and image zoom. Project IDs are for links only. Keep special interactions such as Dino pins and phone galleries in their own styles.
 
 - Set `metadata` to an ordered record of labels and values. Use an array for multiple lines.
@@ -107,11 +110,11 @@ Edit `--type-case`, `--type-case-wide`, `--type-case-long`, `--type-case-longest
 
 ### Homepage layout
 
-`ProjectPlans.astro` renders the CAD hero from each published project's `plan` in `src/projects.mjs`. Set `order` independently of the Work list. The three `layers` label the plates from top to bottom. Keep the SVG in `src/assets/plans` with three `.plan-plate` groups in **bottom-to-top paint order**, each containing its own callout and one `.plan-detail` for the changing artwork. Keep the nearest dashed guide after the plates so it stays visible. Use `currentColor`, `--bg`, `--plan-fill`, `--plan-mid` and `--plan-wash` in the SVG. The guide shows the static first drawing.
+`ProjectPlans.astro` renders the CAD hero from the optional `plan` entries in `src/projects.mjs`. Set `order` independently of the Work list. The three `layers` label the plates from top to bottom. Keep the SVG in `src/assets/plans` with three `.plan-plate` groups in **bottom-to-top paint order**, each containing its own callout and one `.plan-detail` for the changing artwork. Keep the nearest dashed guide after the plates so it stays visible. Use `currentColor`, `--bg`, `--plan-fill`, `--plan-mid` and `--plan-wash` in the SVG. The guide shows the static first drawing.
 
 Adjust `--plan-ink`, the drawing fills, grid, `--hero-width` and `--hero-columns` in semantic.css. The hero stacks below 760px. Use `--duration-plan` for the full fold and `--duration-plan-cycle` for the interval between starts in tokens.css. Keep the interval longer than the fold. Hover temporarily pauses rotation. Keyboard focus on the drawing or project link and manual navigation stop it until play is pressed. Reduced motion keeps the arrows and skips autoplay and transitions.
 
-Cards stack below 760px. At 760–960px the alternating columns use `--card-padding-compact` and `--card-gap-compact`. Wider cards use the standard spacing. The introduction and About stack at 900px. For a typeface that needs natural wrapping on desktop, set `--about-breaks` to none and `--about-wrap` to balance in the preset.
+Cards stack below 760px. At 760–960px the alternating columns use `--card-padding-compact` and `--card-gap-compact`. Wider cards use the standard spacing. Keep the portrait in color in both themes. The introduction and About stack at 900px. For a typeface that needs natural wrapping on desktop, set `--about-breaks` to none and `--about-wrap` to balance in the preset.
 
 The homepage footer uses four columns above 900px. At 900px and below, the name spans the full width above three link groups. At 370px and below, Contact moves to its own row. Adjust `--footer-gap-compact` and `--footer-divider` in semantic.css. The divider follows the active footer text colour.
 
@@ -121,7 +124,9 @@ The shared component generates `.b-toc` from the section titles. At 1100px and b
 
 ### Case study media
 
-Use `<CaseFigure src="/example.png" alt="…" caption="…" />` for one image. Add `wide` or `framed` as needed. For a detailed screenshot, flow or comparison, add `featured` to a direct child of a study section (or `b-feature` on a gallery wrapper). Above 1100px, `--width-case-content` sets the shared desktop width for dividers, text, cards and media. The centered tablet column still uses `--width-article`. On phones, featured artwork uses `--feature-gutter-small`. Use `fourStages` on a featured image with four evenly spaced screens and a clear midpoint to show two rows up to 700px. Both rows open the original in PhotoSwipe. For annotation pins, `--annotation-target` controls the button and `--annotation-inset-small` reduces only the painted disc on phones. For annotations and embeds, supply the media inside the component instead of passing src.
+Use the shared PhotoSwipe hover and focus treatment. Keep screenshots free of decorative browser frames and permanent Expand buttons.
+
+Use `<CaseFigure wide src="visuals/example.png" alt="…" caption="…" />` for one image. Omit `wide` for an inset image. For a detailed screenshot, flow or comparison, add `featured` to a direct child of a study section (or `b-feature` on a gallery wrapper). Above 1100px, `--width-case-content` sets the shared desktop width for dividers, text, cards and media. The centered tablet column still uses `--width-article`. On phones, featured artwork uses `--feature-gutter-small`. Use `fourStages` on a featured image with four evenly spaced screens and a clear midpoint to show two rows up to 700px. Both rows open the original in PhotoSwipe. For annotation pins, `--annotation-target` controls the button and `--annotation-inset-small` reduces only the painted disc on phones. For annotations and embeds, supply the media inside the component instead of passing src.
 
 Use `CaseVideo` with vimeoId, poster, title and caption to defer the player until activation and keep a direct link available. Diagram previews use their build-time dimensions and --diagram-height to reserve space. The Work anchor uses the shared dock clearance minus --home-section-inset.
 
@@ -154,6 +159,8 @@ The CSS inventory records existing decisions. It does not imply that every use p
 Run `npm run check:design` for token references, raw hex colors, pixel font sizes and radii, repeated spacing values and selected duplicate selectors. These checks cover src/styles. They do not lint inline markup, verify cascade order or compare screenshots. Run `npm test` before publishing. The full command also rebuilds the guide.
 
 ### Local visual checks
+
+Run `npm run test:layouts` with Chrome for responsive and interaction checks in both themes without screenshot comparisons. This works before new pages have baselines.
 
 With Chrome installed and an internet connection, run `npm run test:visual` to compare each page opening and its first project card or article section at 390px and 1440px. The test builds the site and starts its own preview. Video embeds are blocked. Check the rest of long pages and interactions manually.
 

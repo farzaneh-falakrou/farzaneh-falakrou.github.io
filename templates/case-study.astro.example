@@ -1,0 +1,46 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import CaseOpening from '../components/CaseOpening.astro';
+import CaseFigure from '../components/CaseFigure.astro';
+
+// Replace the example content. Keep section keys stable once published.
+const metadata = {
+  Role: 'Product designer',
+  Team: 'Solo',
+  Timeline: '2026',
+  Type: 'Web app',
+  Client: 'Independent project',
+};
+const sections = {
+  'example-problem': 'The problem',
+  'example-decision': 'Design decision',
+  'example-outcome': 'Outcome',
+};
+---
+
+<Layout>
+  <CaseStudy id="example" metadata={metadata} sections={sections} reflection="example-outcome">
+    <CaseOpening slot="opening" eyebrow="Case study · Example · 2026"
+      cover="visuals/cover.png" alt="Example project overview">
+      <Fragment slot="title">What changed for the people using the product?</Fragment>
+      Describe your contribution and the most important constraint.
+    </CaseOpening>
+
+    <Fragment slot="example-problem">
+      <h2>What did you observe?</h2>
+      <p>Describe a specific task and where people struggled.</p>
+    </Fragment>
+
+    <Fragment slot="example-decision">
+      <h2>What did you change?</h2>
+      <p>Explain the decision, the evidence behind it and the trade-off.</p>
+      <CaseFigure wide src="visuals/detail.png" alt="Example screen detail"
+        caption="Explain what to look for in this screen." />
+    </Fragment>
+
+    <Fragment slot="example-outcome">
+      <p>State what you verified and what remains uncertain.</p>
+    </Fragment>
+  </CaseStudy>
+</Layout>
