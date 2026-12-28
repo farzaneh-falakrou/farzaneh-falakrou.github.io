@@ -7,11 +7,13 @@ function run(theme, ...args) {
   });
 }
 
+const options = process.argv.includes('--layouts') ? ['--ignore-snapshots'] : [];
+
 // Keep the local build and guide on the default design, even after a failed comparison.
 try {
   run('architectural', 'run', 'guide');
-  run('architectural', 'exec', '--', 'playwright', 'test');
+  run('architectural', 'exec', '--', 'playwright', 'test', ...options);
 } finally {
   run('default', 'run', 'guide');
 }
-run('default', 'exec', '--', 'playwright', 'test');
+run('default', 'exec', '--', 'playwright', 'test', ...options);

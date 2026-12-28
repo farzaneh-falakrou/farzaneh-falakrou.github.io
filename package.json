@@ -10,10 +10,12 @@
     "check": "astro check",
     "build": "astro build",
     "preview": "astro preview",
-    "test": "npm run check:design && npm run check && npm run build && node scripts/check-site.mjs && node scripts/guide.mjs",
+    "check:projects": "node scripts/check-projects.mjs",
+    "test": "npm run check:projects && npm run check:design && npm run check && npm run build && node scripts/check-site.mjs && node scripts/guide.mjs",
     "theme:accent": "node scripts/accent.mjs",
     "check:design": "PORTFOLIO_THEME=default node scripts/check-design.mjs && PORTFOLIO_THEME=architectural node scripts/check-design.mjs",
     "guide": "npm run build && node scripts/guide.mjs",
+    "test:layouts": "node scripts/test-themes.mjs --layouts",
     "test:themes": "node scripts/test-themes.mjs",
     "test:visual": "npm run build && playwright test"
   },

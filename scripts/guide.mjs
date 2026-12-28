@@ -79,7 +79,7 @@ ${fonts}
 <style>${css}${read('scripts/guide.css')}</style>
 <header><b>farzaneh<i>.</i></b><small>Design system &nbsp; / &nbsp; Local reference</small></header>
 <h1>Portfolio <em>foundations</em></h1>
-<p>Current styles from the homepage and four published studies. The components below come from the built site. Links are disabled in this reference.</p>
+<p>Current styles from the homepage and published case studies. The components below come from the built site. Links are disabled in this reference.</p>
 <nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
 <section id="color"><h2>01 &nbsp; Website palette · ${theme}</h2><p>Use <code>--accent-text</code> for labels and links on light backgrounds. Reserve <code>--accent-display</code> for large text and <code>--accent-indicator</code> for controls on light backgrounds. Use <code>--accent-on-dark</code> on ink. Pair fills with <code>--on-accent</code>. The accent generator edits the default palette only. Preview a replacement with <code>npm run theme:accent -- "#126ac5" --dry-run</code>. Remove <code>--dry-run</code> to update the palette. Change typefaces in <code>src/styles/fonts.mjs</code>.</p>
 <div class="grid">${swatches}</div>

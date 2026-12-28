@@ -1,3 +1,4 @@
+import { slugs } from '../src/projects.mjs';
 import { contrastPairs, contrastRatio } from './contrast.mjs';
 import { sheets, tokens, resolveToken } from './tokens.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -6,11 +7,15 @@ import postcss from 'postcss';
 const dir = 'src/styles/';
 const parse = name => postcss.parse(readFileSync(dir + name, 'utf8'), { from: dir + name });
 const errors = [];
+// Read the actual case IDs so this applies to future projects too.
+const caseIds = new Set(slugs.map(slug =>
+  readFileSync('src/pages/' + slug + '.astro', 'utf8').match(/<CaseStudy\b[^>]*\bid=["']([^"']+)["']/)?.[1]
+).filter(Boolean));
 
 for (const name of readdirSync(dir).filter(n => n.endsWith('.css') && !sheets.includes(n))) {
   const sheet = parse(name);
   sheet.walkRules(rule => {
-    if (/#(?:db|hb|vb)\b/.test(rule.selector))
+    if ([...rule.selector.matchAll(/#([\w-]+)/g)].some(([, id]) => caseIds.has(id)))
       errors.push(name + ' uses a project ID for styling. Use .case-study or a component class.');
   });
   sheet.walkDecls(decl => {

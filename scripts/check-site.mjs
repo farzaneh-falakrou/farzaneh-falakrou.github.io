@@ -8,13 +8,6 @@ import assert from 'node:assert/strict';
 
 const files = new Set(readdirSync('dist', { recursive: true }));
 const routes = urls.map(url => url.slice(1) + 'index.html');
-assert.equal(new Set(routes).size, routes.length, 'Duplicate project slug');
-for (const project of projects) {
-  assert.match(project.slug, /^[a-z0-9_-]+$/);
-  for (const text of [project.name, project.description, project.teaser]) {
-    assert.equal(text.split('*').length % 2, 1, 'Unpaired emphasis in ' + project.slug);
-  }
-}
 const pages = new Map(routes.map(path => [path, load(readFileSync('dist/' + path))]));
 const absolute = path => new URL(path, config.site).href;
 const sitemap = load(readFileSync('dist/sitemap.xml'), { xml: true });
@@ -26,6 +19,9 @@ const titles = new Set();
 let checked = 0;
 for (const [path, $] of pages) {
   assert.equal($('html').attr('data-theme'), theme, path + ' theme differs from build setting');
+  const ids = $('[id]').toArray().map(el => el.attribs.id);
+  assert.equal(new Set(ids).size, ids.length, path + ' contains duplicate IDs');
+  assert.equal($('main#main[tabindex="-1"]').length, 1, path + ' needs a focusable main landmark');
   const canonical = absolute('/' + path.replace(/index\.html$/, ''));
   const description = $('meta[name="description"]').attr('content')?.trim();
   assert.ok(description && !descriptions.has(description), path + ' requires a unique description');
@@ -54,6 +50,10 @@ for (const [path, $] of pages) {
   if (path === 'index.html') {
     assert.deepEqual($('.work-cta').toArray().map(el => $(el).attr('href')), urls.slice(1));
   } else {
+    for (const selector of ['.b-opening h1', '.b-cover img', '.b-hero-sub', '.b-meta', '.b-toc', '.b-article', '.zoom-hint']) {
+      assert.equal($(selector).length, 1, path + ' requires one ' + selector);
+    }
+    assert.ok($('.b-cover img').attr('alt')?.trim(), path + ' needs descriptive cover alt text');
     const next = routes.indexOf(path) % projects.length;
     assert.equal($('.case-footer-cta').attr('href'), urls[next + 1]);
     for (const figure of $('figure.b-figure')) {
@@ -77,6 +77,7 @@ for (const [path, $] of pages) {
   }
   for (const el of $('img')) {
     const img = $(el);
+    assert.ok(img.is('[alt]'), path + ' missing alt attribute for ' + img.attr('src'));
     const cover = img.closest('.b-cover').length > 0;
     assert.ok(+img.attr('width') && +img.attr('height'), path + ' missing image dimensions');
     assert.equal(img.attr('loading'), cover ? 'eager' : 'lazy');
