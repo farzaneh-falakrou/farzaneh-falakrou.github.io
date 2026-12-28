@@ -163,3 +163,11 @@ PORTFOLIO_THEME=architectural npm run test:visual -- pages.spec --update-snapsho
 npm run test:themes
 ```
 Review the images under `tests/visual/baseline`. Use --update-snapshots=all only for intentional changes. Screenshots stay local because rendering varies by machine. Inspect failures in `test-results`.
+
+## Portfolio analytics
+
+The layout loads `src/scripts/analytics.ts` on all portfolio pages. It requests Umami Cloud only on the canonical origin and skips browsers signalling Do Not Track or Global Privacy Control. Change the public website ID in that module if you move dashboards. Local previews and the design guide should never send visits.
+
+Umami handles page views. The shared listener counts `prototype-click`, `contact-link`, `contact-open`, `email-click` and `linkedin-click`. These measure intent, not delivered messages. Each case study emits `case-depth` once per 25, 50, 75 and 90 percent threshold reached by the viewport bottom. Jumping to a section can cross multiple thresholds. Depth does not prove reading time.
+
+Use broad campaign links such as `/?utm_source=linkedin&utm_medium=profile&utm_campaign=portfolio`. Only these three UTM fields are retained with letters, digits, underscores or hyphens up to 60 characters. Never put personal or recipient identifiers in campaign labels. Referrers are reduced to their origin. No form values, distinct IDs or session recordings are configured.

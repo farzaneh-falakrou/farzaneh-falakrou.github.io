@@ -41,6 +41,7 @@ const imageAlt = project?.alt ?? 'Selected product designs by Farzaneh Falakrou'
     <meta name="twitter:image:alt" content={imageAlt} />
     {faces.map(({ url }) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
     <style is:inline set:html={fontCSS + faceCSS} />
+    <script src="../scripts/analytics.ts"></script>
     <slot name="head" />
   </head>
   <body>
