@@ -52,6 +52,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | global.css | Base elements, wordmark, navigation and responsive dock |
 | home.css | Homepage, ProjectCard and contact form |
 | case-study.css | Shared hero, metadata, article, contents and footer |
+| case-blocks.css | Shared cards, quotes, evidence tables and field notes |
 | case-layout.css | Shared responsive layout for all four studies |
 | phone-studies.css | Homelon and Top-notch galleries and research figures |
 | dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
@@ -64,6 +65,12 @@ A normal build uses the original design. Select a preset for one process with `P
 - A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
 - Pair `--accent` with `--on-accent` for controls. Set `--footer-bg`, `--footer-text` and `--footer-accent` together. Review shadows, rules, portraits and corners at both widths.
 - Run `npm run test:themes` after installing the default screenshot baselines. It tests both presets at 14 widths including the 640/641 and 700/701 boundaries, checks interaction and contrast, compares default screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
+
+### Case study content blocks
+
+Use `ResearchCard` with a title and optional marker inside `.b-gaps`. Use `StoryCard` with a number for a user story or a name, description and portrait for a persona. Keep the text in the slot. Use `.b-quote` on a blockquote and `.b-quotes` to group short responses. The `.b-table` format expects two columns with short results.
+
+Change panel padding, grid gaps, quote insets, type sizes and result weight in `semantic.css`. Check the live examples in the guide at all three widths. Both themes use the same markup and stylesheet.
 
 ### Case study media
 

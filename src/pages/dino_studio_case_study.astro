@@ -1,4 +1,5 @@
 ---
+import ResearchCard from '../components/ResearchCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
@@ -233,16 +234,12 @@ import '../styles/dino.css';
         <div class="b-section-mark" id="db-gaps"><span class="num">09</span><span class="label">Gaps and limitations</span></div>
 
         <div class="b-gaps">
-          <div class="b-gap-card">
-            <div class="num">Gap 01</div>
-            <h4>Saved dinosaurs stay on one device.</h4>
-            <p>Bookmarks are stored in the browser itself, with no accounts behind them, so a list built on a laptop isn't there on a phone and disappears if someone clears their data. The bookmark answered a real usability finding, but "saved" currently means "remembered by this browser." Carrying the list in a shareable link would fix most of that without a backend.</p>
-          </div>
-          <div class="b-gap-card">
-            <div class="num">Gap 02</div>
-            <h4>The best interactions are undiscoverable.</h4>
-            <p>Dragging across the timeline or the size chart to filter by era or length is one of the most powerful moves in the product, and it rests on a line of small helper text with no onboarding and no first-run cue behind it. A visitor can use the whole page and leave without ever finding it.</p>
-          </div>
+          <ResearchCard title="Saved dinosaurs stay on one device." marker="Gap 01">
+            Bookmarks are stored in the browser itself, with no accounts behind them, so a list built on a laptop isn't there on a phone and disappears if someone clears their data. The bookmark answered a real usability finding, but "saved" currently means "remembered by this browser." Carrying the list in a shareable link would fix most of that without a backend.
+          </ResearchCard>
+          <ResearchCard title="The best interactions are undiscoverable." marker="Gap 02">
+            Dragging across the timeline or the size chart to filter by era or length is one of the most powerful moves in the product, and it rests on a line of small helper text with no onboarding and no first-run cue behind it. A visitor can use the whole page and leave without ever finding it.
+          </ResearchCard>
         </div>
       </section>
 

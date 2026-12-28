@@ -10,12 +10,14 @@ const family = role => resolveToken('--font-' + role).split(',')[0].replaceAll("
 const home = load(read('dist/index.html'));
 const study = load(read('dist/splitsmart-case-study/index.html'));
 assert.equal(home('html').attr('data-theme'), theme, 'Rebuild with the selected theme before generating the guide');
-const sample = ($, selector) => {
+const sample = ($, selector, base = '/') => {
   const block = $(selector).first().clone();
   assert(block.length, 'Missing guide example ' + selector);
   block.find('img').each((_, el) => {
-    const data = readFileSync('dist' + $(el).attr('src')).toString('base64');
-    $(el).attr('src', 'data:image/png;base64,' + data);
+    const path = new URL($(el).attr('src'), 'https://portfolio.local' + base).pathname;
+    const mime = /\.jpe?g$/i.test(path) ? 'image/jpeg' : 'image/png';
+    const data = readFileSync('dist' + path).toString('base64');
+    $(el).attr('src', 'data:' + mime + ';base64,' + data);
   });
   return $.html(block);
 };
@@ -35,6 +37,15 @@ const preview = frame(home, 'Homepage project card', sample(home,'.work-card'));
 const article = frame(study, 'Case study opening and article', `<div id="vb">
   ${sample(study,'.b-hero')}${sample(study,'.b-meta')}
   <article class="b-article">${sample(study,'.b-article section')}</article></div>`);
+const beauty = load(read('dist/top_notch_case_study/index.html'));
+const property = load(read('dist/homelon_case_study/index.html'));
+const evidence = frame(study, 'Field note, results and participant quotes', `<div id="vb"><article class="b-article">
+  ${sample(study,'.b-aside')}${sample(study,'.b-table')}${sample(study,'.b-quotes')}
+</article></div>`);
+const cards = frame(beauty, 'Research, stories and personas', `<div id="hb"><article class="b-article">
+  ${sample(beauty,'.b-gaps')}${sample(beauty,'.b-quote')}${sample(property,'.b-stories')}
+  ${sample(beauty,'.b-stories','/top_notch_case_study/')}
+</article></div>`);
 const footer = frame(study, 'Next project and links', sample(study,'.case-footer'));
 const dock = frame(home, 'Navigation', '<div style="height:140px">' + sample(home,'.brand') + sample(home,'.dock') + '</div>');
 const list = (test, render) => [...tokens].filter(([key,v]) => test(key,v)).map(([key,v]) => render(key,v)).join('');
@@ -82,8 +93,9 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
 <section id="components"><h2>04 &nbsp; Components in context</h2>
 <p>All studies place contents above the article at 1100px and hide them at 700px. The homepage introduction, project cards and About section stack at 900px.</p>
+<p>Research cards, stories and notes share ${resolveToken('--panel-padding')} padding, reduced to ${resolveToken('--panel-padding-small')} at 700px and below. Keep result values short. Use a portrait and name for personas and a number for stories. Grouped quotes use ${resolveToken('--type-quote-group')} type.</p>
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
-<div id="samples">${dock}${preview}${article}${footer}</div></section>
+<div id="samples">${dock}${preview}${article}${evidence}${cards}${footer}</div></section>
 <section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
 <p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. Check the dialog with Tab and Escape from each contact link.</p></section>
 <section id="tokens"><h2>06 &nbsp; Token inventory</h2><input aria-label="Filter tokens" placeholder="Find a name or value"><div class="list">${inventory}</div></section>

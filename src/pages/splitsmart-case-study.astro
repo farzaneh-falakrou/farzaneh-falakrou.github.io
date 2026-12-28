@@ -1,4 +1,5 @@
 ---
+import ResearchCard from '../components/ResearchCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
@@ -173,7 +174,7 @@ import '../styles/splitsmart.css';
 
         <table class="b-table">
           <thead>
-            <tr><th>Metric</th><th>Result</th></tr>
+            <tr><th scope="col">Metric</th><th scope="col">Result</th></tr>
           </thead>
           <tbody>
             <tr><td>Average time to identify balance</td><td>~4 seconds</td></tr>
@@ -193,9 +194,9 @@ import '../styles/splitsmart.css';
 
         <h3>Selected reactions.</h3>
         <div class="b-quotes">
-          <p class="b-quote">"I expected to settle everyone at once, not one by one."</p>
-          <p class="b-quote">"I can immediately tell what I actually spent."</p>
-          <p class="b-quote">"Feels simpler than other expense-splitting apps."</p>
+          <blockquote class="b-quote">"I expected to settle everyone at once, not one by one."</blockquote>
+          <blockquote class="b-quote">"I can immediately tell what I actually spent."</blockquote>
+          <blockquote class="b-quote">"Feels simpler than other expense-splitting apps."</blockquote>
         </div>
       </section>
 
@@ -215,16 +216,12 @@ import '../styles/splitsmart.css';
         <div class="b-section-mark" id="vb-gaps"><span class="num">08</span><span class="label">Gaps and limitations</span></div>
 
         <div class="b-gaps b-gaps--two">
-          <div class="b-gap-card">
-            <div class="num">Gap 01</div>
-            <h4>No percentage-based or weighted splits.</h4>
-            <p>Every expense currently divides equally between members. Real groups rarely work that way: one person earns more, one person missed part of a trip, one person ordered less. Without support for custom splits by percentage, share count, or exact amount, SplitSmart forces a fairness assumption that doesn't hold in practice. This is the most functionally limiting constraint in the current design.</p>
-          </div>
-          <div class="b-gap-card">
-            <div class="num">Gap 02</div>
-            <h4>No multi-currency support.</h4>
-            <p>The app assumes a single currency throughout. For international group trips — the core use case the Paris Trip example was designed around — this is a significant constraint that would need to be addressed before the app could serve its intended audience fully.</p>
-          </div>
+          <ResearchCard title="No percentage-based or weighted splits." marker="Gap 01">
+            Every expense currently divides equally between members. Real groups rarely work that way: one person earns more, one person missed part of a trip, one person ordered less. Without support for custom splits by percentage, share count, or exact amount, SplitSmart forces a fairness assumption that doesn't hold in practice. This is the most functionally limiting constraint in the current design.
+          </ResearchCard>
+          <ResearchCard title="No multi-currency support." marker="Gap 02">
+            The app assumes a single currency throughout. For international group trips — the core use case the Paris Trip example was designed around — this is a significant constraint that would need to be addressed before the app could serve its intended audience fully.
+          </ResearchCard>
         </div>
       </section>
 

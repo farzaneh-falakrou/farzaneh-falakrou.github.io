@@ -1,4 +1,6 @@
 ---
+import ResearchCard from '../components/ResearchCard.astro';
+import StoryCard from '../components/StoryCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
@@ -75,10 +77,18 @@ import '../styles/homelon.css';
         <p>From the user stories I was given, I prioritized the ones most critical to the real estate use case, using the competitive audit to judge relevance.</p>
 
         <div class="b-stories">
-          <div class="b-story-card"><div class="b-story-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></div><div class="num">01</div><p>As a user, I want to <strong>search</strong> &amp; <strong>filter properties</strong>, so that I can find good matches based on my needs.</p></div>
-          <div class="b-story-card"><div class="b-story-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></div><div class="num">02</div><p>As a user, I want to save or <strong>mark properties</strong> I am interested in, so that I can easily revisit them.</p></div>
-          <div class="b-story-card"><div class="b-story-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></div><div class="num">03</div><p>As a user, I want to <strong>compare properties</strong> side by side, so that I can refine my options.</p></div>
-          <div class="b-story-card"><div class="b-story-avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4 20c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></div><div class="num">04</div><p>As a user, I want to <strong>contact</strong> the right people, so that I can schedule a viewing.</p></div>
+          <StoryCard number="01">
+            As a user, I want to <strong>search</strong> &amp; <strong>filter properties</strong>, so that I can find good matches based on my needs.
+          </StoryCard>
+          <StoryCard number="02">
+            As a user, I want to save or <strong>mark properties</strong> I am interested in, so that I can easily revisit them.
+          </StoryCard>
+          <StoryCard number="03">
+            As a user, I want to <strong>compare properties</strong> side by side, so that I can refine my options.
+          </StoryCard>
+          <StoryCard number="04">
+            As a user, I want to <strong>contact</strong> the right people, so that I can schedule a viewing.
+          </StoryCard>
         </div>
       </section>
 
@@ -266,14 +276,12 @@ import '../styles/homelon.css';
         <div class="b-section-mark" id="hb-gaps"><span class="num">08</span><span class="label">Retrospective</span></div>
 
         <div class="b-gaps">
-          <div class="b-gap-card">
-            <h4>Challenges</h4>
-            <p>The project's duration was short, requiring me to focus primarily on the UI aspect of the app. Despite being given the user research, I conducted additional research into competitor apps and user flow — vital for a thorough understanding of requirements and for refining the UI to meet the project's needs.</p>
-          </div>
-          <div class="b-gap-card">
-            <h4>Future Steps</h4>
-            <p>I'd add an affordability estimate to the comparison table, showing estimated monthly cost alongside size, schools, and traffic. Default mortgage rates give an initial figure, and buyers can adjust the rate and term to match their own situation — keeping financial information next to lifestyle factors, no separate calculator needed.</p>
-          </div>
+          <ResearchCard title="Challenges">
+            The project's duration was short, requiring me to focus primarily on the UI aspect of the app. Despite being given the user research, I conducted additional research into competitor apps and user flow — vital for a thorough understanding of requirements and for refining the UI to meet the project's needs.
+          </ResearchCard>
+          <ResearchCard title="Future Steps">
+            I'd add an affordability estimate to the comparison table, showing estimated monthly cost alongside size, schools, and traffic. Default mortgage rates give an initial figure, and buyers can adjust the rate and term to match their own situation — keeping financial information next to lifestyle factors, no separate calculator needed.
+          </ResearchCard>
         </div>
       </section>
 

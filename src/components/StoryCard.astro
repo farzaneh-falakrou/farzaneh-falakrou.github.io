@@ -1,0 +1,18 @@
+---
+type Props =
+  | { number: string }
+  | { name: string; description: string; portrait: string };
+
+const card = Astro.props;
+---
+<div class="b-story-card">
+  {'number' in card ? (
+    <div class="num">{card.number}</div>
+  ) : (
+    <div class="b-persona">
+      <img src={card.portrait} width="44" height="44" alt="" />
+      <div class="b-persona-name"><strong>{card.name}</strong> {card.description}</div>
+    </div>
+  )}
+  <p><slot /></p>
+</div>

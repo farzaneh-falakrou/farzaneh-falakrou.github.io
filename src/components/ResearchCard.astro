@@ -1,0 +1,12 @@
+---
+interface Props {
+  title: string;
+  marker?: string;
+}
+const { title, marker } = Astro.props;
+---
+<div class="b-gap-card">
+  {marker && <div class="num">{marker}</div>}
+  <h4>{title}</h4>
+  <p><slot /></p>
+</div>

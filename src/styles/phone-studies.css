@@ -61,25 +61,6 @@
 #hb .b-figure-carousel::-webkit-scrollbar-thumb { background: var(--line); border-radius: var(--radius-3); }
 #hb .b-logo-spec { display: flex; align-items: center; gap: var(--space-40); }
 #hb .b-logo-spec img { height: 92px; width: auto; }
-#hb .b-stories { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-56) var(--space-24); margin: var(--space-56) 0 var(--space-56); }
-#hb .b-story-card {
-  position: relative;
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-story);
-  padding: 30px var(--space-24) var(--space-22); box-shadow: var(--shadow-story);
-}
-#hb .b-story-avatar {
-  position: absolute; top: 0; right: 24px; transform: translateY(-50%);
-  width: 44px; height: 44px; border-radius: 50%;
-  background: var(--accent-soft); border: 3px solid var(--surface);
-  box-shadow: 0 4px 10px rgba(26,22,18,0.1);
-  display: grid; place-items: center;
-}
-#hb .b-story-avatar svg { width: 22px; height: 22px; fill: none; stroke: var(--accent-text); stroke-width: 1.6; stroke-linecap: round; }
-#hb .b-story-card .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-20)); margin-bottom: var(--space-8); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
-#hb .b-story-card p { font-size: var(--text-15); line-height: 1.55; color: var(--ink-2); }
-#hb .b-story-card p strong { color: var(--ink); font-weight: 600; }
-#hb .b-story-card:last-child:nth-child(odd) { grid-column: 1 / -1; max-width: calc(50% - 12px); justify-self: center; }
-#hb .b-gap-card h4 { letter-spacing: var(--tracking-heading, normal); font-family: var(--font-emphasis); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--text-22); font-weight: var(--weight-heading); line-height: var(--leading-heading, 1.15); }
 @media (max-width: 1100px) {
   #hb .b-figure-grid { width: 100%; margin-left: 0; margin-right: 0; }
 }
@@ -98,8 +79,6 @@
   #hb .phone-mock--grid .device { transform: scale(0.3037); }
   #hb .b-logo-spec { flex-wrap: wrap; gap: var(--space-24); }
   #hb .b-logo-spec img { height: 76px; }
-  #hb .b-stories { grid-template-columns: 1fr; gap: var(--space-40); margin: var(--space-40) 0; }
-  #hb .b-story-card:last-child:nth-child(odd) { max-width: 100%; }
 }
 
 @media (max-width: 420px) {

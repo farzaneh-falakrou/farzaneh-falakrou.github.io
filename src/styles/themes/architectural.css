@@ -55,13 +55,11 @@
 
   --radius-control: 0;
   --radius-panel: 0;
-  --radius-story: 0;
   --radius-card: 0;
   --radius-preview: 0;
   --radius-media: 0;
   --radius-dialog: 0;
   --shadow-dock: none;
-  --shadow-story: none;
   --shadow-card-hover: none;
   --portrait-filter: grayscale(1);
   --rule-meta: var(--ink);

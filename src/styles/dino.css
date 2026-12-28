@@ -116,7 +116,6 @@
 #db .b-reqs li::before { content: '—'; position: absolute; left: 0; color: var(--accent-text); }
 
 /* Gap cards — two-column */
-#db .b-gap-card h4 { letter-spacing: var(--tracking-heading, normal); font-family: var(--font-heading); font-size: var(--text-22); font-weight: var(--weight-heading); line-height: var(--leading-heading, 1.15); }
 
 /* ═══════════════ Responsive ═══════════════ */
 

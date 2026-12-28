@@ -1,4 +1,6 @@
 ---
+import ResearchCard from '../components/ResearchCard.astro';
+import StoryCard from '../components/StoryCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
@@ -82,18 +84,15 @@ import '../styles/top.css';
         <div class="b-section-mark" id="hb-competition"><span class="num">04</span><span class="label">Competitive analysis</span></div>
         <p>The main competitors were Sephora and Intro: Talk with experts. Sephora is the strongest rival: it has a large chat community that gives beauty advice, free consultations with beauty coaches on its website, and a try-on feature for its own brand's products, though that is only available in Singapore.</p>
         <div class="b-gaps b-gaps--3">
-          <div class="b-gap-card">
-            <h4>Competition</h4>
-            <p>Two groups: Sephora and other makeup platforms selling online, and apps like Intro and Doctolib where people book consultations with experts.</p>
-          </div>
-          <div class="b-gap-card">
-            <h4>Risks</h4>
-            <p>Celebrities endorse Intro, and Sephora gives beauty advice for free. Virtual try-on, AI skin analysis, at-home devices and DNA-based skincare like Allél reduce the need for human experts.</p>
-          </div>
-          <div class="b-gap-card">
-            <h4>Opportunities</h4>
-            <p>Intro has beauty advisors but is expensive and Apple-only. Free advice on makeup sites covers only their own products, so it isn't seen as unbiased.</p>
-          </div>
+          <ResearchCard title="Competition">
+            Two groups: Sephora and other makeup platforms selling online, and apps like Intro and Doctolib where people book consultations with experts.
+          </ResearchCard>
+          <ResearchCard title="Risks">
+            Celebrities endorse Intro, and Sephora gives beauty advice for free. Virtual try-on, AI skin analysis, at-home devices and DNA-based skincare like Allél reduce the need for human experts.
+          </ResearchCard>
+          <ResearchCard title="Opportunities">
+            Intro has beauty advisors but is expensive and Apple-only. Free advice on makeup sites covers only their own products, so it isn't seen as unbiased.
+          </ResearchCard>
         </div>
       </section>
 
@@ -104,7 +103,7 @@ import '../styles/top.css';
           <img src="visuals/insights_01.png" alt="Key insights from the user interviews">
           <figcaption>Key insights from the interviews.</figcaption>
         </figure>
-        <p class="b-quote">“Product reviews are often based on one person's characteristics and might not match with my skin or hair color.”</p>
+        <blockquote class="b-quote">“Product reviews are often based on one person's characteristics and might not match with my skin or hair color.”</blockquote>
       </section>
 
       <section>
@@ -112,8 +111,12 @@ import '../styles/top.css';
         <h2>Two people, two <em>different</em> needs.</h2>
         <p>The interview results pointed to two distinct personas:</p>
         <div class="b-stories">
-          <div class="b-story-card"><div class="b-story-avatar b-story-avatar--photo"><img src="visuals/jessica-avatar.jpg" alt=""></div><div class="num">01</div><p class="b-persona-name"><strong>Jessica</strong> · Sustainable skincare advocate</p><p>Values dermatologist-recommended, <strong>science-based products</strong> and wants to understand the ingredients in what she uses.</p></div>
-          <div class="b-story-card"><div class="b-story-avatar b-story-avatar--photo"><img src="visuals/amalia-avatar.jpg" alt=""></div><div class="num">02</div><p class="b-persona-name"><strong>Amalia</strong> · Budget-conscious makeup seeker</p><p>Wants to experiment with new makeup styles, needs <strong>guidance on application</strong>, and wants to <strong>see products on her face</strong> before buying.</p></div>
+          <StoryCard name="Jessica" description="Sustainable skincare advocate" portrait="visuals/jessica-avatar.jpg">
+            Values dermatologist-recommended, <strong>science-based products</strong> and wants to understand the ingredients in what she uses.
+          </StoryCard>
+          <StoryCard name="Amalia" description="Budget-conscious makeup seeker" portrait="visuals/amalia-avatar.jpg">
+            Wants to experiment with new makeup styles, needs <strong>guidance on application</strong>, and wants to <strong>see products on her face</strong> before buying.
+          </StoryCard>
         </div>
         <p>For each of them I wrote a full persona: background, goals and frustrations.</p>
         <div class="sheet-slider" data-sheet-slider>
@@ -209,16 +212,12 @@ import '../styles/top.css';
         <h2>Tested <em>twice</em>, fixed what mattered.</h2>
         <p>I ran two rounds of usability tests. Both aimed to measure how easily first-time users learn the app, whether they understand its main functions, how quickly they complete the most common tasks, and how satisfied they are overall.</p>
         <div class="b-gaps">
-          <div class="b-gap-card">
-            <div class="num">01</div>
-            <h4>Mid-fidelity test</h4>
-            <p>Moderated, in person and remote. 6 participants aged 25–45, all with online booking experience, 2 who had used consultation apps.</p>
-          </div>
-          <div class="b-gap-card">
-            <div class="num">02</div>
-            <h4>High-fidelity test</h4>
-            <p>Unmoderated, remote. 5 participants aged 25–45, recruited through the CareerFoundry Slack channel.</p>
-          </div>
+          <ResearchCard title="Mid-fidelity test" marker="01">
+            Moderated, in person and remote. 6 participants aged 25–45, all with online booking experience, 2 who had used consultation apps.
+          </ResearchCard>
+          <ResearchCard title="High-fidelity test" marker="02">
+            Unmoderated, remote. 5 participants aged 25–45, recruited through the CareerFoundry Slack channel.
+          </ResearchCard>
         </div>
         <p>I turned the interview notes into affinity maps to find patterns in observations, errors, and positive and negative quotes. These fed a rainbow spreadsheet, where I rated each issue on Jakob Nielsen's severity scale. That surfaced the biggest problems and told me which fixes to prioritise.</p>
         <figure class="b-figure">
@@ -360,18 +359,15 @@ import '../styles/top.css';
         <div class="b-section-mark" id="hb-gaps"><span class="num">12</span><span class="label">Retrospective</span></div>
         <h3>Future steps</h3>
         <div class="b-gaps b-gaps--3">
-          <div class="b-gap-card">
-            <h4>Research with experts</h4>
-            <p>Interview makeup artists and dermatologists to understand their needs and pain points, the other side of the marketplace.</p>
-          </div>
-          <div class="b-gap-card">
-            <h4>In-app purchasing</h4>
-            <p>A streamlined way to buy products inside the app, to raise engagement and revenue. Validate with an A/B test against the current external-link setup.</p>
-          </div>
-          <div class="b-gap-card">
-            <h4>Save to calendar</h4>
-            <p>Let users add booked consultations to Google or Apple Calendar. Measure saved appointments and satisfaction, and collect feedback through surveys.</p>
-          </div>
+          <ResearchCard title="Research with experts">
+            Interview makeup artists and dermatologists to understand their needs and pain points, the other side of the marketplace.
+          </ResearchCard>
+          <ResearchCard title="In-app purchasing">
+            A streamlined way to buy products inside the app, to raise engagement and revenue. Validate with an A/B test against the current external-link setup.
+          </ResearchCard>
+          <ResearchCard title="Save to calendar">
+            Let users add booked consultations to Google or Apple Calendar. Measure saved appointments and satisfaction, and collect feedback through surveys.
+          </ResearchCard>
         </div>
       </section>
 
