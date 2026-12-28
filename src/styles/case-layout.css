@@ -8,7 +8,7 @@
     gap: var(--space-64);
   }
   .case-study .b-body .b-article { max-width: var(--width-feature); min-width: 0; }
-  .b-body .b-section > :where(:not(.b-feature)) { max-width: var(--width-article); }
+  .b-body .b-section > :where(:not(.b-feature, .b-section-mark)) { max-width: var(--width-article); }
   .b-body .phone-coverflow-wrap { overflow: clip; }
 }
 
@@ -112,7 +112,9 @@
   .case-study .b-meta-label { margin: 0; }
   .case-study .b-meta-value { font-size: var(--text-14); }
   .case-study .b-body { padding: var(--space-40) var(--case-gutter) var(--space-64); }
-  .case-study { --section-gap: var(--section-gap-small); }
+  .case-study { --section-gap: var(--section-gap-small); --feature-gap: var(--feature-gap-small); }
+  .case-study .b-section-mark { padding-top: var(--space-12); }
+  .case-study .b-article h3 { margin-top: var(--space-24); }
   .case-study .b-reflection p { font-size: var(--text-22); }
 }
 @media (max-width: 600px) {

@@ -56,8 +56,13 @@
   --case-cover-gap: var(--space-44);
   --case-cover-gap-small: var(--space-24);
 
-  --section-gap: var(--space-88);
-  --section-gap-small: var(--space-64);
+  --section-gap: var(--space-64);
+  --section-gap-small: var(--space-48);
+  --section-divider: 1px solid var(--rule-meta);
+  --type-section-number: var(--text-24);
+  --feature-gap: var(--space-48);
+  --feature-gap-small: var(--space-36);
+  --type-feature-caption: max(var(--type-caption), var(--text-12));
   --section-label-gap: var(--space-24);
 
   --type-article: var(--text-17);

@@ -81,7 +81,7 @@ Use `CaseStudy.astro` for every study. It supplies the `.case-study` class, shar
 - Set `metadata` to an ordered record of labels and values. Use an array for multiple lines.
 - Add a stable key and title to `sections`, for example `"hb-audit": "Competitive audit"`. Put the content in `<Fragment slot="hb-audit">…</Fragment>`. The order of the record controls the article and Contents. Preserve existing keys when renaming a title.
 - Pass the closing key as `reflection` for the conclusion treatment. Use `serifEmphasis` for the larger emphasis style used by SplitSmart and Dino.
-- Change `.b-section-mark` once for all numbered labels. Change `--section-gap`, `--section-gap-small` and `--section-label-gap` in semantic.css for vertical spacing. Keep appearance changes out of page markup.
+- Use `--section-divider` and `--type-section-number` for numbered labels. The gap after featured artwork uses `--feature-gap` or `--feature-gap-small`. Featured captions use `--type-feature-caption` and sentence case. Change `--section-gap`, `--section-gap-small` and `--section-label-gap` in semantic.css for vertical spacing. Keep appearance changes out of page markup.
 
 ### Case study openings
 
