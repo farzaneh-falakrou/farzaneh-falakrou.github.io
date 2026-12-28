@@ -91,3 +91,23 @@ test('compact cards and About adapt across tablet boundaries', async ({ page }) 
     await expect(page.locator('.about-title')).toHaveCSS('text-wrap', natural ? 'balance' : 'wrap');
   }
 });
+
+test('homepage footer keeps navigation compact and contact accessible', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  const footer = page.locator('.footer');
+  await expect(footer.locator('[data-open-modal]')).toHaveCount(1);
+  await expect(footer.locator('a[href="#contact"]')).toHaveCount(0);
+  for (const width of [320, 370, 371, 390, 590, 640, 641, 900, 901, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const layout = await footer.evaluate(el => {
+      const grid = el.querySelector('.footer-inner');
+      return {
+        columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+        overflow: [...el.querySelectorAll('.footer-inner, .footer-col, .footer-meta')]
+          .some(item => item.scrollWidth > item.clientWidth + 1),
+      };
+    });
+    expect(layout, String(width)).toEqual({ columns: width <= 370 ? 2 : width <= 900 ? 3 : 4, overflow: false });
+  }
+});

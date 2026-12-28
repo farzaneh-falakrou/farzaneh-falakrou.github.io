@@ -20,6 +20,8 @@
   --footer-text: var(--bg);
   --footer-accent: var(--accent-on-dark);
   --footer-link: rgba(235,232,226,0.7);
+  --footer-divider: color-mix(in srgb, var(--footer-text) 24%, transparent);
+  --footer-gap-compact: var(--space-24);
   --footer-button-edge: none;
 
   --weight-heading: 400;

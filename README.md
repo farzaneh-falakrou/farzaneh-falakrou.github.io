@@ -97,6 +97,8 @@ Adjust `--plan-ink`, the drawing fills, grid, `--hero-width` and `--hero-columns
 
 Cards stack below 760px. At 760–960px the alternating columns use `--card-padding-compact` and `--card-gap-compact`. Wider cards use the standard spacing. The introduction and About stack at 900px. For a typeface that needs natural wrapping on desktop, set `--about-breaks` to none and `--about-wrap` to balance in the preset.
 
+The homepage footer uses four columns above 900px. At 900px and below, the name spans the full width above three link groups. At 370px and below, Contact moves to its own row. Adjust `--footer-gap-compact` and `--footer-divider` in semantic.css. The divider follows the active footer text colour.
+
 ### Case study navigation
 
 The shared component generates `.b-toc` from the section titles. At 1100px and below, Navigation uses that same list as a native popover in the dock. The dock hides on downward scroll past 200px and reappears on upward scroll. Keep it visible during keyboard navigation and while Contents is open. If the dock moves, check `--contents-top` and `--contents-top-small` for menu and fragment clearance. Test both sides of 600px and 1100px. Browsers without popover support keep the inline section list.
