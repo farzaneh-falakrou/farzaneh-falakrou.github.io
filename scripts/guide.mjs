@@ -1,0 +1,114 @@
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { load } from 'cheerio';
+import postcss from 'postcss';
+import assert from 'node:assert/strict';
+
+const read = path => readFileSync(path, 'utf8');
+const css = read('src/styles/tokens.css');
+const tokens = new Map();
+postcss.parse(css).walkDecls(d => tokens.set(d.prop, d.value));
+const home = load(read('dist/index.html'));
+const study = load(read('dist/splitsmart-case-study/index.html'));
+const sample = ($, selector) => {
+  const block = $(selector).first().clone();
+  assert(block.length, 'Missing guide example ' + selector);
+  block.find('img').each((_, el) => {
+    const data = readFileSync('dist' + $(el).attr('src')).toString('base64');
+    $(el).attr('src', 'data:image/png;base64,' + data);
+  });
+  return $.html(block);
+};
+
+// Embed Astro's compiled styles and fragments without executing page scripts.
+function frame($, title, body) {
+  const styles = $('link[rel=stylesheet][href^="/_astro/"]').toArray()
+    .map(link => read('dist' + $(link).attr('href'))).join('\n') + $('style').text();
+  const fonts = $.html($('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'));
+  const doc = `<!doctype html><html lang="en"><head><meta charset="utf-8">${fonts}
+    <style>${styles}html,body{min-height:0}body{display:flow-root}#demo{display:flow-root}
+    .work-card{margin:18px}.b-article{margin:40px auto;padding:0 20px}</style>
+    </head><body><div id="demo">${body}</div></body></html>`;
+  return `<iframe title="${title}" sandbox="allow-same-origin" srcdoc="${doc.replaceAll('&','&amp;').replaceAll('"','&quot;')}"></iframe>`;
+}
+const preview = frame(home, 'Homepage project card', sample(home,'.work-card'));
+const article = frame(study, 'Case study opening and article', `<div id="vb">
+  ${sample(study,'.b-hero')}${sample(study,'.b-meta')}
+  <article class="b-article">${sample(study,'.b-article section')}</article></div>`);
+const footer = frame(study, 'Next project and links', sample(study,'.case-footer'));
+const dock = frame(home, 'Navigation', '<div style="height:140px">' + sample(home,'.brand') + sample(home,'.dock') + '</div>');
+const list = (test, render) => [...tokens].filter(([key,v]) => test(key,v)).map(([key,v]) => render(key,v)).join('');
+const swatches = list((k,v) => v.startsWith('#'), (k,v) =>
+  `<div><div class="color" style="background:var(${k})"></div><code>${k}</code><br>${v}</div>`);
+const spacing = list(k => k.startsWith('--space-'), (k,v) =>
+  `<div><code>${k}</code><div class="measure" style="width:var(${k})"></div></div>`);
+const corners = list(k => k.startsWith('--radius-'), (k,v) =>
+  `<div><div class="corner" style="border-radius:var(${k})"></div><code>${k}</code></div>`);
+const inventory = list(() => true, (k,v) => `<div><code>${k}</code><span>${v}</span></div>`);
+function luminance(key) {
+  let hex = tokens.get('--' + key).slice(1);
+  if (hex.length === 3) hex = hex.replace(/./g,'$&$&');
+  return hex.match(/../g).reduce((sum, pair, i) => {
+    const x = parseInt(pair,16)/255;
+    return sum + [0.2126,0.7152,0.0722][i] * (x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4);
+  },0);
+}
+const contrast = [['ink','bg'],['accent','bg'],['accent','surface'],['muted-2','surface'],['dock-label','accent'],['ink','accent']].map(([a,b]) => {
+  const [low,high] = [luminance(a),luminance(b)].sort((x,y)=>x-y);
+  const ratio = (high+.05)/(low+.05);
+  return `<div><code>${a} on ${b}</code><span>${ratio.toFixed(2)}:1 · ${ratio>=4.5?'Normal text':ratio>=3?'Large text only':'Below 3:1'}</span></div>`;
+}).join('');
+const page = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Farzaneh Falakrou · Design system</title>
+${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
+<style>${css}${read('scripts/guide.css')}</style>
+<header><b>farzaneh<i>.</i></b><small>Design system &nbsp; / &nbsp; Local reference</small></header>
+<h1>Portfolio <em>foundations</em></h1>
+<p>Current styles from the homepage and four published studies. The components below come from the built site. Links are disabled in this reference.</p>
+<nav><a href="#color">Color</a><a href="#type">Type</a><a href="#space">Spacing &amp; shape</a><a href="#components">Components</a><a href="#review">Review</a><a href="#tokens">All ${tokens.size} tokens</a></nav>
+<section id="color"><h2>01 &nbsp; Color</h2><p>Warm neutrals carry the text. Orange marks emphasis and action. The four preview tints belong to specific projects.</p><div class="grid">${swatches}</div></section>
+<section id="type"><h2>02 &nbsp; Typography</h2>
+<div class="type"><code>Instrument Serif · Display</code><div class="display">Selected <em>work</em></div>
+<code>Inter · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
+<code>Poppins · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
+<section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a 24px radius and its image uses 16px. Both existing pill radii are retained.</p>
+<div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
+<section id="components"><h2>04 &nbsp; Components in context</h2>
+<p>SplitSmart stacks its article at 760px and hides the contents at 640px. Other studies use 1100px and 700px. The homepage cards stack at 900px.</p>
+<div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
+<div id="samples">${dock}${preview}${article}${footer}</div></section>
+<section id="review"><h2>05 &nbsp; For review</h2><p>Selected text contrast pairs, calculated from the palette. These are existing values. Check actual text sizes and states before changing them.</p><div class="list">${contrast}</div>
+<p>The dock and wordmark respect reduced motion. The skills marquee still scrolls. The contact dialog needs a separate keyboard focus review. The dock uses a light link color on orange because of selector specificity.</p></section>
+<section id="tokens"><h2>06 &nbsp; Token inventory</h2><input aria-label="Filter tokens" placeholder="Find a name or value"><div class="list">${inventory}</div></section>
+<script>
+for(const f of document.querySelectorAll('iframe')){
+ function size(){
+   const doc=f.contentDocument, target=doc?.getElementById('demo')
+   if(!target||target.dataset.ready)return
+   target.dataset.ready='true'
+   doc.addEventListener('click',e=>e.preventDefault())
+   const dot=doc.querySelector('.brand-dot')
+   const update=()=>{
+     f.style.height=Math.ceil(target.getBoundingClientRect().height)+'px'
+     if(dot){
+       const box=doc.querySelector('.brand-word').getBoundingClientRect()
+       const left=doc.querySelector('.brand-end').getBoundingClientRect().left-box.left+dot.offsetWidth*.55
+       dot.style.left=left+'px'
+       dot.style.top=(box.height*.74-dot.offsetWidth/2)+'px'
+       dot.style.setProperty('--dx-h',(-dot.offsetWidth*1.55-left)+'px')
+     }
+   }
+   new ResizeObserver(update).observe(target)
+   doc.fonts.ready.then(update)
+   update()
+ }
+ f.addEventListener('load',size);size()
+}
+document.querySelectorAll('button').forEach(button=>button.onclick=()=>{
+ document.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',el===button))
+ document.querySelector('#samples').style.width=button.dataset.size
+})
+document.querySelector('input').oninput=e=>document.querySelectorAll('#tokens .list div').forEach(row=>row.hidden=!row.textContent.toLowerCase().includes(e.target.value.toLowerCase()))
+</script></html>`;
+mkdirSync('.design-guide', { recursive: true });
+writeFileSync('.design-guide/index.html', page);
+console.log('Local guide generated in .design-guide/index.html');

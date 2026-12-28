@@ -1,23 +1,5 @@
-:root {
-  --bg:        #ebe8e2;
-  --bg-2:      #e3dfd6;
-  --bg-3:      #dcd6c9;
-  --ink:       #1a1a1a;
-  --ink-2:     #2a2a2a;
-  --muted:     #5a5a5a;
-  --muted-2:   #8a8a85;
-  --line:      #d5d0c5;
-  --line-2:    #c6c0b3;
-  --accent:    #ff5a36;
-  --accent-soft: #ffd8c8;
-  --surface:   #ffffff;
-  --dark:      #1a1612;
-  --dark-2:    #261f1a;
+@import './tokens.css';
 
-  --font-serif: 'Instrument Serif', serif;
-  --font-sans:  'Inter', system-ui, sans-serif;
-  --font-display: 'Poppins', system-ui, sans-serif;
-}
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; }
 body {
@@ -33,10 +15,10 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .brand {
   position: absolute; top: 40px; left: 80px; z-index: 60;
   display: inline-block;
-  font-family: var(--font-display); font-weight: 600; font-size: 28px;
+  font-family: var(--font-display); font-weight: 600; font-size: var(--text-28);
   letter-spacing: -0.02em; line-height: 1;
   color: var(--ink); text-decoration: none;
-  transition: color 0.3s;
+  transition: color var(--duration-dock);
 }
 body.dark-section .brand { color: var(--bg); }
 .brand-word { position: relative; white-space: nowrap; }
@@ -52,7 +34,7 @@ body.dark-section .brand { color: var(--bg); }
   border-radius: 50%; background: var(--accent);
   pointer-events: none;
   transform: translateX(0);
-  transition: transform 480ms cubic-bezier(0.34, 1.28, 0.64, 1);
+  transition: transform var(--duration-brand) cubic-bezier(0.34, 1.28, 0.64, 1);
 }
 .brand:hover .brand-dot { transform: translateX(var(--dx-h, 0px)); }
 
@@ -68,35 +50,35 @@ body.dark-section .brand { color: var(--bg); }
   position: fixed; top: 38px; left: 50%; transform: translateX(-50%);
   z-index: 60;
   background: rgba(26,26,26,0.92); backdrop-filter: blur(10px);
-  padding: 6px;
-  border-radius: 100px;
+  padding: var(--space-6);
+  border-radius: var(--radius-100);
   display: flex; gap: 2px;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
-  transition: transform 0.3s ease;
+  box-shadow: var(--shadow-dock);
+  transition: transform var(--duration-dock) ease;
 }
 .dock.hidden { transform: translate(-50%, -120px); }
 .dock a {
-  padding: 10px 22px; font-size: 13px; color: #e8e5df;
-  border-radius: 100px; transition: all 0.15s;
-  display: flex; align-items: center; gap: 8px;
+  padding: var(--space-10) var(--space-22); font-size: var(--text-13); color: var(--dock-label);
+  border-radius: var(--radius-100); transition: all var(--duration-fast);
+  display: flex; align-items: center; gap: var(--space-8);
   cursor: pointer;
 }
-.dock a:hover { background: #2a2a2a; color: var(--accent); }
+.dock a:hover { background: var(--ink-2); color: var(--accent); }
 .dock a.active { background: var(--accent); color: var(--ink); }
-.dock-sep { width: 1px; background: #3a3a3a; margin: 6px 4px; }
+.dock-sep { width: 1px; background: var(--dock-divider); margin: var(--space-6) var(--space-4); }
 .dock-cta { background: var(--accent); color: var(--ink); font-weight: 500; }
-.dock-cta:hover { background: #ffaa8a; color: var(--ink); }
+.dock-cta:hover { background: var(--dock-hover); color: var(--ink); }
 
 @media (max-width: 960px) {
-  .dock a { padding: 8px 14px; font-size: 12px; }
+  .dock a { padding: var(--space-8) var(--space-14); font-size: var(--text-12); }
   .dock-cta { white-space: nowrap; }
-  .brand { font-size: 23px; left: 24px; }
+  .brand { font-size: var(--text-23); left: 24px; }
 }
 @media (max-width: 600px) {
-  .dock { top: 76px; padding: 4px; gap: 0; max-width: calc(100vw - 24px); }
-  .dock a { padding: 8px 10px; font-size: 11px; white-space: nowrap; }
+  .dock { top: 76px; padding: var(--space-4); gap: 0; max-width: calc(100vw - 24px); }
+  .dock a { padding: var(--space-8) var(--space-10); font-size: var(--text-11); white-space: nowrap; }
   .dock-cta .dock-cta-label { display: none; }
-  .brand { top: 20px; left: 20px; font-size: 20px; }
+  .brand { top: 20px; left: 20px; font-size: var(--text-20); }
 }
 @media (max-width: 380px) {
   .dock a[data-anchor="about"] { display: none; }

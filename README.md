@@ -25,7 +25,7 @@ Open the local address printed by Astro. Use the directory paths during developm
 | `src/pages/*study.astro` | Individual case studies and page-specific behavior |
 | `src/components/` | Navigation, project cards, case footers and zoom viewer |
 | `src/layouts/Layout.astro` | Document head, fonts and global styles |
-| `src/styles/global.css` | Shared tokens, base rules and navigation |
+| `src/styles/global.css` | Base rules and navigation |
 | `src/styles/` | Individual page styles |
 | `public/` | Files copied directly into the published site, including interactive demos, media and Dino wireframes |
 | `scripts/check-site.mjs` | Published URL inventory and static checks |
@@ -39,3 +39,23 @@ To add a project, create its page, add a ProjectCard on the homepage and add its
 The workflow checks pull requests and publishes only successful pushes to `go-live`. Feature branch pushes do not publish. Before the first Astro release, reconcile the branch with the latest `go-live` changes and switch the repository's Pages source to GitHub Actions. Ensure the github-pages environment allows the go-live branch. The repository root no longer contains a built homepage.
 
 Review the contact form, media, interactive demos and external prototype links before a release. The static checks do not submit forms or test external services.
+
+## Design system
+
+Run `npm run guide` and open `.design-guide/index.html`. This local HTML reference includes the built components, searchable CSS values, responsive previews and contrast notes. Google Fonts need a connection. The generated guide is ignored by Git and sits outside the Pages artifact. Regenerate it after changes. Never put it in public or dist.
+
+| File in src/styles | Responsibility |
+| --- | --- |
+| tokens.css | Color, project tints, font families, type sizes, spacing, widths, corners, elevation and durations |
+| global.css | Base elements, wordmark, navigation and responsive dock |
+| home.css | Homepage, ProjectCard and contact form |
+| case-study.css | Shared hero, metadata, article, contents and footer |
+| case-layout.css | Responsive case layout for Dino Studio, Homelon and Top-notch |
+| phone-studies.css | Homelon and Top-notch galleries, zoom and research figures |
+| dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart's separate responsive layout |
+
+Use the tokens by role. For example, the 24px card radius, 24px text size and 24px gap use distinct tokens. New CSS should reuse an existing value in its category. Keep project identity colors confined to project previews. Reuse the current arrows, numbering and image treatments in the Astro components.
+
+The CSS inventory records existing decisions. It does not imply that every use passes accessibility checks. Keep contrast, keyboard focus, motion, small image legibility and alternative text on the manual review list. Check the dock and project cards by keyboard. Check navigation with reduced motion and case studies with long titles at both sides of their responsive breakpoints.
+
+Run `npm run check:design` for token references, raw hex colors, pixel font sizes and radii, repeated spacing values and selected duplicate selectors. These checks cover src/styles. They do not lint inline markup, verify cascade order or compare screenshots. Run `npm test` before publishing. The full command also rebuilds the guide.
