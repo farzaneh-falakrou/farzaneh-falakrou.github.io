@@ -4,6 +4,7 @@ export const projects = [
   {
     slug: "splitsmart-case-study",
     name: "*SplitSmart*",
+    plan: { order: 2, asset: "SplitSmart", layers: ["Dashboard", "Budget", "Ledger"] },
     year: "2026 redesign",
     tags: ["Website", "UX Research", "Fintech"],
     stats: "2 months",
@@ -17,6 +18,7 @@ export const projects = [
   {
     slug: "dino_studio_case_study",
     name: "*Dino* Studio",
+    plan: { order: 3, asset: "DinoStudio", layers: ["Taxonomy", "Timeline", "Fossils"] },
     year: "2026 redesign",
     tags: ["Web App", "Information Design", "EdTech"],
     stats: "6 weeks",
@@ -30,6 +32,7 @@ export const projects = [
   {
     slug: "homelon_case_study",
     name: "*Homelon*",
+    plan: { order: 1, asset: "Homelon", layers: ["Map", "Listings", "Compare"] },
     year: "2023",
     tags: ["Web App", "UI Design", "PropTech"],
     stats: "2 months",
@@ -43,6 +46,7 @@ export const projects = [
   {
     slug: "top_notch_case_study",
     name: "*Top-notch* Beauty",
+    plan: { order: 4, asset: "TopNotch", layers: ["Mesh", "Booking", "Experts"] },
     year: "2023",
     tags: ["Mobile App", "UX Research", "Beauty & Wellness"],
     stats: "6 months",

@@ -91,6 +91,10 @@ Edit `--type-case` and `--type-case-small` in tokens.css or the preset. The shar
 
 ### Homepage layout
 
+`ProjectPlans.astro` renders the CAD hero from each published project's `plan` in `src/projects.mjs`. Set `order` independently of the Work list. The three `layers` label the plates from top to bottom. Keep the SVG in `src/assets/plans` with three `.plan-plate` groups in **bottom-to-top paint order**, each containing its own callout and one `.plan-detail` for the changing artwork. Keep the nearest dashed guide after the plates so it stays visible. Use `currentColor`, `--bg`, `--plan-fill`, `--plan-mid` and `--plan-wash` in the SVG. The guide shows the static first drawing.
+
+Adjust `--plan-ink`, the drawing fills, grid, `--hero-width` and `--hero-columns` in semantic.css. The hero stacks below 760px. Use `--duration-plan` for the full fold and `--duration-plan-cycle` for the interval between starts in tokens.css. Keep the interval longer than the fold. Hover temporarily pauses rotation. Keyboard focus on the drawing or project link and manual navigation stop it until play is pressed. Reduced motion keeps the arrows and skips autoplay and transitions.
+
 Cards stack below 760px. At 760–960px the alternating columns use `--card-padding-compact` and `--card-gap-compact`. Wider cards use the standard spacing. The introduction and About stack at 900px. For a typeface that needs natural wrapping on desktop, set `--about-breaks` to none and `--about-wrap` to balance in the preset.
 
 ### Case study navigation

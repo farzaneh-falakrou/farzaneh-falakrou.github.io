@@ -4,6 +4,13 @@
   --accent-indicator: var(--accent-display);
 
   --on-accent: var(--ink);
+  --plan-ink: var(--accent-text);
+  --plan-fill: var(--accent-soft);
+  --plan-mid: color-mix(in srgb, var(--plan-ink) 47%, var(--bg));
+  --plan-wash: color-mix(in srgb, var(--plan-fill) 40%, var(--bg));
+  --plan-grid: color-mix(in srgb, var(--plan-ink) 5%, transparent);
+  --hero-width: 1850px;
+  --hero-columns: minmax(0, 1.13fr) minmax(0, 1fr);
   --home-section-inset: 60px;
   --diagram-height: min(560px, 70svh);
   --contents-top: var(--space-100);

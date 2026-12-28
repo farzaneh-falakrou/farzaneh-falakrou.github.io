@@ -1,9 +1,15 @@
+@import './project-plans.css';
+
 html, body { overflow-x: hidden; }
 body { text-rendering: auto; }
 /* ═══════════════════════════════════════════════════════════
    HERO
    ─────────────────────────────────────────────────────────── */
-.hero { padding: var(--space-140) var(--home-gutter) 60px; scroll-margin-top: 0; }
+.hero {
+  padding: var(--space-140) var(--home-gutter) var(--home-section-inset); scroll-margin-top: 0;
+  display: grid; grid-template-columns: var(--hero-columns); align-items: center;
+  column-gap: 3vw; max-width: var(--hero-width); margin-inline: auto;
+}
 .hero-eyebrow {
   display: flex; align-items: center; gap: var(--space-12);
   font-size: var(--text-13); color: var(--muted); margin-bottom: var(--space-32);
@@ -29,8 +35,8 @@ body { text-rendering: auto; }
 }
 .hero-sub {
   display: grid; grid-template-columns: 1fr 1fr; gap: var(--column-gap);
-  max-width: 1100px; margin-top: 96px;
-  padding-top: 60px; border-top: 1px solid var(--line);
+  grid-column: 1 / -1; margin-top: clamp(var(--space-36), 4vw, var(--space-72));
+  padding-top: var(--space-32); border-top: 1px solid var(--line);
 }
 .hero-sub-text { font-size: var(--text-19); line-height: 1.55; color: var(--ink-2); }
 .hero-sub-text em { font: inherit; font-weight: 500; }
@@ -392,15 +398,17 @@ html:has(#contactModal[open]) { overflow: hidden; }
 @media (max-width: 900px) {
   .work-card:hover { transform: none; }
   .hero-sub, .about-grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
-  .hero-sub { margin-top: var(--space-48); padding-top: var(--space-32); }
+  .hero-sub { margin-top: var(--space-32); padding-top: var(--space-32); }
   .hero-sub-text, .about-text { font-size: var(--text-17); max-width: var(--width-article); }
   .about-title { margin-bottom: var(--space-28); }
   .about-side { padding-top: 0; }
   .about-portrait { max-width: 240px; margin-bottom: var(--space-28); }
 }
-@media (max-width: 640px) {
-  .hero { padding: var(--space-140) var(--home-gutter) var(--space-40); }
+@media (width < 760px) {
+  .hero { display: block; padding-bottom: var(--space-40); }
   .hero h1 { font-size: var(--type-hero-small); line-height: var(--leading-heading, 1.05); }
+}
+@media (max-width: 640px) {
   .work-stats { display: none; }
   .about-title { font-size: var(--type-about-small); }
   .about { padding: 60px var(--home-gutter); }
