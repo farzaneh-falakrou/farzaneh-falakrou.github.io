@@ -75,7 +75,7 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 
 ### Theme presets
 
-A normal build uses the original design. Select a preset for one process with `PORTFOLIO_THEME=architectural npm run dev` or `PORTFOLIO_THEME=architectural npm run guide`. Restart the dev server to switch. Run `npm run guide` to rebuild the original site and local documentation. Each page preloads only the active preset’s WOFF2 files.
+GitHub Actions builds and publishes the architectural preset using `PORTFOLIO_THEME` in `.github/workflows/portfolio.yml`. Local builds without that variable use the original design. Select a preset for one process with `PORTFOLIO_THEME=architectural npm run dev` or `PORTFOLIO_THEME=architectural npm run guide`. Restart the dev server to switch. Run `npm run guide` to rebuild the original site and local documentation. Each page preloads only the active preset’s WOFF2 files.
 
 - `theme.mjs` selects the preset. `fonts.mjs` maps its font roles. The base settings live in `tokens.css` and `semantic.css`. The architectural palette and type settings live in `themes/architectural.css`.
 - A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
