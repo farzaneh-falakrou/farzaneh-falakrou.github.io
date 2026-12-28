@@ -1,3 +1,4 @@
+import { theme } from '../../src/styles/theme.mjs';
 import { slugs } from '../../src/projects.mjs';
 import { test, expect } from '@playwright/test';
 
@@ -24,12 +25,15 @@ test('each contact link opens a keyboard-accessible dialog', async ({ page }) =>
 
 test('stacked cards align and the homepage keeps its reading width', async ({ page }) => {
   await page.goto('/');
-  for (const width of [320, 390, 640, 641, 768, 900]) {
+  for (const width of [320, 390, 640, 641, 759, 760, 768, 820, 900]) {
     await page.setViewportSize({ width, height: 800 });
     await expect(page.locator('#dock a[href="#about"]')).toBeVisible();
     const columns = await page.locator('.work-card').evaluateAll(cards => cards.map(card =>
       ['.work-name', '.work-preview'].map(sel => card.querySelector(sel).getBoundingClientRect().left)));
-    for (const [title, image] of columns) expect(title).toBeCloseTo(image, 0);
+    for (const [index, [title, image]] of columns.entries()) {
+      if (width < 760) expect(title).toBeCloseTo(image, 0);
+      else expect(title > image).toBe(index % 2 === 0);
+    }
     for (const selector of ['.about-text', '.hero-sub-text']) {
       expect((await page.locator(selector).boundingBox()).width).toBeGreaterThan(width * .78);
     }
@@ -62,4 +66,28 @@ test('SplitSmart flow diagrams fit and can be selected by keyboard', async ({ pa
   const next = page.locator('.b-flow-dots button').last();
   await next.press('Enter');
   await expect(next).toHaveAttribute('aria-current', 'true');
+});
+
+test('compact cards and About adapt across tablet boundaries', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [760, 768, 820, 900, 901, 960, 961]) {
+    await page.setViewportSize({ width, height: 900 });
+    const cards = await page.locator('.work-card').evaluateAll(nodes => nodes.map(card => ({
+      padding: getComputedStyle(card).paddingLeft,
+      height: card.offsetHeight,
+      fits: [...card.querySelectorAll('.work-footer, .work-tags')].every(el => el.scrollWidth <= el.clientWidth),
+    })));
+    for (const card of cards) {
+      expect(card.fits).toBe(true);
+      expect(card.padding).toBe(width <= 960 ? '16px' : '24px');
+    }
+    if (width <= 960) expect(cards[0].height + cards[1].height, String(width)).toBeLessThan(884);
+  }
+  for (const width of [1100, 1101, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const natural = width <= 1100 || theme === 'architectural';
+    await expect(page.locator('.about-title br').first()).toHaveCSS('display', natural ? 'none' : 'inline');
+    await expect(page.locator('.about-title')).toHaveCSS('text-wrap', natural ? 'balance' : 'wrap');
+  }
 });

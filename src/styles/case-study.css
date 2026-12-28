@@ -64,7 +64,8 @@
 .case-study .b-toc-list a:hover { color: var(--ink); }
 .case-study .b-toc-list .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-14)); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
 .case-study .b-section-mark, .case-study .b-reflection { scroll-margin-top: var(--space-80); }
-.case-study .b-article { font-size: var(--type-article); line-height: var(--leading-article); color: var(--ink-2); max-width: var(--width-article); }
+/* Keep the article in the last track while Contents switches between dock and sidebar. */
+.case-study .b-article { grid-column: -2 / -1; font-size: var(--type-article); line-height: var(--leading-article); color: var(--ink-2); max-width: var(--width-article); }
 .case-study .b-section-mark { display: flex; align-items: baseline; gap: var(--space-16); margin-bottom: var(--section-label-gap); }
 .case-study .b-section-mark .num { font-family: var(--font-marker); font-style: var(--style-emphasis); color: var(--accent-text); font-size: var(--type-marker, var(--text-18)); text-transform: var(--case-marker); letter-spacing: var(--tracking-label, normal); }
 .case-study .b-section-mark .label { font-family: var(--font-label); font-size: var(--type-label); font-weight: 500; text-transform: uppercase; letter-spacing: var(--tracking-label, 0.08em); color: var(--muted); border-top: 1px solid var(--ink); padding-top: var(--space-6); }

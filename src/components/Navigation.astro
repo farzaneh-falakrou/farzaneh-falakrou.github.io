@@ -32,18 +32,18 @@ const base = home ? '' : '/';
   const trigger = dock.querySelector<HTMLButtonElement>('.dock-contents');
   const contents = document.querySelector<HTMLElement>('.b-toc');
   if (trigger && contents && 'showPopover' in HTMLElement.prototype) {
-    const mobile = matchMedia('(max-width: 700px)');
+    const compact = matchMedia('(max-width: 1100px)');
     const links = Array.from(contents.querySelectorAll<HTMLAnchorElement>('a[href^="#"]'));
     contents.setAttribute('aria-label', 'Case study contents');
     trigger.popoverTargetElement = contents;
 
     const syncLayout = () => {
       if (contents.matches(':popover-open')) contents.hidePopover();
-      contents.popover = mobile.matches ? 'auto' : null;
-      trigger.hidden = !mobile.matches;
+      contents.popover = compact.matches ? 'auto' : null;
+      trigger.hidden = !compact.matches;
     };
     syncLayout();
-    mobile.addEventListener('change', syncLayout);
+    compact.addEventListener('change', syncLayout);
 
     contents.addEventListener('toggle', () => {
       if (!contents.matches(':popover-open')) return;

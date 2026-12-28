@@ -76,6 +76,10 @@
   --type-quote-group: var(--text-20);
   --result-weight: 600;
 
+  --about-breaks: inline;
+  --about-wrap: wrap;
+  --card-padding-compact: var(--space-16);
+  --card-gap-compact: var(--space-24);
   --card-padding: var(--space-24);
   --card-gap: var(--space-32);
   --gallery-target: var(--space-32);

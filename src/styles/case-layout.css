@@ -6,8 +6,23 @@
     grid-template-columns: minmax(0, var(--width-article)); justify-content: center;
     gap: var(--space-32); padding: var(--space-48) var(--case-gutter) var(--space-80);
   }
+  /* Keep the inline index available without popover support. */
   .case-study .b-toc { position: static; padding-bottom: var(--space-28); border-bottom: 1px solid var(--line); margin-bottom: var(--space-8); }
   .case-study .b-toc-list { columns: 2; column-gap: var(--space-24); }
+  .case-study .b-toc:popover-open {
+    display: block; position: fixed; inset: var(--contents-top) 0 auto; margin: 0 auto;
+    width: min(330px, 94vw); max-height: calc(100dvh - var(--contents-top) - var(--space-16));
+    overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--ink);
+    padding: var(--space-16) var(--space-20) var(--space-12); border: 1px solid var(--rule-meta);
+    border-radius: var(--radius-panel); box-shadow: var(--shadow-dialog);
+  }
+  .b-toc::backdrop { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+  .case-study .b-toc-label { border-bottom: 1px solid var(--line); padding-bottom: var(--space-12); margin: 0; }
+  .case-study .b-toc[popover] .b-toc-list { columns: 1; }
+  .case-study .b-toc-list li { padding: 0; }
+  .case-study .b-toc-list a { min-height: var(--space-44); align-items: center; font-size: var(--type-detail); color: var(--muted); }
+  .case-study .b-toc-list a:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); font-weight: 600; }
+  .case-study :is(.b-section-mark, .b-reflection) { scroll-margin-top: var(--contents-top); }
 }
 
 @media (max-width: 1000px) {
@@ -25,21 +40,6 @@
   .case-study .b-cover { margin-top: var(--case-cover-gap-small); }
   .case-study .b-meta { grid-template-columns: repeat(2, 1fr); padding: var(--space-24) var(--case-gutter); gap: var(--space-20) var(--space-16); margin-top: var(--space-40); }
   .case-study .b-body { padding: var(--space-40) var(--case-gutter) var(--space-64); }
-  .case-study .b-toc { display: none; }
-  .case-study .b-toc:popover-open {
-    display: block; position: fixed; inset: var(--contents-top) 0 auto; margin: 0 auto;
-    width: min(330px, 94vw); max-height: calc(100dvh - var(--contents-top) - var(--space-16));
-    overflow: auto; overscroll-behavior: contain; background: var(--surface); color: var(--ink);
-    padding: var(--space-16) var(--space-20) var(--space-12); border: 1px solid var(--rule-meta);
-    border-radius: var(--radius-panel); box-shadow: var(--shadow-dialog);
-  }
-  .b-toc::backdrop { background: color-mix(in srgb, var(--ink) 12%, transparent); }
-  .case-study .b-toc-label { border-bottom: 1px solid var(--line); padding-bottom: var(--space-12); margin: 0; }
-  .case-study .b-toc-list { columns: 1; }
-  .case-study .b-toc-list li { padding: 0; }
-  .case-study .b-toc-list a { min-height: var(--space-44); align-items: center; font-size: var(--type-detail); color: var(--muted); }
-  .case-study .b-toc-list a:is(:hover, :focus-visible, [aria-current]) { color: var(--ink); font-weight: 600; }
-  .case-study :is(.b-section-mark, .b-reflection) { scroll-margin-top: var(--contents-top); }
   .case-study { --section-gap: var(--section-gap-small); }
   .case-study .b-reflection p { font-size: var(--text-22); }
 }

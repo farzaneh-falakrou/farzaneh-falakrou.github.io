@@ -66,7 +66,7 @@ A normal build uses the original design. Select a preset for one process with `P
 - `theme.mjs` selects the preset. `fonts.mjs` maps its font roles. The base settings live in `tokens.css` and `semantic.css`. The architectural palette and type settings live in `themes/architectural.css`.
 - A preset may override existing custom properties in one root rule. Keep all component selectors in shared styles. Use `--weight-heading`, `--style-emphasis`, `--tracking-heading` and `--leading-heading` for display typography. A value of `initial` on an optional custom property activates its local CSS fallback. Keep product art independent.
 - Pair `--accent` with `--on-accent` for controls. Set `--footer-bg`, `--footer-text` and `--footer-accent` together. Review shadows, rules, portraits and corners at both widths.
-- Run `npm run test:themes` after installing both screenshot baselines. It tests both presets at 14 widths including the 640/641 and 700/701 boundaries, checks interaction and contrast, compares both sets of screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
+- Run `npm run test:themes` after installing both screenshot baselines. It tests both presets at 16 widths including the 640/641, 700/701 and 1100/1101 boundaries, checks interaction and contrast, compares both sets of screenshots and finishes with the default build and guide. Review line breaks and artwork manually.
 
 ### Case study content blocks
 
@@ -89,9 +89,13 @@ Use `<CaseOpening slot="opening">` with a title slot, summary, eyebrow, cover pa
 
 Edit `--type-case` and `--type-case-small` in tokens.css or the preset. The shared title width, top padding and title, action and cover gaps live in semantic.css. Check the generated guide and both themes when changing fonts.
 
+### Homepage layout
+
+Cards stack below 760px. At 760–960px the alternating columns use `--card-padding-compact` and `--card-gap-compact`. Wider cards use the standard spacing. The introduction and About stack at 900px. For a typeface that needs natural wrapping on desktop, set `--about-breaks` to none and `--about-wrap` to balance in the preset.
+
 ### Case study navigation
 
-The shared component generates `.b-toc` from the section titles. At 700px and below, Navigation uses that same list as a native popover in the dock. The dock hides on downward scroll past 200px and reappears on upward scroll. Keep it visible during keyboard navigation and while Contents is open. If the dock moves, check `--contents-top` and `--contents-top-small` for menu and fragment clearance. Test both sides of 600px and 700px.
+The shared component generates `.b-toc` from the section titles. At 1100px and below, Navigation uses that same list as a native popover in the dock. The dock hides on downward scroll past 200px and reappears on upward scroll. Keep it visible during keyboard navigation and while Contents is open. If the dock moves, check `--contents-top` and `--contents-top-small` for menu and fragment clearance. Test both sides of 600px and 1100px. Browsers without popover support keep the inline section list.
 
 ### Case study media
 

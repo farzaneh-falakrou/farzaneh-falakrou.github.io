@@ -5,7 +5,7 @@ import { resolveToken } from '../../scripts/tokens.mjs';
 import { channels } from '../../scripts/contrast.mjs';
 
 const rgb = key => 'rgb(' + channels(resolveToken(key)).join(', ') + ')';
-const widths = [320, 360, 375, 390, 430, 640, 641, 700, 701, 768, 1024, 1280, 1440, 1920];
+const widths = [320, 360, 375, 390, 430, 640, 641, 700, 701, 768, 1024, 1100, 1101, 1280, 1440, 1920];
 
 for (const route of routes) {
   test('theme roles and responsive text ' + route, async ({ page, viewport }) => {
@@ -52,6 +52,7 @@ for (const route of routes) {
         const h = document.querySelector('h1');
         const blocks = document.querySelectorAll('h1,h2,h3,h4,p,figcaption,.b-gap-card,.b-story-card,.b-persona,.b-quote,.b-aside,.b-table,.work-name,.b-meta,.b-section-mark,.case-footer-title,.contact-title');
         return {
+          articleWidth: document.querySelector('.b-article')?.getBoundingClientRect().width,
           invalidResults: [...document.querySelectorAll('.b-table td:last-child')].filter(cell => {
             const range = document.createRange();
             range.selectNodeContents(cell);
@@ -64,6 +65,7 @@ for (const route of routes) {
         };
       });
       const label = theme + ' ' + route + ' at ' + width;
+      if (route !== '/' && width > 1100) expect(report.articleWidth, label).toBeGreaterThan(650);
       expect(report.fontErrors, label).toEqual([]);
       expect(report.invalidResults, label).toEqual([]);
       expect(report.overflow, label).toEqual([]);
