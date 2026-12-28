@@ -99,14 +99,19 @@ body { text-rendering: auto; }
   display: flex; flex-direction: column; gap: var(--space-16);
   max-width: var(--width-work); margin: 0 auto;
 }
+.work-more { overflow-anchor: none; }
 .work-more summary {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-14);
+  gap: var(--space-10);
   min-height: calc(var(--space-80) + var(--space-4));
-  font: 500 var(--text-19)/1.35 var(--font-body);
+  padding: 0 2px;
+  font: 500 var(--text-17)/1.35 var(--font-body);
+  color: var(--ink);
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   list-style: none;
   transition: color var(--duration-control);
 }
@@ -115,25 +120,37 @@ body { text-rendering: auto; }
   content: "";
   flex: 1;
   height: 1px;
-  background: var(--line-2);
+  background: var(--line);
+  transition: background var(--duration-control);
 }
+.work-more summary::before { margin-right: var(--space-10); }
+.work-more summary::after { margin-left: var(--space-10); }
 .work-more summary:is(:hover, :focus-visible) { color: var(--accent-text); }
-.work-triangle {
-  width: 0.9em;
-  height: 0.68em;
-  background: var(--accent-text);
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .work-triangle { transition: transform var(--duration-control); }
-}
-.work-more[open] .work-triangle { transform: rotate(180deg); }
-.work-more[open] .work-show, .work-more:not([open]) .work-hide { display: none; }
+.work-more summary:is(:hover, :focus-visible)::before,
+.work-more summary:is(:hover, :focus-visible)::after { background: var(--line-2); }
+.work-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+
+/* Keep the wider word's space so the rest of the label stays still. */
+.work-word { display: inline-grid; text-align: center; }
+.work-word span { grid-area: 1 / 1; }
+.work-chevron { width: 1.22em; height: 1.22em; flex: none; }
 .work-more .work-grid { margin-top: var(--space-16); }
+/* Closing cards are inert until the native disclosure can safely collapse. */
+.work-more[open]:not(:has(> [inert])) .work-word span:first-child,
+.work-more:is(:not([open]), :has(> [inert])) .work-word span:last-child { visibility: hidden; }
+.work-more[open]:not(:has(> [inert])) .work-chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .work-chevron { transition: transform var(--duration-work-chevron) cubic-bezier(.36,0,.2,1); }
+  .work-more .work-grid { transition: transform var(--duration-work-open) cubic-bezier(.32,0,.16,1); }
+  .work-more .work-grid[inert] { transform: translateY(calc(-1 * var(--space-10))); }
+  @starting-style {
+    .work-more[open] .work-grid { transform: translateY(calc(-1 * var(--space-10))); }
+  }
+}
 @media (max-width: 760px) {
   .work-more summary {
     min-height: var(--space-56);
-    gap: var(--space-10);
+    gap: var(--space-6);
     font-size: var(--text-15);
   }
 }

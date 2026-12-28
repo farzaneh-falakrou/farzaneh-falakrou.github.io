@@ -1,4 +1,7 @@
 import { scrollBehavior } from './motion';
+import { initWorkDisclosure } from './work-disclosure';
+
+document.querySelectorAll('.work-more').forEach(initWorkDisclosure);
 
 const motionToggle = document.querySelector('.motion-toggle');
 motionToggle.addEventListener('click', () => {

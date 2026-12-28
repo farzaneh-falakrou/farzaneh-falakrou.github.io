@@ -168,3 +168,36 @@ test('desktop study blocks align with dividers and mobile artwork keeps its inse
     }
   }
 });
+
+test('Work fold keeps its label steady and reverses mid-animation', async ({ page }) => {
+  test.skip(slugs.length <= featuredCount, 'No additional projects');
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const fold = page.locator('.work-more');
+  const summary = fold.locator('summary');
+  await summary.scrollIntoViewIfNeeded();
+  await page.evaluate(() => document.fonts.ready);
+  const widths = await summary.evaluate(el => {
+    const details = el.parentElement;
+    const label = el.firstElementChild;
+    const before = label.getBoundingClientRect().width;
+    el.click();
+    const animation = details.getAnimations()[0];
+    animation.pause();
+    animation.currentTime = animation.effect.getTiming().duration / 2;
+    const during = label.getBoundingClientRect().width;
+    const height = details.offsetHeight;
+    el.click();
+    return { before, during, height, reversed: details.offsetHeight, closed: el.offsetHeight };
+  });
+  expect(widths.before).toBe(widths.during);
+  expect(widths.height).toBeGreaterThan(widths.closed);
+  expect(widths.reversed).toBe(widths.height);
+  await expect(fold).not.toHaveAttribute('open');
+  await summary.press('Enter');
+  await expect(summary).toHaveAccessibleName('Show fewer projects');
+  await expect(fold.locator('.work-grid')).not.toHaveAttribute('inert');
+  await expect.poll(() => fold.evaluate(el => el.getAnimations().length)).toBe(0);
+  await summary.press('Enter');
+  await expect(fold).not.toHaveAttribute('open');
+});

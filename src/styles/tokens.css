@@ -126,6 +126,9 @@
   --duration-dock: 0.3s;
   --duration-brand: 480ms;
   --duration-card: 250ms;
+  --duration-work-open: 530ms;
+  --duration-work-close: 450ms;
+  --duration-work-chevron: 370ms;
   --duration-gallery: 450ms;
   --duration-viewer-in: 170ms;
   --duration-viewer-out: 150ms;

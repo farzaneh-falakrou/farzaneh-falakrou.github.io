@@ -56,9 +56,11 @@ const skills = ['UX Research', 'Product Design', 'Design Systems', 'Interaction'
       {projects.length > featuredCount && (
         <details class="work-more">
           <summary>
-            <span class="work-show">Show more projects</span>
-            <span class="work-hide">Show fewer projects</span>
-            <span class="work-triangle" aria-hidden="true"></span>
+            <span>Show <span class="work-word"><span>more</span><span>fewer</span></span> projects</span>
+            <svg class="work-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m5 9 7 7 7-7" />
+            </svg>
           </summary>
           <div class="work-grid">
             {projects.slice(featuredCount).map((project, index) => (
