@@ -1,62 +1,104 @@
-<div class="zoomview" id="zoomview" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Zoomed image">
-  <button class="zoomview-close" type="button" data-zoom-close aria-label="Close">×</button>
-  <div class="zoomview-stage" id="zoomStage"></div>
-  <div class="zoomview-hint">Scroll or pinch to zoom · drag to move · Esc to close</div>
-</div>
+---
+import 'photoswipe/style.css';
+import '../styles/image-zoom.css';
+---
+<span class="zoom-hint" aria-hidden="true">
+  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6">
+    <path d="M4 10V4h6m0 12h6v-6M4 4l5 5m7 7-5-5" />
+  </svg>
+</span>
 
-<script is:inline src="../assets/panzoom/panzoom.min.js"></script>
-<script is:inline>
-  (function () {
-    const view = document.getElementById('zoomview');
-    const stage = document.getElementById('zoomStage');
-    if (!view || !stage || typeof Panzoom !== 'function') return;
-    let pz = null, wheelHandler = null, lastFocus = null;
-    const svgCache = {};
+<script>
+  const hint = document.querySelector<HTMLElement>('.zoom-hint')!;
+  const hide = () => hint.classList.remove('visible');
+  let busy = false;
 
-    function mount(node) {
-      stage.innerHTML = '';
-      stage.appendChild(node);
-      pz = Panzoom(node, {
-        maxScale: 12, minScale: 0.5, step: 0.3,
-        canvas: true, cursor: 'grab', animate: false
+  function show(image: HTMLImageElement) {
+    if (busy) return;
+    const rect = image.getBoundingClientRect();
+    hint.style.left = Math.min(innerWidth, rect.right) - 42 + 'px';
+    hint.style.top = Math.max(0, rect.top) + 12 + 'px';
+    hint.classList.add('visible');
+  }
+  window.addEventListener('scroll', hide, true);
+  window.addEventListener('resize', hide);
+
+  async function inspect(image: HTMLImageElement, trigger: HTMLElement, event?: MouseEvent) {
+    if (busy || !image.naturalWidth) return;
+    busy = true;
+    hide();
+    trigger.focus({ preventScroll: true });
+    const rect = image.getBoundingClientRect();
+    const x = event?.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+    const y = event?.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+    const { naturalWidth: width, naturalHeight: height, alt, currentSrc: src } = image;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    function restore() {
+      root.style.overflow = previous;
+      busy = false;
+    }
+
+    try {
+      const { default: PhotoSwipe } = await import('photoswipe');
+      const viewer = new PhotoSwipe({
+        dataSource: [{ src, width, height, alt }],
+        bgOpacity: 1, zoom: false, counter: false, wheelToZoom: true,
+        showHideAnimationType: 'fade', showAnimationDuration: 170, hideAnimationDuration: 150,
+        padding: { left: 8, right: 8, top: 52, bottom: 22 },
+        tapAction: 'zoom', doubleTapAction: false,
+        initialZoomLevel: level => level.fit,
+        secondaryZoomLevel: level => Math.max(level.fit * 2.5, Math.min(level.fit * 4, 1)),
+        maxZoomLevel: level => Math.max(4, level.fit * 6),
       });
-      wheelHandler = pz.zoomWithWheel;
-      stage.addEventListener('wheel', wheelHandler);
+      viewer.on('destroy', restore);
+      viewer.on('afterInit', () => {
+        // Tall sheets can be smaller at fit than in the article. Centre the selected detail.
+        const slide = viewer.currSlide;
+        if (!slide) return;
+        const scale = Math.min(slide.zoomLevels.max, 1.65 * rect.width / width);
+        if (scale <= slide.currZoomLevel) return;
+        slide.zoomTo(scale, { x: innerWidth / 2, y: innerHeight / 2 }, 0);
+        slide.panTo(innerWidth / 2 - x * width * scale, innerHeight / 2 + 15 - y * height * scale);
+      });
+      root.style.overflow = 'hidden';
+      viewer.init();
+    } catch (error) {
+      restore();
+      console.error('Could not load image viewer', error);
+      location.assign(src);
     }
+  }
 
-    function openImg(src, alt) {
-      lastFocus = document.activeElement;
-      view.classList.add('open'); view.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      if (/\.svg(\?|$)/i.test(src)) {
-        if (svgCache[src]) { mount(svgCache[src].cloneNode(true)); return; }
-        fetch(src).then(r => r.text()).then(txt => {
-          const doc = new DOMParser().parseFromString(txt, 'image/svg+xml');
-          const svg = doc.documentElement;
-          svg.removeAttribute('width'); svg.removeAttribute('height');
-          svgCache[src] = svg.cloneNode(true);
-          mount(svg);
-        }).catch(() => {
-          const img = new Image(); img.src = src; img.alt = alt || ''; mount(img);
-        });
-      } else {
-        const img = new Image(); img.src = src; img.alt = alt || ''; mount(img);
-      }
+  for (const image of document.querySelectorAll<HTMLImageElement>('.b-figure img, .swiper-slide img')) {
+    if (image.closest('.b-logo-spec')) continue;
+    const trigger: HTMLElement = image.closest('a') ?? image;
+    trigger.classList.add('zoom-trigger');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-label', 'Enlarge ' + image.alt);
+    if (trigger === image) {
+      trigger.tabIndex = 0;
+      trigger.setAttribute('role', 'button');
+      trigger.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          void inspect(image, trigger);
+        }
+      });
     }
-
-    function close() {
-      if (wheelHandler) { stage.removeEventListener('wheel', wheelHandler); wheelHandler = null; }
-      if (pz) { pz.destroy(); pz = null; }
-      stage.innerHTML = '';
-      view.classList.remove('open'); view.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      if (lastFocus) lastFocus.focus();
-    }
-
-    document.querySelectorAll('[data-zoom]').forEach(function (el) {
-      el.addEventListener('click', function () { openImg(el.currentSrc || el.src, el.alt); });
+    trigger.addEventListener('pointerenter', event => {
+      if (event.pointerType === 'mouse') show(image);
     });
-    view.querySelectorAll('[data-zoom-close]').forEach(function (el) { el.addEventListener('click', close); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && view.classList.contains('open')) close(); });
-  })();
+    trigger.addEventListener('pointerleave', hide);
+    trigger.addEventListener('focus', () => {
+      if (trigger.matches(':focus-visible')) show(image);
+    });
+    trigger.addEventListener('blur', hide);
+    trigger.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!image.naturalWidth) return;
+      event.preventDefault();
+      void inspect(image, trigger, event);
+    });
+  }
 </script>

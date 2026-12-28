@@ -24,6 +24,10 @@
   --column-gap: clamp(var(--space-32), 6vw, var(--space-80));
   --card-padding: var(--space-24);
   --card-gap: var(--space-32);
+  --media-space: var(--space-32);
+  --media-space-small: var(--space-24);
+  --caption-gap: var(--space-12);
+  --radius-media: var(--radius-8);
   --radius-card: var(--radius-24);
   --radius-preview: var(--radius-16);
 }

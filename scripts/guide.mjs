@@ -82,6 +82,9 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <code>${family('body')} · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
 <code>${family('wordmark')} · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
 <section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a ${resolveToken('--radius-card')} radius and its image uses ${resolveToken('--radius-preview')}. Both existing pill radii are retained.</p>
+<h3>Case study media</h3>
+<p>Use ${resolveToken('--radius-media')} corners and ${resolveToken('--media-space')} around media groups, reduced to ${resolveToken('--media-space-small')} at 600px and below. Leave ${resolveToken('--caption-gap')} above captions. Align with the image edge and centre gallery captions under controls.</p>
+<p>Select an image or press Enter to inspect it in PhotoSwipe. Drag to pan, pinch or scroll to zoom, and press Escape to return. Keep pins and gallery controls separate.</p>
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
 <section id="components"><h2>04 &nbsp; Components in context</h2>
 <p>All studies place contents above the article at 1100px and hide them at 700px. The homepage introduction, project cards and About section stack at 900px.</p>

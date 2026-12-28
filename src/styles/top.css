@@ -28,6 +28,5 @@
 }
 
 /* Persona / journey sheets: one full-width sheet per slide, same controls as the phone sliders */
-#hb .sheet-slider { margin: var(--space-36) 0 var(--space-32); }
+#hb .sheet-slider { margin: var(--media-space) 0; }
 #hb .sheet-slider .swiper { overflow: hidden; margin-bottom: var(--space-44); }
-#hb .sheet-slider .swiper-slide img { width: 100%; display: block; }

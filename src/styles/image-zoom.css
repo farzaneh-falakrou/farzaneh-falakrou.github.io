@@ -1,0 +1,20 @@
+.zoom-trigger { cursor: zoom-in; }
+.zoom-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: -2px; }
+.zoom-hint {
+  position: fixed; pointer-events: none; z-index: 120;
+  display: grid; place-items: center; width: 30px; height: 30px;
+  color: var(--ink); background: var(--surface); border-radius: 50%;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1); opacity: 0;
+}
+.zoom-hint.visible { opacity: 0.95; }
+@media (prefers-reduced-motion: no-preference) {
+  .zoom-hint { transition: opacity var(--duration-fast); }
+}
+body .pswp {
+  --pswp-bg: var(--viewer);
+  --pswp-icon-color: var(--ink);
+  --pswp-icon-color-secondary: transparent;
+  z-index: 9999;
+}
+.pswp .pswp__button--close { margin: var(--space-8); opacity: 1; }
+.pswp .pswp__button--close .pswp__icn { background: var(--viewer); border-radius: 50%; }

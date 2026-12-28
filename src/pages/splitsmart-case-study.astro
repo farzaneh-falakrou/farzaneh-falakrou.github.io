@@ -1,4 +1,5 @@
 ---
+import ImageZoom from '../components/ImageZoom.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -80,16 +81,14 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/splitsmart-home-clean.png" alt="Home screen wireframe — net position, action queue, budget per group" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply;">
+            <img src="visuals/splitsmart-home-clean.png" alt="Home screen wireframe — net position, action queue, budget per group" style="mix-blend-mode: multiply;">
           </div>
           <figcaption>Home Screen — Low-Fidelity Wireframe</figcaption>
         </figure>
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/splitsmart-budget-clean.png" alt="Budget screen wireframe — personal cap, month history, spending breakdown" style="width: 100%; height: auto; display: block; mix-blend-mode: multiply;">
+            <img src="visuals/splitsmart-budget-clean.png" alt="Budget screen wireframe — personal cap, month history, spending breakdown" style="mix-blend-mode: multiply;">
           </div>
           <figcaption>Budget Screen — Low-Fidelity Wireframe</figcaption>
         </figure>
@@ -121,8 +120,7 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/app-dashboard.png" alt="Overview screen — overall balance with amounts owed and owed to you, debts across all groups with inline settle, spending over time, by-category breakdown, and groups list" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+            <img src="visuals/app-dashboard.png" alt="Overview screen — overall balance with amounts owed and owed to you, debts across all groups with inline settle, spending over time, by-category breakdown, and groups list">
           </div>
           <figcaption>Overview / Dashboard — high fidelity.</figcaption>
         </figure>
@@ -132,8 +130,7 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/budget-screen.png" alt="Budget screen — this-month total against the monthly cap with daily pacing, by-group and by-category breakdowns, and 12-month history" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+            <img src="visuals/budget-screen.png" alt="Budget screen — this-month total against the monthly cap with daily pacing, by-group and by-category breakdowns, and 12-month history">
           </div>
           <figcaption>Budget screen — high fidelity.</figcaption>
         </figure>
@@ -143,8 +140,7 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/app-friends.png" alt="Per-person balances screen — each person carries one balance consolidated across all shared groups: what you owe or are owed, with settle up or send reminder inline, and settled people marked all clear" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+            <img src="visuals/app-friends.png" alt="Per-person balances screen — each person carries one balance consolidated across all shared groups: what you owe or are owed, with settle up or send reminder inline, and settled people marked all clear">
           </div>
           <figcaption>Settle up — high fidelity before usability testing.</figcaption>
         </figure>
@@ -154,8 +150,7 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/app-groups.png" alt="Groups screen — each group card leads with what you spent, alongside what you owe, what you're owed, and members" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+            <img src="visuals/app-groups.png" alt="Groups screen — each group card leads with what you spent, alongside what you owe, what you're owed, and members">
           </div>
           <figcaption>Groups page — high fidelity.</figcaption>
         </figure>
@@ -165,8 +160,7 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/app-group-detail.png" alt="Group detail screen — a single group's position with you spent, owed to you, and you owe, debts within the group settled across all groups, members with their share of total expenses, and an expense ledger showing category, date, who paid, amount, and your share per line" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+            <img src="visuals/app-group-detail.png" alt="Group detail screen — a single group's position with you spent, owed to you, and you owe, debts within the group settled across all groups, members with their share of total expenses, and an expense ledger showing category, date, who paid, amount, and your share per line">
           </div>
           <figcaption>Group detail — high fidelity.</figcaption>
         </figure>
@@ -211,8 +205,7 @@ import '../styles/splitsmart.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
-            <img src="visuals/app-settle-up.png" alt="Redesigned Settle up screen — net balance with amounts to receive and amounts owed consolidated by person across groups, Remind all and Pay all to clear everything in the minimum number of transfers, and an all-clear list of settled people" style="width: 100%; height: auto; display: block; border-radius: 6px;">
+            <img src="visuals/app-settle-up.png" alt="Redesigned Settle up screen — net balance with amounts to receive and amounts owed consolidated by person across groups, Remind all and Pay all to clear everything in the minimum number of transfers, and an all-clear list of settled people">
           </div>
           <figcaption>The rebuilt Settle up screen after usability testing.</figcaption>
         </figure>
@@ -302,4 +295,5 @@ import '../styles/splitsmart.css';
     update();
   })();
 </script>
+<ImageZoom />
 </Layout>

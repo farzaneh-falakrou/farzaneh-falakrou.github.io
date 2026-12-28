@@ -80,9 +80,17 @@
   letter-spacing: -0.02em; text-wrap: balance;
   margin: var(--space-36) 0 var(--space-14);
 }
-:is(#db, #hb, #vb) .b-figure { margin: var(--space-36) 0 var(--space-32); }
-:is(#db, #hb, #vb) :is(.b-article figcaption, .phone-slider-caption) { font: 400 var(--type-caption)/1.5 var(--font-caption); }
-:is(#db, #hb, #vb) :is(.b-figure, .b-annotated) figcaption { color: var(--muted); margin-top: var(--space-10); padding: 0 var(--space-6); }
+@media (max-width: 600px) {
+  :is(#db, #hb, #vb) { --media-space: var(--media-space-small); }
+}
+:is(#db, #hb, #vb) .b-figure { margin: var(--media-space) 0; }
+:is(#db, #hb, #vb) :is(.b-figure-frame, .b-figure-wide, .sheet-slider .swiper-slide) > img {
+  width: 100%; height: auto; display: block; border-radius: var(--radius-media);
+}
+:is(#db, #hb, #vb) .b-article :is(figcaption, .phone-slider-caption) {
+  font: 400 var(--type-caption)/1.5 var(--font-caption);
+  color: var(--muted); margin: var(--caption-gap) 0 0; padding: 0;
+}
 :is(#db, #hb, #vb) .b-gap-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-12);
   padding: var(--space-28) var(--space-24);

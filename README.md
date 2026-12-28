@@ -53,8 +53,14 @@ Run `npm run guide` and open `.design-guide/index.html`. This local HTML referen
 | home.css | Homepage, ProjectCard and contact form |
 | case-study.css | Shared hero, metadata, article, contents and footer |
 | case-layout.css | Shared responsive layout for all four studies |
-| phone-studies.css | Homelon and Top-notch galleries, zoom and research figures |
+| phone-studies.css | Homelon and Top-notch galleries and research figures |
 | dino.css, homelon.css, splitsmart.css, top.css | Local variations, including SplitSmart’s flow diagrams |
+
+### Case study media
+
+Include `ImageZoom.astro` once per study. It enhances images in `.b-figure` and Swiper slides, excluding logo specifications and generated screen overlays. Use descriptive alt text. Keep annotation positions in percentages relative to the image. Phone bezels stay in the gallery. PhotoSwipe loads on first use.
+
+Edit `--media-space`, `--media-space-small`, `--radius-media` and `--caption-gap` in semantic.css. Shared figure and caption rules live in case-study.css. Viewer controls live in image-zoom.css.
 
 ### Changing the site
 

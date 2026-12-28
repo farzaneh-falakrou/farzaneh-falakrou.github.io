@@ -1,4 +1,5 @@
 ---
+import ImageZoom from '../components/ImageZoom.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -72,7 +73,6 @@ import '../styles/dino.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
             <img src="visuals/dino-moscow.png" alt="MoSCoW prioritization board — Must have, Should have, Could have, and Won't have sticky notes for Dino Studio features">
           </div>
           <figcaption>The requirements board.</figcaption>
@@ -89,7 +89,6 @@ import '../styles/dino.css';
         <div class="b-figure-row">
           <figure class="b-figure">
             <div class="b-figure-frame">
-              <div class="b-figure-chrome"><span></span><span></span><span></span></div>
               <img src="visuals/dino-user-story-01.png" alt="Hand-drawn wireframe of an interactive world map with a search panel, pinned to a user story about discovery locations">
             </div>
             <figcaption>"As a user, I can explore an interactive map displaying the locations where dinosaurs have been discovered."</figcaption>
@@ -97,7 +96,6 @@ import '../styles/dino.css';
 
           <figure class="b-figure">
             <div class="b-figure-frame">
-              <div class="b-figure-chrome"><span></span><span></span><span></span></div>
               <img src="visuals/dino-user-story-02.png" alt="Hand-drawn wireframe of toggleable diet and type charts, pinned to a user story about visualizing distributions">
             </div>
             <figcaption>"As user, I can toggle between different charts to visualize the distribution of dinosaur diets and types."</figcaption>
@@ -128,11 +126,10 @@ import '../styles/dino.css';
 
         <figure class="b-figure b-annotated">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
             <img src="visuals/dino-usability-01.png" alt="First-round usability testing wireframe of the search and dinosaur detail flows">
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.375)" data-note="Overlapping pins in high-density regions make individual selection difficult.">1</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.675)" data-note="The detail section is missing key information like species, diet, and weight.">2</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.91)" data-note="The charts rely purely on visual slices and lack exact numbers or percentages.">3</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 37.5%" data-note="Overlapping pins in high-density regions make individual selection difficult.">1</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 67.5%" data-note="The detail section is missing key information like species, diet, and weight.">2</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 91%" data-note="The charts rely purely on visual slices and lack exact numbers or percentages.">3</button>
             <div class="b-popover" role="tooltip"></div>
           </div>
           <figcaption>Wireframe with first-round usability findings — tap a pin for detail.</figcaption>
@@ -144,13 +141,12 @@ import '../styles/dino.css';
 
         <figure class="b-figure b-annotated">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
             <img src="visuals/dino-usability-02.png" alt="Second-round usability testing wireframe of the homepage, map, and search flows">
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.2775); left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.245); left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.31); left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.73)" data-note="It looks more like a count chart than a timeline.">4</button>
-            <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.97); left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 27.75%; left: 93%; right: auto; margin-left: -20px;" data-note="Lack of a bookmark  to save specific dinosaurs for quick access.">1</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 24.5%; left: 70%; right: auto; margin-left: -20px;" data-note="&quot;RESULTS&quot; is a pretty generic label. It doesn't say results of what (the current filters/search).">2</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 31%; left: 33.6%; right: auto; margin-left: -20px;" data-note="It's difficult to choose an individual dinosaur from the map.">3</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 73%" data-note="It looks more like a count chart than a timeline.">4</button>
+            <button type="button" class="b-pin" aria-expanded="false" style="top: 97%; left: 20%; right: auto; margin-left: -20px;" data-note="Some dinosaur types are grouped together under &quot;Other,&quot; which hides the differences between those individual dinosaur types.">5</button>
             <div class="b-popover" role="tooltip"></div>
           </div>
           <figcaption>Wireframe with second-round usability findings — tap a pin for detail.</figcaption>
@@ -178,7 +174,6 @@ import '../styles/dino.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
             <img src="visuals/dino-map.gif" alt="Choropleth map showing dinosaur density by country, with a scrolling carousel for selecting individual dinosaurs">
           </div>
           <figcaption>From one pin per dinosaur to a choropleth of density by country.</figcaption>
@@ -195,27 +190,25 @@ import '../styles/dino.css';
           <div class="b-theme-track">
             <figure class="b-figure b-annotated b-theme-slide">
               <div class="b-figure-frame">
-                <div class="b-figure-chrome"><span></span><span></span><span></span></div>
                 <img src="visuals/dino-result.png" alt="Full shipped page in dark mode — search and map, dinosaur detail, and charts in one continuous scroll">
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.1384); left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.3087); left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.4929)" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.6187)" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.7)" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.8465)" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
               </div>
               <figcaption>The shipped page, top to bottom, in dark mode — tap a pin for detail.</figcaption>
             </figure>
             <figure class="b-figure b-annotated b-theme-slide">
               <div class="b-figure-frame">
-                <div class="b-figure-chrome"><span></span><span></span><span></span></div>
                 <img src="visuals/dino-result-light.png" alt="Full shipped page in light mode — search and map, dinosaur detail, and charts in one continuous scroll">
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.1384); left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.3087); left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.4929)" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.6187)" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.7)" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
-                <button type="button" class="b-pin" aria-expanded="false" style="top: calc(41px + (100% - 53px) * 0.8465)" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 13.84%; left: 93.75%; right: auto; margin-left: -20px;" data-note="Added a spinning wheel of featured dinosaurs, giving the homepage a playful, inviting first impression instead of opening straight into search.">1</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 30.87%; left: 34.6%; right: auto; margin-left: -20px;" data-note="Adapted the map into a choropleth, showing dinosaur density per country and syncing with the filters and list.">2</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 49.29%" data-note="Introduced a &quot;Favourite&quot; button in the nav, so users can access their saved dinosaurs.">3</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 61.87%" data-note="Taxonomy is shown as a tree chart for the selected dinosaur.">4</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 70%" data-note="Added an axis showing the years each type of dinosaur lived and the duration of their lifespan, improving the timeline visualisation.">5</button>
+                <button type="button" class="b-pin" aria-expanded="false" style="top: 84.65%" data-note="Added a size-comparison chart against an average human, making it easier to picture and compare how big each dinosaur actually was.">6</button>                <div class="b-popover" role="tooltip"></div>
               </div>
               <figcaption>The shipped page, top to bottom, in light mode — tap a pin for detail.</figcaption>
             </figure>
@@ -230,7 +223,6 @@ import '../styles/dino.css';
 
         <figure class="b-figure">
           <div class="b-figure-frame">
-            <div class="b-figure-chrome"><span></span><span></span><span></span></div>
             <img src="visuals/dino-quiz-news.png" alt="The trivia quiz showing a wrong answer with the correct one revealed, followed by the Dino News cards">
           </div>
           <figcaption>The quiz and news sections — a wrong answer reveals the correct one along with the value behind every option, so a miss is still a chance to learn.</figcaption>
@@ -442,4 +434,5 @@ import '../styles/dino.css';
 
 
 </script>
+<ImageZoom />
 </Layout>

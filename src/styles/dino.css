@@ -3,18 +3,17 @@
 
 #db .b-article em { font-family: var(--font-emphasis); font-style: italic; font-size: var(--text-18); color: var(--ink); }
 
-/* Figures — contained in subtle browser-chrome frames */
-#db .b-figure-frame {
+/* Only embedded players retain their surround */
+#db .b-figure-frame:has(iframe) {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-10);
   padding: var(--space-12); box-shadow: 0 8px 24px rgba(26,22,18,0.06);
 }
 #db .b-figure-chrome { display: flex; gap: var(--space-6); padding: var(--space-4) var(--space-4) var(--space-8); border-bottom: 1px solid var(--line); margin-bottom: var(--space-8); }
 #db .b-figure-chrome span { width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
-#db .b-figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-6); }
 
 /* Compact — caps a low-resolution source image at its native size instead of stretching it full-width */
 #db .b-figure-compact { max-width: 380px; margin-left: auto; margin-right: auto; }
-#db .b-figure-row { display: flex; gap: var(--space-20); margin: var(--space-36) 0 var(--space-32); }
+#db .b-figure-row { display: flex; gap: var(--space-20); margin: var(--media-space) 0; }
 #db .b-figure-row .b-figure { flex: 1; margin: 0; min-width: 0; }
 @media (max-width: 640px) { #db .b-figure-row { flex-direction: column; } }
 
@@ -22,13 +21,12 @@
    click-to-open popovers anchored to numbered pins on the image itself,
    instead of a side list. Same 720px column as any other figure: no
    breakout needed once the notes aren't competing for horizontal space. */
-#db .b-annotated { margin: var(--space-36) 0 var(--space-32); }
 #db .b-annotated .b-figure-frame { position: relative; }
 
 /* Dark/light pair of the same screenshot, swiped or scrolled between
    rather than shown as two separate figures — they're the same view,
    not two different findings. */
-#db .b-theme-carousel { margin: var(--space-36) 0 var(--space-32); }
+#db .b-theme-carousel { margin: var(--media-space) 0; }
 #db .b-theme-track {
   display: flex; overflow-x: auto; scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch; scrollbar-width: none;

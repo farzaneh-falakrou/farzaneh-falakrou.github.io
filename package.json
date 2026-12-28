@@ -16,7 +16,8 @@
     "test:visual": "npm run build && playwright test"
   },
   "dependencies": {
-    "astro": "7.5.3"
+    "astro": "7.5.3",
+    "photoswipe": "5.4.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
