@@ -3,7 +3,7 @@
 /* Shared case study typography, layout, metadata and footer. Preserve the existing section IDs. */
 :is(#db, #hb, #vb) { background: var(--bg); }
 :is(#db, #hb, #vb) .b-hero {
-  padding: var(--space-140) var(--case-gutter) var(--space-56);
+  padding: var(--case-intro-top) var(--case-gutter) 0;
   max-width: var(--width-case); margin: 0 auto;
   text-align: center;
 }
@@ -12,9 +12,10 @@
   font-family: var(--font-heading);
   font-size: var(--type-case); line-height: var(--leading-heading, 0.96);
   letter-spacing: var(--tracking-heading, -0.03em); font-weight: var(--weight-heading);
-  margin-bottom: var(--space-40);
-  max-width: 1000px; margin-left: auto; margin-right: auto;
+  margin-bottom: var(--case-title-gap);
+  text-wrap: balance; max-width: var(--case-title-width); margin-left: auto; margin-right: auto;
 }
+.b-hero h1 :is(.keep, .keep-wide) { white-space: nowrap; }
 :is(#db, #hb, #vb) .b-hero h1 em { font-style: var(--style-emphasis); color: var(--accent-display); }
 :is(#db, #hb, #vb) .b-hero-sub {
   font: 400 var(--type-summary)/1.55 var(--font-body); text-wrap: pretty;
@@ -22,7 +23,7 @@
 }
 :is(#db, #hb, #vb) .b-hero-cta {
   display: inline-flex; align-items: center; gap: var(--space-10);
-  margin-top: var(--space-36); padding: var(--space-14) var(--space-26);
+  margin-top: var(--case-action-gap); padding: var(--space-14) var(--space-26);
   border: 1px solid var(--accent-indicator); border-radius: var(--radius-control);
   font-size: var(--text-15); letter-spacing: 0.02em;
   color: var(--accent-text); text-decoration: none;
@@ -31,7 +32,7 @@
 :is(#db, #hb, #vb) .b-hero-cta:hover, :is(#db, #hb, #vb) .b-hero-cta:focus-visible { background: var(--accent); color: var(--on-accent); }
 :is(#db, #hb, #vb) .b-hero-cta span { font-size: var(--text-18); line-height: 1; }
 :is(#db, #hb, #vb) .b-cover {
-  max-width: var(--width-case); margin: var(--space-56) auto 0;
+  max-width: var(--width-case); margin: var(--case-cover-gap) auto 0;
   padding: 0 var(--case-gutter);
 }
 :is(#db, #hb, #vb) .b-meta {

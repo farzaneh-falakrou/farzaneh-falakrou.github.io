@@ -1,6 +1,7 @@
 ---
 import ResearchCard from '../components/ResearchCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
+import CaseOpening from '../components/CaseOpening.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -15,18 +16,15 @@ import '../styles/dino.css';
 
   <Navigation />
 
-  <section class="b-hero">
-    <div class="b-hero-eyebrow">Case study · Dino Studio · Redesign 2026</div>
-    <h1>A museum's worth of dinosaur data. One scroll to explore <em>all</em> of it.</h1>
-    <p class="b-hero-sub">A six-week team project to turn a dense Natural History Museum dataset into a single-page app that's as informative for a paleontology student as it is fun for a curious kid — without the data ever feeling like a spreadsheet.</p>
-    <a class="b-hero-cta" href="https://farzaneh-falakrou.github.io/dino-studio-app/" target="_blank" rel="noopener">View the live project <span>↗</span></a>
-  </section>
-
-  <div class="b-cover">
-    <div class="b-cover-body">
-      <img class="b-cover-image" src="visuals/dino-hero-macbook.png" alt="Dino Studio's Find all dinosaurs homepage shown on a MacBook Pro — the hero with a featured dinosaur illustration">
-    </div>
-  </div>
+  <CaseOpening
+    eyebrow="Case study · Dino Studio · Redesign 2026"
+    cover="visuals/dino-hero-macbook.png"
+    alt="Dino Studio's Find all dinosaurs homepage shown on a MacBook Pro — the hero with a featured dinosaur illustration"
+    action={{ href: "https://farzaneh-falakrou.github.io/dino-studio-app/", label: "View the live project" }}
+  >
+    <Fragment slot="title">A museum's worth of <span class="keep-wide">dinosaur data</span>. One scroll to explore <em>all</em> of it.</Fragment>
+    A six-week team project to turn a dense Natural History Museum dataset into a single-page app that's as informative for a paleontology student as it is fun for a curious kid — without the data ever feeling like a spreadsheet.
+  </CaseOpening>
 
   <section class="b-meta">
     <div><div class="b-meta-label">Role</div><div class="b-meta-value">Sole UX/UI Designer<br>Product builder</div></div>

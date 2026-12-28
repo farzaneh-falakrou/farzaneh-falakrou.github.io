@@ -18,9 +18,11 @@
 }
 
 @media (max-width: 700px) {
-  :is(#db, #hb, #vb) .b-hero { padding: var(--space-140) var(--case-gutter) var(--space-40); }
+  :is(#db, #hb, #vb) .b-hero { padding-top: var(--case-intro-top-small); }
   :is(#db, #hb, #vb) .b-hero-eyebrow { margin-bottom: var(--space-16); }
-  :is(#db, #hb, #vb) .b-hero h1 { font-size: var(--type-case-small); margin-bottom: var(--space-24); }
+  :is(#db, #hb, #vb) .b-hero h1 { font-size: var(--type-case-small); margin-bottom: var(--case-title-gap-small); }
+  .b-hero h1 .keep-wide { white-space: normal; }
+  :is(#db, #hb, #vb) .b-cover { margin-top: var(--case-cover-gap-small); }
   :is(#db, #hb, #vb) .b-meta { grid-template-columns: repeat(2, 1fr); padding: var(--space-24) var(--case-gutter); gap: var(--space-20) var(--space-16); margin-top: var(--space-40); }
   :is(#db, #hb, #vb) .b-body { padding: var(--space-40) var(--case-gutter) var(--space-64); }
   :is(#db, #hb, #vb) .b-toc { display: none; }

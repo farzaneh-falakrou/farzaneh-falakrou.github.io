@@ -2,6 +2,7 @@
 import ResearchCard from '../components/ResearchCard.astro';
 import StoryCard from '../components/StoryCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
+import CaseOpening from '../components/CaseOpening.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -18,17 +19,14 @@ import '../styles/homelon.css';
 
   <Navigation />
 
-  <section class="b-hero">
-    <div class="b-hero-eyebrow">Case study · Homelon · 2023</div>
-    <h1>Real estate listings bury buyers in information. Homelon leads with <em>comparison</em>.</h1>
-    <p class="b-hero-sub">Today's real estate apps overwhelm new buyers with dense listings and unclear navigation. Homelon, a real estate web app, puts side-by-side comparison at the center of the decision, helping first-time buyers move from overwhelmed to confident.</p>
-  </section>
-
-  <div class="b-cover">
-    <div class="b-cover-body">
-      <img class="b-cover-image" src="visuals/homelon-laptop-tablet-phone.png" alt="Homelon search and map screens shown on laptop, tablet, and iPhone">
-    </div>
-  </div>
+  <CaseOpening
+    eyebrow="Case study · Homelon · 2023"
+    cover="visuals/homelon-laptop-tablet-phone.png"
+    alt="Homelon search and map screens shown on laptop, tablet, and iPhone"
+  >
+    <Fragment slot="title">Real estate listings bury buyers in information. Homelon leads with <em>comparison</em>.</Fragment>
+    Today's real estate apps overwhelm new buyers with dense listings and unclear navigation. Homelon, a real estate web app, puts side-by-side comparison at the center of the decision, helping first-time buyers move from overwhelmed to confident.
+  </CaseOpening>
 
   <section class="b-meta">
     <div><div class="b-meta-label">Role</div><div class="b-meta-value">Sole UI Designer</div></div>

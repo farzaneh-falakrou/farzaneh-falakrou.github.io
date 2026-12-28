@@ -43,7 +43,7 @@
   --type-caption: var(--text-11);
   --type-hero: clamp(50px, 9vw, 142px);
   --type-hero-small: clamp(26px, 10.2vw, 64px);
-  --type-case: clamp(48px, 5.75vw, 86px);
+  --type-case: clamp(48px, 5.25vw, 76px);
   --type-case-small: clamp(30px, 9vw, 55px);
   --type-about-small: clamp(30px, 8.5vw, 48px);
   --type-section: clamp(40px, 6.6vw, 78px);

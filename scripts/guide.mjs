@@ -35,7 +35,7 @@ function frame($, title, body) {
 }
 const preview = frame(home, 'Homepage project card', sample(home,'.work-card'));
 const article = frame(study, 'Case study opening and article', `<div id="vb">
-  ${sample(study,'.b-hero')}${sample(study,'.b-meta')}
+  ${sample(study,'.b-hero')}${sample(study,'.b-cover','/splitsmart-case-study/')}${sample(study,'.b-meta')}
   <article class="b-article">${sample(study,'.b-article section')}</article></div>`);
 const beauty = load(read('dist/top_notch_case_study/index.html'));
 const property = load(read('dist/homelon_case_study/index.html'));
@@ -87,12 +87,14 @@ ${home.html(home('link[rel=stylesheet][href^="https://fonts.googleapis.com"]'))}
 <code>${family('body')} · Article</code><p class="copy">Three of five participants expected to clear everything in one pass.</p>
 <code>${family('wordmark')} · Wordmark</code><b>farzaneh<i>.</i></b></div></section>
 <section id="space"><h2>03 &nbsp; Spacing and corners</h2><p>Spacing bars render at their actual CSS width. The card uses a ${resolveToken('--radius-card')} radius and its image uses ${resolveToken('--radius-preview')}. Both existing pill radii are retained.</p>
+<h3>Case study openings</h3>
+<p>CaseOpening uses balanced titles up to ${resolveToken('--case-title-width')}. The gap before the cover is ${resolveToken('--case-cover-gap')} on desktop and ${resolveToken('--case-cover-gap-small')} up to 700px. Keep short names together with .keep and desktop phrases with .keep-wide.</p>
 <h3>Case study media</h3>
 <p>Use ${resolveToken('--radius-media')} corners and ${resolveToken('--media-space')} around media groups, reduced to ${resolveToken('--media-space-small')} at 600px and below. Leave ${resolveToken('--caption-gap')} above captions. Align with the image edge and centre gallery captions under controls.</p>
 <p>Select an image or press Enter to inspect it in PhotoSwipe. Drag to pan, pinch or scroll to zoom, and press Escape to return. The build generates responsive previews. PhotoSwipe opens the original. Gallery markers use --gallery-dot inside --gallery-target hit areas.</p>
 <div class="grid">${spacing}</div><div class="grid">${corners}</div></section>
 <section id="components"><h2>04 &nbsp; Components in context</h2>
-<p>All studies place contents above the article at 1100px and hide them at 700px. The homepage introduction, project cards and About section stack at 900px.</p>
+<p>All studies place contents above the article at 1100px and move them into the dock at 700px. The homepage introduction, project cards and About section stack at 900px.</p>
 <p>Research cards, stories and notes share ${resolveToken('--panel-padding')} padding, reduced to ${resolveToken('--panel-padding-small')} at 700px and below. Keep result values short. Use a portrait and name for personas and a number for stories. Grouped quotes use ${resolveToken('--type-quote-group')} type.</p>
 <div id="widths"><button aria-pressed="true" data-size="100%">Full width</button><button data-size="768px">Tablet</button><button data-size="390px">Phone</button></div>
 <div id="samples">${dock}${preview}${article}${evidence}${cards}${footer}</div></section>

@@ -2,6 +2,7 @@
 import ResearchCard from '../components/ResearchCard.astro';
 import StoryCard from '../components/StoryCard.astro';
 import ImageZoom from '../components/ImageZoom.astro';
+import CaseOpening from '../components/CaseOpening.astro';
 import CaseFooter from '../components/CaseFooter.astro';
 import Layout from '../layouts/Layout.astro';
 import Navigation from '../components/Navigation.astro';
@@ -15,17 +16,14 @@ import '../styles/top.css';
 
   <Navigation />
 
-  <section class="b-hero">
-    <div class="b-hero-eyebrow">Case study · Top-notch Beauty · 2023</div>
-    <h1>Beauty advice online is loud and biased. Top-notch Beauty makes it <em>personal</em>.</h1>
-    <p class="b-hero-sub">Top-notch Beauty is a mobile app that connects people with makeup artists and dermatologists for advice that fits their own skin and hair, and lets them try products on virtually before they buy.</p>
-  </section>
-
-  <div class="b-cover">
-    <div class="b-cover-body">
-      <img class="b-cover-image" src="visuals/topnotch-cover.png" alt="Five Top-notch Beauty screens: home with expert categories, find an expert, virtual makeup try-on, an expert profile, and a chat with a makeup artist">
-    </div>
-  </div>
+  <CaseOpening
+    eyebrow="Case study · Top-notch Beauty · 2023"
+    cover="visuals/topnotch-cover.png"
+    alt="Five Top-notch Beauty screens: home with expert categories, find an expert, virtual makeup try-on, an expert profile, and a chat with a makeup artist"
+  >
+    <Fragment slot="title">Beauty advice online is loud and biased. <span class="keep">Top-notch</span> Beauty makes it <em>personal</em>.</Fragment>
+    Top-notch Beauty is a mobile app that connects people with makeup artists and dermatologists for advice that fits their own skin and hair, and lets them try products on virtually before they buy.
+  </CaseOpening>
 
   <section class="b-meta">
     <div><div class="b-meta-label">Role</div><div class="b-meta-value">Research &amp; UX/UI</div></div>

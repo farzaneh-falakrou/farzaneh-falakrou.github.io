@@ -24,6 +24,13 @@ for (const route of routes) {
     await expect(footer).toHaveCSS('background-color', rgb('--footer-bg'));
 
     if (route !== '/') {
+      const suffix = viewport.width <= 700 ? '-small' : '';
+      await expect(heading).toHaveCSS('max-width', resolveToken('--case-title-width'));
+      await expect(heading).toHaveCSS('text-wrap-style', 'balance');
+      await expect(heading).toHaveCSS('margin-bottom', resolveToken('--case-title-gap' + suffix));
+      await expect(page.locator('.b-cover')).toHaveCSS('margin-top', resolveToken('--case-cover-gap' + suffix));
+      await expect(page.locator('.b-hero')).toHaveCSS('padding-top', resolveToken('--case-intro-top' + suffix));
+      await expect(page.locator('.b-cover-image')).toBeInViewport();
       const title = page.locator('.b-gap-card h4').first();
       await expect(title).toHaveCSS('color', rgb('--ink'));
       await expect(title).toHaveCSS('font-weight', resolveToken('--weight-heading'));

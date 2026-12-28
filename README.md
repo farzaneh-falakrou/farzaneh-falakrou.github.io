@@ -72,6 +72,12 @@ Use `ResearchCard` with a title and optional marker inside `.b-gaps`. Use `Story
 
 Change panel padding, grid gaps, quote insets, type sizes and result weight in `semantic.css`. Check the live examples in the guide at all three widths. Both themes use the same markup and stylesheet.
 
+### Case study openings
+
+Use `CaseOpening` with a title slot, summary, eyebrow, cover path and alt text. Pass an optional action for a prototype link. Use `em` for emphasis and a span with `keep` for short names or `keep-wide` for phrases that can wrap at 700px and below. Avoid forced line breaks.
+
+Edit `--type-case` and `--type-case-small` in tokens.css or the preset. The shared title width, top padding and title, action and cover gaps live in semantic.css. Check the generated guide and both themes when changing fonts.
+
 ### Case study navigation
 
 Keep one list of section links in each study’s `.b-toc`. At 700px and below, Navigation uses that same list as a native popover in the dock. The dock hides on downward scroll past 200px and reappears on upward scroll. Keep it visible during keyboard navigation and while Contents is open. If the dock moves, check `--contents-top` and `--contents-top-small` for menu and fragment clearance. Test both sides of 600px and 700px.
