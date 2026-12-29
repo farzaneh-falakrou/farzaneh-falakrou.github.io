@@ -164,148 +164,33 @@ for (const pick of picks) {
   });
 }
 
-// Problem section: a judge checks one right label and one wrong label.
+// Match the apex and touchdown of the two sequences. Leave both landings
+// visible until the reader asks to replay them.
 {
-  const box = el('judge'),
-    toggle = el('judge-toggle'),
-    ring = box.querySelector('i');
-  const shots = [...box.querySelectorAll('img')],
-    rows = [...box.querySelectorAll('li')],
-    tabs = [...box.querySelectorAll('.judge-tabs button')];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cases = [
-    { air: 2, run: [0, 1, 2, 3], foot: [38, 71], sees: 'It lands on two feet.', does: 'Approve it.' },
-    {
-      air: 4,
-      run: [3, 4, 5],
-      foot: [55, 68],
-      sees: 'It lands on one foot.',
-      does: 'Choose Sissone and approve it.',
-    },
-  ];
-  let timer,
-    now = 0,
-    seen = true,
-    on = !calm,
-    loop = true;
-  const wait = (ms, next) => {
+  const comparison = el('judge');
+  const replay = el('judge-toggle');
+  const frames = [...comparison.querySelectorAll('.judge-video')].map((view) => [
+    ...view.querySelectorAll('img'),
+  ]);
+  let timer;
+  function show(step) {
+    const indices = [
+      [0, 0],
+      [1, 0],
+      [2, 1],
+      [3, 2],
+    ][step];
+    frames.forEach((sequence, i) =>
+      sequence.forEach((img, j) => img.classList.toggle('current', j === indices[i])),
+    );
+    const playing = step < 3;
+    comparison.classList.toggle('playing', playing);
+    replay.querySelector('span').textContent = playing ? 'Show landings' : 'Replay both';
+    if (playing) timer = setTimeout(() => show(step + 1), [320, 420, 1050][step]);
+  }
+  replay.hidden = false;
+  replay.onclick = () => {
     clearTimeout(timer);
-    timer = setTimeout(next, ms);
+    show(comparison.classList.contains('playing') ? 3 : 0);
   };
-  const frame = (n) => shots.forEach((s, k) => s.classList.toggle('on', k === n));
-  // blue: suggested, orange: unsure between two, cross: one ruled out, green: approved
-  const states = {
-    blue: 'Suggested by the AI',
-    orange: 'The AI is unsure. Which is it?',
-    cross: 'The judge rules one out',
-    green: 'Approved by the judge',
-  };
-  const paint = (look) => {
-    const label = el('judge-label'),
-      [first, second] = label.children,
-      two = now === 1;
-    if (label.dataset.look === look && second.hidden === !two) return;
-    label.dataset.look = look;
-    second.hidden = !two;
-    el('judge-state').textContent = states[look];
-    const out = two && (look === 'cross' || look === 'green'),
-      chosen = two ? second : first;
-    first.innerHTML = out ? '<s>Split jump</s>' : (look === 'green' ? '✓ ' : '') + 'Split jump';
-    first.className = 'tag ' + (out ? 'out' : look);
-    second.textContent = (look === 'green' ? '✓ ' : '') + 'Sissone';
-    second.className = 'tag ' + (look === 'cross' ? 'orange' : look);
-    if (!calm && look === 'green')
-      chosen.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.09)' }, { transform: 'scale(1)' }], {
-        duration: 450,
-        easing: 'ease-out',
-      });
-  };
-  const step = (n) => {
-    rows.forEach((row, k) => row.classList.toggle('on', k <= n));
-    ring.classList.toggle('on', n > 0);
-  };
-  const load = (n) => {
-    now = n;
-    const c = cases[n];
-    tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === n)));
-    el('judge-sees').textContent = c.sees;
-    el('judge-does').textContent = c.does;
-    // Reproject the landing from the portrait crop to the full 560 × 316 frame.
-    const x = c.foot[0];
-    ring.style.setProperty('--crop-x', x + '%');
-    ring.style.setProperty('--frame-x', 54.5 + ((x - 54.5) * (170 / 158)) / (560 / 316) + '%');
-    ring.style.top = c.foot[1] + '%';
-  };
-  const finish = () => {
-    clearTimeout(timer);
-    frame(cases[now].run.at(-1));
-    step(2);
-    paint('green');
-  };
-  const setOn = (v) => {
-    on = v;
-    toggle.textContent = v ? 'Pause' : 'Play';
-  };
-  const start = (n) => {
-    load(n);
-    const c = cases[n];
-    frame(c.air);
-    step(0);
-    paint(n === 0 ? 'blue' : 'orange');
-    wait(1800, function replay(k = 0) {
-      frame(c.run[k]);
-      if (k < c.run.length - 1) wait(420, () => replay(k + 1));
-      else {
-        step(1);
-        wait(1900, () => {
-          step(2);
-          const approve = () => {
-            paint('green');
-            wait(2600, () => (loop ? start(1 - n) : setOn(false)));
-          };
-          if (n === 0) wait(500, approve);
-          else
-            wait(500, () => {
-              paint('cross');
-              wait(1100, approve);
-            });
-        });
-      }
-    });
-  };
-  const play = (n) => {
-    setOn(true);
-    start(n);
-  };
-  tabs.forEach(
-    (b, n) =>
-      (b.onclick = () => {
-        loop = false;
-        if (calm) {
-          load(n);
-          finish();
-        } else play(n);
-      }),
-  );
-  toggle.onclick = () => {
-    if (on) {
-      setOn(false);
-      finish();
-    } else {
-      loop = true;
-      play(now);
-    }
-  };
-  load(0);
-  finish();
-  setOn(on);
-  new IntersectionObserver(
-    ([e]) => {
-      if (e.isIntersecting === seen && timer) return;
-      seen = e.isIntersecting;
-      clearTimeout(timer);
-      if (on && seen) start(now);
-    },
-    { threshold: 0.35 },
-  ).observe(box);
 }

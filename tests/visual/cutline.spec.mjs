@@ -14,8 +14,11 @@ test('Cutline keeps the two jumps, review examples and prototype links usable', 
   await expect(control).toHaveValue('0');
   await hero.locator('canvas').click();
   await expect(control).not.toHaveValue('0');
-  await page.locator('.judge-tabs button').last().click();
-  await expect(page.locator('#judge-does')).toContainText('Sissone');
+  await page.getByRole('button', { name: 'Replay both' }).click();
+  await expect(page.locator('#judge .current')).toHaveCount(2);
+  await page.getByRole('button', { name: 'Show landings' }).press('Enter');
+  await expect(page.locator('#judge .current').first()).toHaveAttribute('src', /landing-4/);
+  await expect(page.locator('#judge .current').last()).toHaveAttribute('src', /landing-6/);
   await page.locator('.review-evidence summary').click();
   await expect(page.locator('.audit-example:visible')).toHaveCount(3);
   const timeline = page.locator('cutline-view[data-part="full"]');
@@ -61,9 +64,12 @@ test('Cutline keeps replay and review examples compact in narrow windows', async
   await page.evaluate(() => document.fonts.ready);
   for (const width of widths) {
     await page.setViewportSize({ width, height: 800 });
-    const video = await page.locator('.judge-video').boundingBox();
+    const [video, other] = await Promise.all(
+      (await page.locator('.judge-video').all()).map((el) => el.boundingBox()),
+    );
     expect(video.height).toBeLessThan(330);
-    if (width >= 584) expect((await page.locator('#judge ol').boundingBox()).x).toBeGreaterThan(video.x);
+    expect(other.y).toBe(video.y);
+    expect(other.x).toBeGreaterThan(video.x);
     for (const mode of ['single', 'panel']) {
       await page.locator('[data-scenario="' + mode + '"]').press('Enter');
       const panel = await page.locator('#review-example').boundingBox();

@@ -67,21 +67,31 @@ const sections = {
 
   <Fragment slot="problem">
     <h2>Watch <em>the landing.</em></h2>
-  <p>Take gymnastics. Imagine you’re a judge reviewing a beam routine. The model has marked a movement as a split jump. In the air, a sissone can look very similar. In these examples, the deciding detail is whether the gymnast lands on one foot or two.</p>
-  <figure class="wide judge cut-example" id="judge">
-    <div class="judge-tabs" role="group" aria-label="Choose an example">
-      <button type="button" aria-pressed="true">1. The AI is right</button><button type="button" aria-pressed="false">2. The AI is unsure</button>
+    <p>Imagine you’re judging a beam routine. In the air, a split jump and a sissone can look almost identical. In these two jumps, the landing tells you which is which.</p>
+    <div class="landings cut-example" id="judge">
+      <div class="landing-pair">
+        <div>
+          <div class="judge-video" role="img" aria-label="The gymnast lands with both feet on the beam.">
+            {[1, 2, 3, 4].map(n => <img src={`/cutline/visuals/landing-${n}.jpg`} alt="" class:list={{ current: n === 4 }} />)}
+          </div>
+          <h3>Two feet</h3>
+          <p>You confirm the model’s suggestion of a <strong>split jump</strong>.</p>
+        </div>
+        <div>
+          <div class="judge-video" role="img" aria-label="One foot lands on the beam while the other leg stays raised.">
+            {[4, 5, 6].map(n => <img src={`/cutline/visuals/landing-${n}.jpg`} alt="" class:list={{ current: n === 6 }} />)}
+          </div>
+          <h3>One foot</h3>
+          <p>The model suggests both labels. You choose <strong>sissone</strong>.</p>
+        </div>
+      </div>
+      <button type="button" id="judge-toggle" hidden>
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <path d="M3 9a7 7 0 1 1 1 5M3 3v6h6" />
+        </svg>
+        <span>Replay both</span>
+      </button>
     </div>
-    <div class="judge-body">
-      <div class="judge-video" role="img" aria-label="A gymnast jumping on the beam, shown frame by frame up to the landing"><img src="/cutline/visuals/landing-1.jpg" alt=""><img src="/cutline/visuals/landing-2.jpg" alt=""><img src="/cutline/visuals/landing-3.jpg" alt=""><img src="/cutline/visuals/landing-4.jpg" alt=""><img src="/cutline/visuals/landing-5.jpg" alt=""><img src="/cutline/visuals/landing-6.jpg" alt=""><i aria-hidden="true"></i></div>
-      <ol>
-        <li><small id="judge-state">Suggested by the AI</small><span id="judge-label"><span class="tag">Split jump</span><span class="tag" hidden>Sissone</span></span></li>
-        <li><small>The judge replays the jump</small><b id="judge-sees">It lands on two feet.</b></li>
-        <li><small>The judge decides</small><b id="judge-does">Approve it.</b></li>
-      </ol>
-    </div>
-    <figcaption><button type="button" id="judge-toggle">Pause</button></figcaption>
-  </figure>
   <p class="hmw">How could I keep the judge’s attention on the movement while they corrected the label?</p>
   </Fragment>
 

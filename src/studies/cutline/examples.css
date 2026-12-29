@@ -65,197 +65,79 @@
   border-radius: var(--radius-4);
   background: #ff5a3626;
 }
-.judge-tabs {
-  display: flex;
-  gap: var(--space-8);
-  margin-bottom: var(--space-16);
-}
-.judge-tabs button {
-  padding: var(--space-9) var(--space-16);
-  border: 1px solid #bdb9ae;
-  border-radius: var(--radius-control);
-  font-size: var(--text-14);
-  font-weight: 600;
-  color: var(--ink-2);
-  cursor: pointer;
-}
-.judge-tabs [aria-pressed='true'] {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-/* Keep the landing and the judge’s decision together at intermediate widths. */
-.case-study .judge {
-  container: landing / inline-size;
-}
-.judge-body {
+/* Keep the two landings in the same sightline, including on phones. */
+.landing-pair {
   display: grid;
-  grid-template-columns: min(47%, 340px) 1fr;
-  align-items: center;
-  background: var(--surface);
-  border-radius: var(--radius-panel);
-  overflow: hidden;
-  margin-bottom: var(--space-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(var(--space-12), 3vw, var(--space-32));
 }
 .judge-video {
+  --foot: 44.5%;
+  --beam: 71%;
   position: relative;
-  aspect-ratio: 170/158;
-  background: #131513;
+  aspect-ratio: 1.5;
   overflow: hidden;
+  border-radius: var(--radius-media);
+}
+.landing-pair > :last-child .judge-video {
+  --foot: 55%;
+  --beam: 68%;
 }
 .judge-video img {
   position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 54.5% 50%;
-  border-radius: 0;
+  object-position: var(--foot) center;
   opacity: 0;
 }
-.judge-video img.on {
+.judge-video img.current {
   opacity: 1;
 }
-.judge-video i {
-  left: var(--crop-x);
+.judge-video::after {
+  content: '';
   position: absolute;
-  width: 58px;
-  height: 58px;
-  margin: -29px 0 0 -29px;
-  border: 3px solid #ffd34d;
+  left: var(--foot);
+  top: var(--beam);
+  transform: translate(-50%, -50%);
+  width: 19%;
+  aspect-ratio: 1;
+  border: 2px solid #ffdc61;
   border-radius: 50%;
+  box-shadow: 0 0 0 1px #201c1440;
+}
+.landings.playing .judge-video::after {
   opacity: 0;
-  transform: scale(1.5);
-  transition:
-    opacity 0.25s,
-    transform 0.35s;
 }
-.judge-video i.on {
-  opacity: 1;
-  transform: none;
+.case-study .b-article .landing-pair h3:not(.b-gap-title) {
+  margin: var(--space-14) 0 var(--space-6);
 }
-.judge ol {
-  list-style: none;
-  margin: 0;
-  padding: var(--space-22) var(--space-26);
-  display: grid;
-  align-content: center;
-  gap: var(--space-24);
+.landing-pair p {
+  font-size: var(--type-story);
+  line-height: 1.55;
 }
-.judge li {
-  margin: 0;
-  opacity: 0.18;
-  transition: opacity 0.35s;
+#judge-toggle:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--accent-text);
+  font: 500 var(--type-detail)/1.4 var(--font-body);
+  min-height: var(--space-40);
+  margin-top: var(--space-8);
 }
-.judge li.on {
-  opacity: 1;
-}
-.judge li small {
-  display: block;
-  margin: 0 0 7px;
-  font: 500 var(--text-13)/1.4 var(--font-body);
-  letter-spacing: 0;
-  text-transform: none;
-  color: var(--muted);
-}
-.judge li b {
-  font-size: var(--text-18);
-  line-height: 1.4;
-  color: var(--ink);
-}
-.judge .tag {
-  display: inline-block;
-  padding: var(--space-8) 13px;
-  border-radius: var(--radius-media);
-  font-size: var(--text-15);
-  font-weight: 600;
-  background: #dfe8f5;
-  color: #2c4a78;
-  border: 1.5px solid #6c91c6;
-}
-#judge-label {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-10);
-}
-#judge-label .tag {
-  padding: 11px var(--space-16);
-  font-size: var(--text-18);
-  transition:
-    background 0.5s,
-    color 0.5s,
-    border-color 0.5s;
-}
-#judge-label .tag[hidden] {
-  display: none;
-}
-#judge-label .orange {
-  background: #fdeee2;
-  color: #8a4513;
-  border-color: #d68a4d;
-}
-#judge-label .green {
-  background: #d3ead8;
-  color: #1d5231;
-  border-color: #4c8f63;
-}
-#judge-label .out {
-  background: #f1f0ec;
-  color: #66655f;
-  border-color: #c9c6bd;
-}
-.judge .tag s {
-  font-weight: 400;
-}
-.judge figcaption {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: var(--space-24);
-  text-align: left;
-}
-#judge-toggle {
-  flex: none;
-  min-width: 52px;
-  padding: var(--space-6) 0;
-  text-align: right;
-  font-weight: 600;
-  color: var(--ink);
+#judge-toggle:hover span {
   text-decoration: underline;
   text-underline-offset: 3px;
-  cursor: pointer;
 }
-@container landing (max-width: 670px) {
-  .judge ol {
-    padding: var(--space-12);
-    gap: var(--space-10);
-  }
-  .judge li b {
-    font-size: var(--text-15);
-  }
-  .judge li small {
-    margin-bottom: var(--space-4);
-  }
-  #judge-label {
-    gap: var(--space-6);
-  }
-  #judge-label .tag {
-    padding: var(--space-5) var(--space-8);
-    font-size: var(--text-14);
-  }
-}
-@container landing (max-width: 459px) {
-  .judge-body {
-    grid-template-columns: 1fr;
-  }
+@media (max-width: 700px) {
   .judge-video {
-    aspect-ratio: 560/316;
+    aspect-ratio: 1.18;
   }
-  .judge-video i {
-    left: var(--frame-x);
+  .judge-video::after {
+    width: 23%;
   }
-  .judge ol {
-    padding: var(--space-16);
+  .landing-pair p {
+    font-size: var(--text-14);
   }
 }
 .colour-key {
@@ -325,12 +207,6 @@
   background: white;
   border: 2px dashed #c06a2b;
 }
-#judge-label .green {
-  background: #dcf0e5;
-  color: #205f43;
-  border-color: #378260;
-}
-
 .case-study .jump-story {
   margin: var(--space-20) 0 0;
 }
@@ -442,9 +318,7 @@
     gap: var(--space-16);
   }
 }
-#judge-toggle {
-  margin-left: auto;
-}
+
 .case-study .story-grid {
   display: grid;
   grid-template-columns: 1.13fr 1fr;
@@ -1025,17 +899,5 @@ cutline-view[data-part='panel'] {
   }
   .case-study .signals {
     padding: var(--space-12);
-  }
-  .judge-tabs button {
-    padding: var(--space-8);
-    font-size: var(--text-13);
-  }
-  .judge-tabs button {
-    flex: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .judge * {
-    transition: none !important;
   }
 }
