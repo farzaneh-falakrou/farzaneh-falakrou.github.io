@@ -3,21 +3,6 @@
 export const featuredCount = 3;
 export const projects = [
   {
-    slug: "splitsmart-case-study",
-    summary: "How I redesigned SplitSmart to help people see what they owe across groups, track shared expenses and settle up with fewer transfers.",
-    name: "*SplitSmart*",
-    plan: { asset: "SplitSmart", layers: ["Dashboard", "Budget", "Ledger"] },
-    year: "2026 redesign",
-    tags: ["Website", "UX Research", "Fintech"],
-    stats: "2 months",
-    image: "visuals/splitsmart-home-mock.png",
-    alt: "SplitSmart Overview dashboard shown on a MacBook Pro",
-    description: "An expense-splitting app for people juggling multiple groups at once. Splitwise, Tricount, and Venmo Groups all show the group's side of the ledger — *none show what it costs you personally*.",
-    teaser: "Every expense app tracks the group's money. SplitSmart tracks *yours*.",
-    backdrop: "#e0d8f7",
-    scale: 1.16,
-  },
-  {
     slug: 'shortlist_case_study',
     name: '*Shortlist*',
     plan: { asset: 'Shortlist', layers: ['Job ad', 'Ranking', 'Feedback'] },
@@ -31,6 +16,21 @@ export const projects = [
     teaser: 'I found more jobs. Which ones were *worth reading?*',
     backdrop: '#c4dbd3',
     scale: 1,
+  },
+  {
+    slug: "splitsmart-case-study",
+    summary: "How I redesigned SplitSmart to help people see what they owe across groups, track shared expenses and settle up with fewer transfers.",
+    name: "*SplitSmart*",
+    plan: { asset: "SplitSmart", layers: ["Dashboard", "Budget", "Ledger"] },
+    year: "2026 redesign",
+    tags: ["Website", "UX Research", "Fintech"],
+    stats: "2 months",
+    image: "visuals/splitsmart-home-mock.png",
+    alt: "SplitSmart Overview dashboard shown on a MacBook Pro",
+    description: "An expense-splitting app for people juggling multiple groups at once. Splitwise, Tricount, and Venmo Groups all show the group's side of the ledger — *none show what it costs you personally*.",
+    teaser: "Every expense app tracks the group's money. SplitSmart tracks *yours*.",
+    backdrop: "#e0d8f7",
+    scale: 1.16,
   },
   {
     slug: "dino_studio_case_study",
