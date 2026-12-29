@@ -92,7 +92,9 @@ function segment(center, title, caption, status, opacity) {
 }
 function scene(t) {
   const seek = phase(t, 5180, 6480);
-  const confirm = phase(t, 7130, 7300);
+  const firstClick = 2450,
+    secondClick = 7130;
+  const confirm = phase(t, secondClick, secondClick + 170);
   const elapsed = Math.min(5000, t) - 1500 * seek;
   const play = X(elapsed / 1000);
   const fade = phase(t, 0, 180) * (1 - phase(t, 9160, 9580));
@@ -107,7 +109,11 @@ function scene(t) {
     if (i % 10 === 0) text(i / 10 + 's', x, 323, canvas.clientWidth < 600 ? 28 : 21, token('muted'));
   }
   box(40, 334, 1000, 54, token('bg-3'));
-  segment(1.5, 'Split jump', 'AI suggestion', suggestion, fade * phase(t, 720, 1190));
+  if (t < firstClick) {
+    segment(1.5, 'Split jump', 'AI suggestion', suggestion, fade * phase(t, 720, 1190));
+  } else {
+    segment(1.5, '✓ Split jump', 'Approved by judge', approved, fade);
+  }
   // The prompt and the decision refer to the same moment in the recording.
   segment(3.5, 'Possible element?', '', possible, phase(t, 4090, 4510) * (1 - confirm));
   segment(3.5, '✓ Sissone', 'Added by judge', approved, fade * confirm);
@@ -118,13 +124,28 @@ function scene(t) {
   c.fillStyle = ink;
   c.fill(new Path2D('M-6 0 L6 0 L0 9Z'));
   c.restore();
-  c.save();
-  c.globalAlpha = fade * phase(t, 4750, 5100) * (1 - phase(t, 8040, 8420));
-  c.translate(
+  // Approve the first suggestion on landing, then rewind to check the gap.
+  pointer(
+    t,
+    firstClick,
+    489 + 68 * (1 - phase(t, 1850, 2340)),
+    374 + 38 * (1 - phase(t, 1850, 2340)) + 36 * phase(t, 2690, 3100),
+    phase(t, 1850, 2130) * (1 - phase(t, 2770, 3140)),
+  );
+  pointer(
+    t,
+    secondClick,
     1040 - 300 * seek + 149 * phase(t, 6480, 7020),
     358 - 66 * phase(t, 4740, 5120) + 82 * phase(t, 6480, 7020) + 36 * phase(t, 7490, 8120),
+    fade * phase(t, 4750, 5100) * (1 - phase(t, 8040, 8420)),
   );
-  const click = phase(t, 7020, 7130) - phase(t, 7130, 7300);
+}
+function pointer(t, press, x, y, opacity) {
+  if (!opacity) return;
+  c.save();
+  c.globalAlpha = opacity;
+  c.translate(x, y);
+  const click = phase(t, press - 110, press) - phase(t, press, press + 170);
   const scale = (canvas.clientWidth < 600 ? 1.55 : 1.1) * (1 - 0.25 * click);
   c.scale(scale, scale);
   const cursor = new Path2D('M0 0 L3 26 L9 20 L15 32 L20 29 L14 18 L23 17Z');
