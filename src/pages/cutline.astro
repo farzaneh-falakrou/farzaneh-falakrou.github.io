@@ -83,30 +83,29 @@ const sections = {
 
   <Fragment slot="research">
     <h2>Reviewing predictions <em>was harder than it needed to be.</em></h2>
-    <p>I tried reviewing a beam routine in Label Studio, a general-purpose annotation tool. I wanted to see how easily I could check each suggestion while following the routine.</p>
-    <CaseFigure caption="Labels above the video, timing below, suggestions on the right.">
-      <div class="audit-overview">
-        <img src="/cutline/visuals/status.jpg" alt="Label Studio with the movement choices, timeline and selected jump highlighted around the video." />
-        <span class="audit-overlay" aria-hidden="true">
-          <span class="mark" style="left:0.4%;top:7.6%;width:43%;height:4.7%"></span>
-          <span class="mark" style="left:0.4%;top:85.7%;width:76.5%;height:9%"></span>
-          <span class="mark" style="left:77%;top:85%;width:22.7%;height:5.4%"></span>
-        </span>
+    <p>I tried reviewing a beam routine in Label Studio, a general-purpose annotation tool. As the number of labels grew, I struggled to follow the routine, find the right label and keep track of what I’d already checked.</p>
+    <p>Could I just work through the suggestions one by one? Take these two jumps, one right after the other.</p>
+  <div class="jump-story cut-example">
+    <figure class="jump-pair">
+      <div class="flight">
+        <img alt="The gymnast performs a split jump." src="/cutline/visuals/split-jump.webp">
+        <img alt="She immediately jumps again, landing on one foot." src="/cutline/visuals/sissone.webp">
       </div>
-    </CaseFigure>
-    <p>As the number of labels grew, I kept losing my place. It was hard to follow the routine, tell what needed a closer look and pick up where I’d left off.</p>
+      <div class="predictions"><span>Split jump with a <span class="doubt">half turn<svg aria-hidden="true" viewBox="0 0 124 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M75 15C51 8 6 14 5 31S51 51 77 42C99 35 93 14 63 13C43 11 20 15 13 20"></path><path d="M96 15C96 5 114 1 116 10C119 19 103 20 104 29M104 35l-.4 1.3"></path></svg></span></span><span>No suggestion</span></div>
+      <figcaption>
+        <div><strong>Did she turn?</strong>Label Studio showed a confidence score for the whole jump. It didn’t tell me the half turn was the detail in doubt.</div>
+        <div><strong>Another jump?</strong>The second jump never appeared in the list. I could check every suggestion and still miss it.</div>
+      </figcaption>
+    </figure>
+  </div>
   <details class="review-evidence">
-    <summary>Explore the four usability issues</summary>
+    <summary>Explore three more issues</summary>
     <figure class="audit-example b-figure" id="audit-0">
       <figcaption><strong class="question">What came after this jump?</strong>Each movement label had its own row on the timeline. I had to scroll up and down to follow movements that happened seconds apart.</figcaption>
       <div class="detail-image"><img src="/cutline/visuals/rows.jpg" alt="Label Studio with label 5 selected in the list on the right. The timeline under the video shows only the lines for labels 36 to 40, and they look empty."><span class="audit-overlay" aria-hidden="true"><span class="mark" style="left:77%;top:80.6%;width:22.6%;height:5.2%"></span><span class="mark" style="left:0.4%;top:77%;width:11.5%;height:16%"></span></span></div>
     </figure><figure class="audit-example b-figure" id="audit-1">
       <figcaption><strong class="question">How do I find the right label?</strong>With hundreds of movement labels to choose from, the list pushed the video out of view. I had to rely on memory to tell two similar jumps apart.</figcaption>
       <div class="detail-image"><img src="/cutline/visuals/labels.jpg" alt="In Label Studio, the list of movement labels pushes the video player below the screen."><span class="audit-overlay" aria-hidden="true"><span class="mark" style="left:0.6%;top:7.6%;width:74%;height:7.8%"></span><span class="mark" style="left:20%;top:61%;width:46%;height:4.7%"></span></span></div>
-    </figure>
-    <figure class="audit-example">
-      <figcaption><strong class="question">What should I check on replay?</strong>“Jump” had a confidence score of 0.58. That number didn’t tell me what to look for on replay. Was it a split jump or a sissone?</figcaption>
-      <div class="audit-score"><img src="/cutline/visuals/status.jpg" alt="The selected Jump suggestion has a confidence score of 0.58." /></div>
     </figure>
     <figure class="audit-example b-figure" id="audit-2">
       <figcaption><strong class="question">What have I already checked?</strong><strong>Submit</strong> applied to the whole routine. A jump I’d checked and agreed with looked exactly like one I hadn’t watched yet. If I took a break, where would I pick up?</figcaption>
