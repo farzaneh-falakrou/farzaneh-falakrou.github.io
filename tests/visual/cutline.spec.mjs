@@ -36,10 +36,6 @@ test('Cutline keeps the two jumps, review examples and prototype links usable', 
     await expect(bird).toHaveClass(/sounding/);
     await page.locator('#birds').evaluate((el) => el.pause());
   }
-  await page.locator('summary').filter({ hasText: 'detector' }).click();
-  await page.locator('[data-seek="10.8"]').click();
-  await page.locator('#apply-mark').click();
-  await expect(page.locator('#apply-mark')).toHaveText('Undo');
   await page.locator('.b-hero-cta').click();
   await expect(page).toHaveURL(/#prototype$/);
   for (const field of ['birds', 'brain', 'beam']) {

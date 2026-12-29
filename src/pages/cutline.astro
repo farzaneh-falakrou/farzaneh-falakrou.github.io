@@ -248,29 +248,6 @@ const sections = {
     <p>For a neurologist reviewing a seizure, timing is only part of the question. Where in the brain did it begin?</p>
     <p>I paired the electrical signals with three views of the brain above the same timeline. A neurologist can compare activity across regions and correct both the suggested location and the start time.</p>
   <CaseFigure wide featured src="/cutline/visuals/try-brain.jpg" alt="Cutline shows three views of the brain above the electrode traces. The review panel has Left and Mesial temporal selected." caption="The vertical line marks where the detector says the seizure began. A reviewer can follow it across the traces to see which signals changed earlier." />
-  <details><summary>See where the detector got it wrong</summary>
-    <p>Three experts placed the start of this seizure on the right side at about 60 seconds. The detector I built suggested the left side, almost seven seconds later.</p>
-  <figure class="signals" id="signals" data-side="right">
-    <div class="brainrow">
-      <div class="brain-views"><video id="brain" playsinline="" muted="" preload="metadata" src="/cutline/visuals/brain.mp4" poster="/cutline/visuals/brain-poster.jpg" aria-label="Activity on a template brain synchronized with the traces"></video>
-        <div class="sides"><span>Left</span><span>From below</span><span>Right</span></div>
-      </div>
-      <div><small>Where and when did it begin?</small>
-        <button aria-pressed="true" data-seek="4">Experts <b>Right side · 60.0 s</b></button>
-        <button aria-pressed="false" data-seek="10.8">Detector <b>Left side · 66.8 s</b></button>
-      </div>
-    </div>
-    <canvas id="eeg" role="img" aria-label="Six bipolar traces from 56 to 71 seconds. Right onset marked 6.8 seconds before the left-sided prediction."></canvas>
-    <div class="transport"><button id="review-play">▶ Play</button><input id="seek" type="range" min="0" max="15" step="0.01" value="4" aria-label="Explore the recording from 56 to 71 seconds"><output id="clock">60.00 s</output></div>
-    <figcaption>Each wavy line is the signal from one small area of the brain. This example shows 6 of the 113 lines in the recording. The green line marks the experts’ answer and the orange line marks the detector’s. Positions on the brain are approximate. I added this comparison for the case study.</figcaption>
-    <div class="correction">
-      <div><strong>Try correcting the detector</strong><p id="onset" role="status">Detector’s answer: left side, 66.8 s</p></div>
-      <button id="apply-mark">Use the experts’ answer</button>
-    </div>
-    <figcaption>This is a simplified example. In Cutline, the reviewer drags the start time and chooses the side.</figcaption>
-  </figure>
-  <p>I compared four recordings from one patient. The detector chose a different side from the experts in three of them. That’s too few to say how accurate it is.</p>
-  </details>
     <Prototype />
   </Fragment>
 
