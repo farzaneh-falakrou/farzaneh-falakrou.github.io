@@ -14,8 +14,10 @@ test('Cutline keeps the two jumps, review examples and prototype links usable', 
   await expect(control).toHaveValue('0');
   await hero.locator('canvas').click();
   await expect(control).not.toHaveValue('0');
+  await expect(page.locator('.audit-overview img')).toBeVisible();
+  await expect(page.locator('.audit-example:visible')).toHaveCount(0);
   await page.locator('.review-evidence summary').click();
-  await expect(page.locator('.audit-example:visible')).toHaveCount(3);
+  await expect(page.locator('.audit-example:visible')).toHaveCount(4);
   const timeline = page.locator('cutline-view[data-part="full"]');
   await timeline.locator('#zoomFit').click();
   await expect(timeline.locator('#overview')).toHaveAttribute('aria-valuemax', '0.00');

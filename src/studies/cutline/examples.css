@@ -41,7 +41,6 @@
   font-size: var(--type-story);
 }
 .case-study .b-article .audit-example .question,
-.case-study .b-article .jump-pair strong,
 .intentions dt,
 .review-stories h4 {
   display: block;
@@ -61,9 +60,9 @@
 }
 .audit-overlay .mark {
   position: absolute;
-  border: clamp(1.5px, 0.26cqw, 3px) solid #d43f18;
+  border: clamp(1.5px, 0.26cqw, 3px) solid var(--accent-text);
   border-radius: var(--radius-4);
-  background: #ff5a3626;
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
 }
 .colour-key {
   display: grid;
@@ -132,84 +131,22 @@
   background: white;
   border: 2px dashed #c06a2b;
 }
-.case-study .jump-story {
-  margin: var(--space-20) 0 0;
+.audit-overview {
+  position: relative;
 }
-.case-study .jump-pair {
-  margin: 0 0 var(--space-24);
-  max-width: none;
-}
-.jump-pair .flight,
-.jump-pair .predictions,
-.jump-pair figcaption {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 5%;
-}
-.jump-pair .flight {
-  border-bottom: 2px solid var(--ink-2);
-}
-.jump-pair .flight img {
+.audit-overview img {
   display: block;
   width: 100%;
-  height: auto;
-  border: none;
-  border-radius: 0;
 }
-.jump-pair .predictions {
-  margin: var(--space-12) 0 var(--space-20);
-  font: 500 clamp(var(--text-13), 1.3vw, 16px)/1.25 var(--font-body);
+.audit-score {
+  overflow: hidden;
+  aspect-ratio: 4;
+  min-width: 0;
 }
-.jump-pair .predictions > span {
-  display: block;
-  align-content: center;
-  text-align: center;
-  padding: var(--space-9) var(--space-5);
-  background: #dce4ec;
-  color: #334e70;
-  border: 1px solid #7991ac;
-  border-radius: var(--radius-5);
-}
-.jump-pair .doubt {
-  display: inline-block;
-  position: relative;
-  white-space: nowrap;
-}
-.jump-pair .doubt svg {
-  position: absolute;
-  width: 175%;
+.case-study .audit-example .audit-score img {
+  width: 450%;
   max-width: none;
-  height: auto;
-  left: -15%;
-  top: 50%;
-  transform: translateY(-56%) rotate(-4deg);
-  color: #ab371d;
-  pointer-events: none;
-}
-@media (max-width: 600px) {
-  .jump-pair .predictions > span:first-child {
-    padding: 7px 14% var(--space-12);
-    line-height: 1.55;
-  }
-  .jump-pair .doubt {
-    display: block;
-    width: max-content;
-    margin: var(--space-6) auto 0;
-  }
-  .jump-pair .doubt svg {
-    transform: translateY(-49%) rotate(-4deg);
-  }
-}
-.jump-pair .predictions > span + span {
-  border: 1px dashed #898681;
-  color: #58554f;
-  background: none;
-}
-.case-study .jump-pair figcaption {
-  font: var(--text-16)/1.5 var(--font-body);
-  color: var(--ink-2);
-  text-align: left;
-  margin: 0;
+  transform: translate(-77.5%, -83.3%);
 }
 .case-study .audit-example {
   max-width: none;
