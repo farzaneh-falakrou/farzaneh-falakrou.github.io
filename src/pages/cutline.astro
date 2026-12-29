@@ -16,7 +16,7 @@ const metadata = {
 };
 const sections = {
   "context": "Context",
-  "problem": "The challenge",
+  "problem": "The task",
   "research": "Label Studio",
   "assumptions": "Design direction",
   "flow": "Flow and sketch",
@@ -35,8 +35,7 @@ const sections = {
   <Fragment slot="context">
     <h2>From recordings to <em>useful data</em></h2>
   <div class="story-grid cut-example"><div>
-    <p>Whether they’re studying an athlete’s movements, identifying bird calls or detecting seizures, researchers need to know <strong>what happened, when it started and when it ended.</strong></p>
-    <p>Marking and labelling those moments is called annotation. Researchers use the labels to find patterns and train models.</p>
+    <p>Researchers use labelled recordings to find patterns and train models. The work of marking and naming moments in a recording is called <strong>annotation.</strong></p>
     <h3>Where Cutline fits</h3>
     <p>Labelling hours of recordings by hand takes time. A model can make a first pass, but someone who knows the field still needs to check its work.</p>
     <p>Cutline is where that check happens. The corrections improve the dataset and can help train better models.</p>
@@ -66,38 +65,15 @@ const sections = {
   </Fragment>
 
   <Fragment slot="problem">
-    <h2>Watch <em>the landing.</em></h2>
-    <p>Imagine you’re judging a beam routine. In the air, a split jump and a sissone can look almost identical. In these two jumps, the landing tells you which is which.</p>
-    <div class="landings cut-example" id="judge">
-      <div class="landing-pair">
-        <div>
-          <div class="judge-video" role="img" aria-label="The gymnast lands with both feet on the beam.">
-            {[1, 2, 3, 4].map(n => <img src={`/cutline/visuals/landing-${n}.jpg`} alt="" class:list={{ current: n === 4 }} />)}
-          </div>
-          <h3>Two feet</h3>
-          <p>You confirm the model’s suggestion of a <strong>split jump</strong>.</p>
-        </div>
-        <div>
-          <div class="judge-video" role="img" aria-label="One foot lands on the beam while the other leg stays raised.">
-            {[4, 5, 6].map(n => <img src={`/cutline/visuals/landing-${n}.jpg`} alt="" class:list={{ current: n === 6 }} />)}
-          </div>
-          <h3>One foot</h3>
-          <p>The model suggests both labels. You choose <strong>sissone</strong>.</p>
-        </div>
-      </div>
-      <button type="button" id="judge-toggle" hidden>
-        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <path d="M3 9a7 7 0 1 1 1 5M3 3v6h6" />
-        </svg>
-        <span>Replay both</span>
-      </button>
-    </div>
-  <p class="hmw">How could I keep the judge’s attention on the movement while they corrected the label?</p>
+    <h2>What happened, <em>and when?</em></h2>
+    <p>A model can recognise a bird call and still cut off the first note. That’s why an expert needs to check both <strong>the label</strong> and <strong>the stretch of recording it covers.</strong></p>
+    <p>I chose gymnastics to explore that task. Imagine two jumps in quick succession on a balance beam. A judge has to identify each jump and pinpoint where one ends and the next begins.</p>
+    <p>To see what that takes, I tried reviewing a routine myself.</p>
   </Fragment>
 
   <Fragment slot="research">
     <h2>Two jumps. <em>One suggestion.</em></h2>
-    <p>To see how a judge might review a routine, I first tried Label Studio, a tool for labelling recordings. I loaded a beam video and the model’s suggested movements. Each label had its own row on the timeline, and I kept losing my place. What if I just followed the list of suggestions?</p>
+    <p>I started in Label Studio, a tool for labelling recordings. Each label had its own row on the timeline, and I kept losing my place. What if I just followed the list of suggestions?</p>
   <div class="jump-story cut-example">
     <figure class="jump-pair">
       <div class="flight">

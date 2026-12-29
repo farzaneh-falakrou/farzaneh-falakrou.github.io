@@ -163,34 +163,3 @@ for (const pick of picks) {
     link.firstElementChild.textContent = label;
   });
 }
-
-// Match the apex and touchdown of the two sequences. Leave both landings
-// visible until the reader asks to replay them.
-{
-  const comparison = el('judge');
-  const replay = el('judge-toggle');
-  const frames = [...comparison.querySelectorAll('.judge-video')].map((view) => [
-    ...view.querySelectorAll('img'),
-  ]);
-  let timer;
-  function show(step) {
-    const indices = [
-      [0, 0],
-      [1, 0],
-      [2, 1],
-      [3, 2],
-    ][step];
-    frames.forEach((sequence, i) =>
-      sequence.forEach((img, j) => img.classList.toggle('current', j === indices[i])),
-    );
-    const playing = step < 3;
-    comparison.classList.toggle('playing', playing);
-    replay.querySelector('span').textContent = playing ? 'Show landings' : 'Replay both';
-    if (playing) timer = setTimeout(() => show(step + 1), [320, 420, 1050][step]);
-  }
-  replay.hidden = false;
-  replay.onclick = () => {
-    clearTimeout(timer);
-    show(comparison.classList.contains('playing') ? 3 : 0);
-  };
-}
