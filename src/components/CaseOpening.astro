@@ -3,10 +3,12 @@ interface Props {
   eyebrow: string;
   measure?: 'regular' | 'long' | 'longest';
   insetArtwork?: boolean;
-  cover: string;
+  cover?: string;
   alt: string;
   action?: { href: string; label: string };
 }
+const custom = Astro.slots.has('artwork');
+if (custom === Boolean(Astro.props.cover)) throw Error('Provide either a cover image or an artwork slot.');
 const { measure = "regular", insetArtwork, eyebrow, cover, alt, action } = Astro.props;
 ---
 <div class="b-opening" data-measure={measure}>
@@ -18,7 +20,11 @@ const { measure = "regular", insetArtwork, eyebrow, cover, alt, action } = Astro
   </section>
   <div class:list={["b-cover", { "b-cover-inset": insetArtwork }]}>
     <div class="b-cover-body">
-      <img class="b-cover-image" src={cover} alt={alt} />
+      {custom ? (
+        <div class="b-cover-image" role="img" aria-label={alt}>
+          <slot name="artwork" />
+        </div>
+      ) : <img class="b-cover-image" src={cover} alt={alt} />}
     </div>
   </div>
 </div>

@@ -54,12 +54,19 @@ for (const [path, $] of pages) {
     assert.deepEqual($('.product-plan').toArray().map(el => $(el).attr('href')),
       work.filter(href => withPlans.has(href)), 'CAD rotation must follow homepage Work order');
   } else {
-    for (const selector of ['.b-opening h1', '.b-cover img', '.b-hero-sub', '.b-meta', '.b-toc', '.b-article', '.zoom-hint']) {
+    for (const selector of ['.b-opening h1', '.b-cover .b-cover-image', '.b-hero-sub', '.b-meta', '.b-toc', '.b-article', '.zoom-hint']) {
       assert.equal($(selector).length, 1, path + ' requires one ' + selector);
     }
-    assert.ok($('.b-cover img').attr('alt')?.trim(), path + ' needs descriptive cover alt text');
+    const artwork = $('.b-cover .b-cover-image');
+    assert.ok(artwork.is('img, [role="img"]'), path + ' needs an accessible cover');
+    const label = artwork.attr(artwork.is('img') ? 'alt' : 'aria-label');
+    assert.ok(label?.trim(), path + ' needs descriptive cover alt text');
     const next = routes.indexOf(path) % projects.length;
-    assert.equal($('.case-footer-cta').attr('href'), urls[next + 1]);
+    const nextLink = $('.case-footer-cta');
+    assert.equal(nextLink.length, 1, path + ' needs one next case study link');
+    assert.equal(nextLink.attr('href'), urls[next + 1]);
+    assert.equal(nextLink.clone().children().remove().end().text().trim(),
+      'View ' + projects[next].name.replaceAll('*', ''), path + ' next study label');
     for (const figure of $('figure.b-figure')) {
       assert.equal($(figure).children('figcaption').length, 1, path + ' requires one caption per figure');
     }
