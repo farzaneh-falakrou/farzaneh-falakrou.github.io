@@ -54,3 +54,21 @@ test('Cutline keeps the two jumps, review examples and prototype links usable', 
   await expect(page.locator('.try-shot img')).toBeFocused();
   expect(errors).toEqual([]);
 });
+
+test('Cutline keeps replay and review examples compact in narrow windows', async ({ page, viewport }) => {
+  const widths = viewport.width === 390 ? [390, 485, 584] : [620, 621, 768];
+  await page.goto('/cutline/');
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of widths) {
+    await page.setViewportSize({ width, height: 800 });
+    const video = await page.locator('.judge-video').boundingBox();
+    expect(video.height).toBeLessThan(330);
+    if (width >= 584) expect((await page.locator('#judge ol').boundingBox()).x).toBeGreaterThan(video.x);
+    for (const mode of ['single', 'panel']) {
+      await page.locator('[data-scenario="' + mode + '"]').press('Enter');
+      const panel = await page.locator('#review-example').boundingBox();
+      expect(panel.height).toBeLessThan(mode === 'single' ? 500 : 590);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+  }
+});

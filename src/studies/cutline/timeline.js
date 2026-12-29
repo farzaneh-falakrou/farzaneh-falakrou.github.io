@@ -5,8 +5,14 @@ const styles =
 :host{display:block;color:var(--ink);font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:white;border-radius:9px;overflow:hidden;text-align:left}
 .timeline{margin:0;border:0;padding:16px}
 .timeline-head,.overview-heading{flex-wrap:wrap;gap:8px}
-.inspector{border:0;overflow:visible}
-.review-action{position:static}
+/* Focus this illustration on the decision controls. */
+.inspector{border:0;overflow:visible;--s5:12px;--s4:12px;--s3:8px;--s2:6px}
+.review-filter,.sign-list{display:none}
+#parts{padding-top:var(--s1)}
+.part{padding:var(--s1) 0}
+.part-head{margin-bottom:var(--s1)}
+.name-line h3{font-size:17px}
+.review-action{position:static;margin-top:var(--s2)}
 #scroller{scrollbar-width:none;touch-action:pan-y}
 #track{touch-action:pan-y}
 #track button,.handle,#track #ruler,.overview-segment{pointer-events:none}
@@ -30,9 +36,8 @@ class CutlineView extends HTMLElement {
     if (key === 'panel') {
       const container = this.closest('.compare-review');
       const buttons = [...container.querySelectorAll('[data-scenario]')];
-      root.innerHTML =
-        '<style>.stack{display:grid}.state{grid-area:1/1;min-width:0;display:grid}.state[aria-hidden=true]{visibility:hidden}</style><div class="stack"></div>';
-      // Overlay both examples to keep the figure height stable. Isolate their IDs.
+      root.innerHTML = '<style>.state[aria-hidden=true]{display:none}</style><div class="stack"></div>';
+      // Isolate duplicate control IDs and let only the selected panel set the height.
       const panels = buttons.map((button) => {
         const state = document.createElement('div');
         state.className = 'state';

@@ -230,7 +230,10 @@ for (const pick of picks) {
     tabs.forEach((b, k) => b.setAttribute('aria-pressed', String(k === n)));
     el('judge-sees').textContent = c.sees;
     el('judge-does').textContent = c.does;
-    ring.style.left = c.foot[0] + '%';
+    // Reproject the landing from the portrait crop to the full 560 × 316 frame.
+    const x = c.foot[0];
+    ring.style.setProperty('--crop-x', x + '%');
+    ring.style.setProperty('--frame-x', 54.5 + ((x - 54.5) * (170 / 158)) / (560 / 316) + '%');
     ring.style.top = c.foot[1] + '%';
   };
   const finish = () => {

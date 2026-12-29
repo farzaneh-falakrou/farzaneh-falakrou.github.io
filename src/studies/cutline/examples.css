@@ -84,13 +84,19 @@
   border-color: var(--ink);
   color: #fff;
 }
+/* Keep the landing and the judge’s decision together at intermediate widths. */
+.case-study .judge {
+  container: landing / inline-size;
+  max-width: var(--width-article);
+}
 .judge-body {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  background: #fff;
-  border-radius: var(--radius-12);
+  grid-template-columns: 47% 1fr;
+  align-items: center;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
   overflow: hidden;
-  margin-bottom: var(--space-14);
+  margin-bottom: var(--space-8);
 }
 .judge-video {
   position: relative;
@@ -112,6 +118,7 @@
   opacity: 1;
 }
 .judge-video i {
+  left: var(--crop-x);
   position: absolute;
   width: 58px;
   height: 58px;
@@ -219,13 +226,37 @@
   text-underline-offset: 3px;
   cursor: pointer;
 }
-@media (max-width: 620px) {
+@container landing (max-width: 670px) {
+  .judge ol {
+    padding: var(--space-12);
+    gap: var(--space-10);
+  }
+  .judge li b {
+    font-size: var(--text-15);
+  }
+  .judge li small {
+    margin-bottom: var(--space-4);
+  }
+  #judge-label {
+    gap: var(--space-6);
+  }
+  #judge-label .tag {
+    padding: var(--space-5) var(--space-8);
+    font-size: var(--text-14);
+  }
+}
+@container landing (max-width: 459px) {
   .judge-body {
     grid-template-columns: 1fr;
   }
+  .judge-video {
+    aspect-ratio: 560/316;
+  }
+  .judge-video i {
+    left: var(--frame-x);
+  }
   .judge ol {
-    padding: var(--space-20);
-    gap: var(--space-16);
+    padding: var(--space-16);
   }
 }
 .colour-key {
@@ -563,7 +594,7 @@
   margin: 0;
 }
 .review-copy {
-  padding-top: var(--space-22);
+  padding-top: 0;
 }
 .review-switch {
   display: flex;
@@ -601,9 +632,12 @@
   display: block !important;
   visibility: hidden;
 }
-@media (max-width: 850px) {
+@media (max-width: 745px) {
   .case-study .compare-review {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .review-stories [data-story][hidden] {
+    display: none !important;
   }
   .review-copy {
     padding: 0;
