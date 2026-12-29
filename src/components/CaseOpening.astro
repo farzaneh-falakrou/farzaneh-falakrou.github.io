@@ -8,7 +8,9 @@ interface Props {
   action?: { href: string; label: string };
 }
 const custom = Astro.slots.has('artwork');
-if (custom === Boolean(Astro.props.cover)) throw Error('Provide either a cover image or an artwork slot.');
+// Interactive covers supply their own labelled image so controls stay outside role="img".
+const interactive = Astro.slots.has('media');
+if ([custom, interactive, Boolean(Astro.props.cover)].filter(Boolean).length !== 1) throw Error('Provide one cover image, artwork or media slot.');
 const { measure = "regular", insetArtwork, eyebrow, cover, alt, action } = Astro.props;
 ---
 <div class="b-opening" data-measure={measure}>
@@ -20,7 +22,7 @@ const { measure = "regular", insetArtwork, eyebrow, cover, alt, action } = Astro
   </section>
   <div class:list={["b-cover", { "b-cover-inset": insetArtwork }]}>
     <div class="b-cover-body">
-      {custom ? (
+      {interactive ? <slot name="media" /> : custom ? (
         <div class="b-cover-image" role="img" aria-label={alt}>
           <slot name="artwork" />
         </div>
