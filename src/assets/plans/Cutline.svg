@@ -1,0 +1,129 @@
+<svg viewBox="0 0 394 351" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+<g transform="translate(22 278)">
+<g stroke-width=".7" stroke-dasharray="3 3" opacity=".8">
+<path d="M0.0 12.51L0.0 -182.31" />
+<path d="M192.33 -73.78L192.33 -268.61" />
+<path d="M308.3 -21.75L308.3 -216.58" /></g>
+<g class="plan-plate"><g>
+<path fill="var(--plan-fill)" stroke-width=".68" d="M0.0 -3.58L115.97 48.46L308.3 -37.84L308.3 -34.26L115.97 52.03L0.0 -0.0Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--bg)" d="M0.0 -3.58L115.97 48.46L308.3 -37.84L192.33 -89.87L0.0 -3.58Z" />
+<path transform="scale(-1 1)" stroke-width="0.92" d=" M -115.97 52.03 L -115.97 48.46   M -115.97 48.46 L 1.36e-14 -3.57   M 0 0 L 3.11e-18 -3.57   M -115.97 52.03 L 1.36e-14 -4.44e-15   M -308.3 -34.26 L -308.3 -37.84   M -308.3 -37.84 L -192.33 -89.87   M -115.97 52.03 L -308.3 -34.26   M -115.97 48.46 L -308.3 -37.84   M 3.11e-18 -3.57 L -192.33 -89.87 " />
+<g class="plan-detail">
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-fill)" d="M21.21 -4.02L51.62 9.62L133.64 -27.18L103.24 -40.82L21.21 -4.02Z" />
+<path transform="scale(-1 1)" stroke-width="0.66" d=" M -51.62 10.07 L -51.62 9.62   M -51.62 9.62 L -21.21 -4.02   M -21.21 -3.57 L -21.21 -4.02   M -51.62 10.07 L -21.21 -3.57   M -133.64 -26.73 L -133.64 -27.18   M -133.64 -27.18 L -103.24 -40.82   M -51.62 10.07 L -133.64 -26.73   M -51.62 9.62 L -133.64 -27.18   M -21.21 -4.02 L -103.24 -40.82 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M51.62 -4.92L50.66 -5.27L49.56 -5.52L48.38 -5.67L47.15 -5.71L45.92 -5.63L44.76 -5.44L43.72 -5.15L42.82 -4.77L42.12 -4.31L41.64 -3.8L41.4 -3.26L41.42 -2.71L41.68 -2.17L42.19 -1.66L42.92 -1.21L43.83 -0.84L44.9 -0.56L46.07 -0.39L47.3 -0.32L48.52 -0.37L49.7 -0.54L50.79 -0.8L51.72 -1.16L52.48 -1.6L53.02 -2.1L53.31 -2.63L53.36 -3.19L53.16 -3.73L52.71 -4.25L52.04 -4.71L51.62 -4.92Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M52.33 -10.0L55.15 -8.73L101.82 -29.67L99.0 -30.94L52.33 -10.0Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M60.81 -6.19L62.93 -5.24L96.17 -20.15L94.05 -21.11L60.81 -6.19Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-wash)" d="M108.89 -43.36L139.3 -29.72L221.32 -66.52L190.92 -80.16L108.89 -43.36Z" />
+<path transform="scale(-1 1)" stroke-width="0.66" d=" M -139.3 -29.27 L -139.3 -29.72   M -139.3 -29.72 L -108.89 -43.36   M -108.89 -42.92 L -108.89 -43.36   M -139.3 -29.27 L -108.89 -42.92   M -221.32 -66.08 L -221.32 -66.52   M -221.32 -66.52 L -190.92 -80.16   M -139.3 -29.27 L -221.32 -66.08   M -139.3 -29.72 L -221.32 -66.52   M -108.89 -43.36 L -190.92 -80.16 " />
+<path stroke="none" fill-rule="evenodd" fill="var(--bg)" d="M139.3 -44.26L138.34 -44.61L137.25 -44.86L136.06 -45.01L134.83 -45.05L133.6 -44.97L132.44 -44.78L131.4 -44.49L130.5 -44.11L129.8 -43.65L129.32 -43.14L129.08 -42.6L129.1 -42.05L129.37 -41.51L129.87 -41.0L130.6 -40.55L131.52 -40.18L132.58 -39.91L133.75 -39.73L134.98 -39.66L136.21 -39.71L137.38 -39.88L138.47 -40.14L139.41 -40.5L140.16 -40.94L140.7 -41.44L141.0 -41.97L141.04 -42.53L140.84 -43.07L140.39 -43.59L139.72 -44.05L139.3 -44.26Z" />
+<path transform="scale(-1 1)" stroke-width="0.34" d=" M -129.06 -42.36 L -129.06 -41.78   M -141.06 -42.36 L -141.06 -41.78  M-129.06 -41.78 A6 2.69 180 0 1 -141.06 -41.78 M-139.3 -44.26 A6 2.69 180 0 1 -129.06 -42.36 M-129.06 -42.36 A6 2.69 180 0 1 -141.06 -42.36 M-141.06 -42.36 A6 2.69 180 0 1 -139.3 -44.26" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M140.01 -49.34L142.84 -48.07L189.5 -69.01L186.68 -70.28L140.01 -49.34Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M148.49 -45.53L150.61 -44.58L183.85 -59.49L181.73 -60.45L148.49 -45.53Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M66.47 15.1L69.3 16.37L101.82 1.78L99.0 0.51L66.47 15.1Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-wash)" d="M110.31 -8.37L121.62 -3.3L162.63 -21.7L151.32 -26.77L110.31 -8.37Z" />
+<path transform="scale(-1 1)" stroke-width="0.44" d=" M -121.62 -2.94 L -121.62 -3.3   M -121.62 -3.3 L -110.31 -8.37   M -110.31 -8.02 L -110.31 -8.37   M -121.62 -2.94 L -110.31 -8.02   M -162.63 -21.34 L -162.63 -21.7   M -162.63 -21.7 L -151.32 -26.78   M -121.62 -2.94 L -162.63 -21.34   M -121.62 -3.3 L -162.63 -21.7   M -110.31 -8.37 L -151.32 -26.78 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M120.21 -8.55L121.62 -7.92L147.08 -19.34L145.66 -19.97L120.21 -8.55Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M84.85 23.35L87.68 24.62L129.4 5.9L126.57 4.63L84.85 23.35Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-fill)" d="M128.69 -0.12L140.01 4.95L181.02 -13.45L169.71 -18.53L128.69 -0.12Z" />
+<path transform="scale(-1 1)" stroke-width="0.44" d=" M -140.01 5.31 L -140.01 4.95   M -140.01 4.95 L -128.69 -0.13   M -128.69 0.23 L -128.69 -0.13   M -140.01 5.31 L -128.69 0.23   M -181.02 -13.09 L -181.02 -13.45   M -181.02 -13.45 L -169.71 -18.53   M -140.01 5.31 L -181.02 -13.09   M -140.01 4.95 L -181.02 -13.45   M -128.69 -0.13 L -169.71 -18.53 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M138.59 -0.3L140.01 0.33L165.46 -11.09L164.05 -11.72L138.59 -0.3Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M103.24 31.6L106.07 32.87L133.64 20.5L130.81 19.23L103.24 31.6Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-wash)" d="M147.08 8.12L158.39 13.2L199.4 -5.2L188.09 -10.28L147.08 8.12Z" />
+<path transform="scale(-1 1)" stroke-width="0.44" d=" M -158.39 13.56 L -158.39 13.2   M -158.39 13.2 L -147.08 8.12   M -147.08 8.48 L -147.08 8.12   M -158.39 13.56 L -147.08 8.48   M -199.4 -4.84 L -199.4 -5.2   M -199.4 -5.2 L -188.09 -10.28   M -158.39 13.56 L -199.4 -4.84   M -158.39 13.2 L -199.4 -5.2   M -147.08 8.12 L -188.09 -10.28 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M156.98 7.95L158.39 8.58L183.85 -2.84L182.43 -3.48L156.98 7.95Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M167.58 -30.8L215.67 -9.23L282.14 -39.05L234.05 -60.62L167.58 -30.8Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--bg)" d="M202.94 -29.98L202.94 -25.54L227.34 -25.54L235.47 -25.54L236.17 -50.6L226.27 -50.6L225.57 -29.98L202.94 -29.98Z" /></g></g>
+<g transform="translate(298.40 -37.84)"><circle r="1.55" fill="currentColor" stroke="none" />
+<path d="M0 0l24 -12h22" stroke-width=".8" /><text x="50" y="-8" font-size="10.5" font-family="var(--font-label)" stroke="none" fill="currentColor">03</text></g></g>
+<g class="plan-plate"><g>
+<path fill="var(--plan-fill)" stroke-width=".68" d="M0.0 -85.8L115.97 -33.76L308.3 -120.06L308.3 -116.48L115.97 -30.19L0.0 -82.22Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--bg)" d="M0.0 -85.8L115.97 -33.76L308.3 -120.06L192.33 -172.09L0.0 -85.8Z" />
+<path transform="scale(-1 1)" stroke-width="0.92" d=" M -115.97 -30.19 L -115.97 -33.76   M -115.97 -33.76 L 1.36e-14 -85.79   M 7.16e-17 -82.22 L 7.47e-17 -85.79   M -115.97 -30.19 L 1.36e-14 -82.22   M -308.3 -116.48 L -308.3 -120.06   M -308.3 -120.06 L -192.33 -172.09   M -115.97 -30.19 L -308.3 -116.48   M -115.97 -33.76 L -308.3 -120.06   M 7.47e-17 -85.79 L -192.33 -172.09 " />
+<g class="plan-detail">
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-wash)" d="M20.51 -86.56L30.41 -82.12L201.53 -158.89L191.63 -163.34L20.51 -86.56Z" />
+<path transform="scale(-1 1)" stroke-width="0.44" d=" M -30.41 -81.67 L -30.41 -82.12   M -30.41 -82.12 L -20.51 -86.56   M -20.51 -86.11 L -20.51 -86.56   M -30.41 -81.67 L -20.51 -86.11   M -201.53 -158.45 L -201.53 -158.89   M -201.53 -158.89 L -191.63 -163.34   M -30.41 -81.67 L -201.53 -158.45   M -30.41 -82.12 L -201.53 -158.89   M -20.51 -86.56 L -191.63 -163.34 " />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M29.7 -88.41L33.23 -86.83L41.72 -90.63L38.18 -92.22L29.7 -88.41Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M43.84 -94.76L47.38 -93.17L60.1 -98.88L56.57 -100.47L43.84 -94.76Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M65.76 -104.59L69.3 -103.01L73.54 -104.91L70.0 -106.5L65.76 -104.59Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M76.37 -109.35L79.9 -107.77L89.09 -111.89L85.56 -113.48L76.37 -109.35Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M92.63 -116.65L96.17 -115.06L107.48 -120.14L103.94 -121.73L92.63 -116.65Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M125.16 -131.24L128.69 -129.66L145.66 -137.27L142.13 -138.86L125.16 -131.24Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M149.2 -142.03L152.74 -140.44L162.63 -144.89L159.1 -146.47L149.2 -142.03Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M164.76 -149.01L168.29 -147.42L176.07 -150.91L172.53 -152.5L164.76 -149.01Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M180.31 -155.99L183.85 -154.4L188.09 -156.31L184.56 -157.89L180.31 -155.99Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M73.54 -113.15L87.68 -106.81L89.09 -107.44L74.95 -113.78L73.54 -113.15Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M118.79 -133.46L132.94 -127.11L134.35 -127.75L120.21 -134.09L118.79 -133.46Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M40.3 -78.04L47.38 -74.87L48.3 -75.28L41.22 -78.45L40.3 -78.04Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M47.38 -81.22L50.91 -79.63L51.83 -80.04L48.3 -81.63L47.38 -81.22Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M54.45 -84.39L57.98 -82.8L58.9 -83.21L55.37 -84.8L54.45 -84.39Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M61.52 -87.56L65.05 -85.97L65.97 -86.39L62.44 -87.97L61.52 -87.56Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M68.59 -90.73L75.66 -87.56L76.58 -87.97L69.51 -91.14L68.59 -90.73Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M75.66 -93.91L79.2 -92.32L80.11 -92.73L76.58 -94.32L75.66 -93.91Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M82.73 -97.08L86.27 -95.49L87.19 -95.9L83.65 -97.49L82.73 -97.08Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M89.8 -100.25L93.34 -98.66L94.26 -99.08L90.72 -100.66L89.8 -100.25Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M96.87 -103.42L103.94 -100.25L104.86 -100.66L97.79 -103.83L96.87 -103.42Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M103.94 -106.59L107.48 -105.01L108.4 -105.42L104.86 -107.01L103.94 -106.59Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M111.02 -109.77L114.55 -108.18L115.47 -108.59L111.94 -110.18L111.02 -109.77Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M118.09 -112.94L121.62 -111.35L122.54 -111.77L119.01 -113.35L118.09 -112.94Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M125.16 -116.11L132.23 -112.94L133.15 -113.35L126.08 -116.53L125.16 -116.11Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M132.23 -119.29L135.76 -117.7L136.68 -118.11L133.15 -119.7L132.23 -119.29Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M139.3 -122.46L142.84 -120.87L143.75 -121.28L140.22 -122.87L139.3 -122.46Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M146.37 -125.63L149.91 -124.05L150.83 -124.46L147.29 -126.04L146.37 -125.63Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M153.44 -128.8L160.51 -125.63L161.43 -126.04L154.36 -129.22L153.44 -128.8Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M160.51 -131.98L164.05 -130.39L164.97 -130.8L161.43 -132.39L160.51 -131.98Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M167.58 -135.15L171.12 -133.56L172.04 -133.97L168.5 -135.56L167.58 -135.15Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M174.66 -138.32L178.19 -136.74L179.11 -137.15L175.57 -138.73L174.66 -138.32Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M181.73 -141.49L188.8 -138.32L189.72 -138.73L182.65 -141.91L181.73 -141.49Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M188.8 -144.67L192.33 -143.08L193.25 -143.49L189.72 -145.08L188.8 -144.67Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M195.87 -147.84L199.4 -146.25L200.32 -146.67L196.79 -148.25L195.87 -147.84Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M202.94 -151.01L206.47 -149.43L207.39 -149.84L203.86 -151.42L202.94 -151.01Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M210.01 -154.19L217.08 -151.01L218.0 -151.42L210.93 -154.6L210.01 -154.19Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-fill)" d="M53.74 -72.37L76.37 -62.22L113.14 -78.72L90.51 -88.87L53.74 -72.37Z" />
+<path transform="scale(-1 1)" stroke-width="0.63" d=" M -76.37 -61.68 L -76.37 -62.22   M -76.37 -62.22 L -53.74 -72.37   M -53.74 -71.84 L -53.74 -72.37   M -76.37 -61.68 L -53.74 -71.84   M -113.14 -78.18 L -113.14 -78.72   M -113.14 -78.72 L -90.51 -88.87   M -76.37 -61.68 L -113.14 -78.18   M -76.37 -62.22 L -113.14 -78.72   M -53.74 -72.37 L -90.51 -88.87 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M68.59 -70.42L71.42 -69.15L98.29 -81.21L95.46 -82.47L68.59 -70.42Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-fill)" d="M97.58 -92.04L120.21 -81.89L161.93 -100.61L139.3 -110.76L97.58 -92.04Z" />
+<path transform="scale(-1 1)" stroke-width="0.63" d=" M -120.21 -81.35 L -120.21 -81.89   M -120.21 -81.89 L -97.58 -92.04   M -97.58 -91.51 L -97.58 -92.04   M -120.21 -81.35 L -97.58 -91.51   M -161.93 -100.07 L -161.93 -100.61   M -161.93 -100.61 L -139.3 -110.76   M -120.21 -81.35 L -161.93 -100.07   M -120.21 -81.89 L -161.93 -100.61   M -97.58 -92.04 L -139.3 -110.76 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M112.43 -90.09L115.26 -88.82L147.08 -103.1L144.25 -104.37L112.43 -90.09Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-fill)" d="M192.33 -134.56L214.96 -124.4L246.07 -138.36L223.45 -148.51L192.33 -134.56Z" />
+<path transform="scale(-1 1)" stroke-width="0.63" d=" M -214.96 -123.87 L -214.96 -124.4   M -214.96 -124.4 L -192.33 -134.56   M -192.33 -134.02 L -192.33 -134.56   M -214.96 -123.87 L -192.33 -134.02   M -246.07 -137.83 L -246.07 -138.36   M -246.07 -138.36 L -223.45 -148.51   M -214.96 -123.87 L -246.07 -137.83   M -214.96 -124.4 L -246.07 -138.36   M -192.33 -134.56 L -223.45 -148.51 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M207.18 -132.6L210.01 -131.33L231.22 -140.85L228.4 -142.12L207.18 -132.6Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M147.78 -114.48L149.2 -113.84L154.15 -116.06L152.74 -116.7L147.78 -114.48Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M169.0 -104.96L170.41 -104.33L175.36 -106.55L173.95 -107.18L169.0 -104.96Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M155.56 -117.97L156.98 -117.33L161.93 -119.55L160.51 -120.19L155.56 -117.97Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M176.78 -108.45L178.19 -107.81L183.14 -110.04L181.73 -110.67L176.78 -108.45Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M163.34 -121.46L164.76 -120.82L169.71 -123.04L168.29 -123.68L163.34 -121.46Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M184.56 -111.94L185.97 -111.31L190.92 -113.53L189.5 -114.16L184.56 -111.94Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M171.12 -124.95L172.53 -124.31L177.48 -126.53L176.07 -127.17L171.12 -124.95Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M192.33 -115.43L193.75 -114.8L198.7 -117.02L197.28 -117.65L192.33 -115.43Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M178.9 -128.44L180.31 -127.8L185.26 -130.02L183.85 -130.66L178.9 -128.44Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M200.11 -118.92L201.53 -118.28L206.47 -120.51L205.06 -121.14L200.11 -118.92Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M152.74 -112.26L157.69 -110.04L159.1 -110.67L154.15 -112.89L152.74 -112.26Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M161.22 -108.45L166.17 -106.23L167.58 -106.86L162.63 -109.08L161.22 -108.45Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M187.38 -127.8L192.33 -125.58L193.75 -126.22L188.8 -128.44L187.38 -127.8Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M195.87 -124.0L200.82 -121.78L202.23 -122.41L197.28 -124.63L195.87 -124.0Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M111.68 -48.1L109.41 -47.22L115.97 -44.27L285.67 -120.42L280.58 -122.7L276.33 -122.7L273.19 -122.21L270.37 -121.57L265.34 -121.92L258.44 -123.11L253.04 -123.63L250.75 -122.76L249.74 -121.31L248.51 -119.96L248.41 -118.1L250.42 -115.3L252.33 -112.53L251.56 -110.97L249.09 -110.18L247.62 -108.94L247.09 -107.27L244.99 -106.31L240.9 -106.24L237.18 -106.01L234.75 -105.19L231.26 -104.85L225.05 -105.73L218.04 -106.98L212.67 -107.48L208.25 -107.56L202.97 -108.03L197.96 -108.37L196.09 -107.31L197.36 -104.84L198.84 -102.27L199.2 -100.2L200.22 -97.84L202.76 -94.8L204.53 -92.1L203.58 -90.62L201.49 -89.66L200.65 -88.13L200.2 -86.43L197.58 -85.7L192.99 -85.86L189.05 -85.72L186.44 -84.99L183.2 -84.54L178.69 -84.66L175.13 -84.35L173.66 -83.11L171.91 -81.99L167.48 -82.08L161.78 -82.73L157.72 -82.65L155.25 -81.85L152.24 -81.3L148.85 -80.91L147.63 -79.56L149.09 -77.0L150.48 -74.47L150.07 -72.75L149.53 -71.09L150.53 -68.74L151.44 -66.43L150.0 -65.17L147.23 -64.51L145.74 -63.28L145.34 -61.55L143.47 -60.49L139.69 -60.28L136.37 -59.86L134.43 -58.83L131.57 -58.21L126.28 -58.68L120.74 -59.26L117.63 -58.75L116.26 -57.47L114.43 -56.38L112.53 -55.33L112.59 -53.4L114.08 -50.83L114.06 -48.94L111.68 -48.1Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M89.8 -102.05L79.9 -97.61L86.27 -94.75L94.4 -94.59L160.87 -64.77L162.99 -65.72L96.52 -95.54L96.17 -99.19L89.8 -102.05Z" /></g></g>
+<g transform="translate(298.40 -120.06)"><circle r="1.55" fill="currentColor" stroke="none" />
+<path d="M0 0l24 -12h22" stroke-width=".8" /><text x="50" y="-8" font-size="10.5" font-family="var(--font-label)" stroke="none" fill="currentColor">02</text></g></g>
+<g class="plan-plate"><g>
+<path fill="var(--plan-fill)" stroke-width=".68" d="M0.0 -168.01L115.97 -115.98L308.3 -202.28L308.3 -198.7L115.97 -112.41L0.0 -164.44Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--bg)" d="M0.0 -168.01L115.97 -115.98L308.3 -202.28L192.33 -254.31L0.0 -168.01Z" />
+<path transform="scale(-1 1)" stroke-width="0.92" d=" M -115.97 -112.41 L -115.97 -115.98   M -115.97 -115.98 L 1.36e-14 -168.01   M 1.43e-16 -164.44 L 1.46e-16 -168.01   M -115.97 -112.41 L 1.36e-14 -164.44   M -308.3 -198.7 L -308.3 -202.28   M -308.3 -202.28 L -192.33 -254.31   M -115.97 -112.41 L -308.3 -198.7   M -115.97 -115.98 L -308.3 -202.28   M 1.46e-16 -168.01 L -192.33 -254.31 " />
+<g class="plan-detail">
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-wash)" d="M16.97 -169.1L115.97 -124.68L289.91 -202.73L190.92 -247.14L16.97 -169.1Z" />
+<path transform="scale(-1 1)" stroke-width="0.58" d=" M -115.97 -124.23 L -115.97 -124.68   M -115.97 -124.68 L -16.97 -169.1   M -16.97 -168.65 L -16.97 -169.1   M -115.97 -124.23 L -16.97 -168.65   M -289.91 -202.28 L -289.91 -202.73   M -289.91 -202.73 L -190.92 -247.14   M -115.97 -124.23 L -289.91 -202.28   M -115.97 -124.68 L -289.91 -202.73   M -16.97 -169.1 L -190.92 -247.14 " />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M127.99 -204.12L126.77 -204.59L125.41 -204.96L123.94 -205.23L122.38 -205.39L120.79 -205.44L119.2 -205.37L117.66 -205.19L116.2 -204.91L114.86 -204.52L113.67 -204.04L112.67 -203.49L111.88 -202.87L111.31 -202.2L110.99 -201.5L110.92 -200.79L111.11 -200.08L111.54 -199.39L112.22 -198.74L113.11 -198.15L114.2 -197.63L115.46 -197.19L116.86 -196.85L118.37 -196.61L119.94 -196.49L121.53 -196.47L123.11 -196.57L124.63 -196.79L126.06 -197.1L127.36 -197.52L128.49 -198.02L129.43 -198.6L130.16 -199.24L130.65 -199.92L130.89 -200.62L130.88 -201.34L130.62 -202.04L130.1 -202.72L129.36 -203.35L128.72 -203.76L127.99 -204.12Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M112.43 -204.12L111.55 -204.44L110.53 -204.66L109.44 -204.77L108.31 -204.77L107.21 -204.65L106.2 -204.43L105.33 -204.11L104.64 -203.71L104.16 -203.25L103.92 -202.76L103.93 -202.26L104.2 -201.77L104.7 -201.31L105.42 -200.93L106.31 -200.62L107.34 -200.41L108.44 -200.3L109.56 -200.31L110.66 -200.44L111.66 -200.67L112.52 -200.99L113.2 -201.4L113.66 -201.86L113.88 -202.35L113.84 -202.86L113.56 -203.35L113.04 -203.79L112.43 -204.12Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M128.69 -200.0L123.04 -197.46L125.86 -195.56L120.21 -191.75L89.8 -189.53L65.05 -187.94L63.64 -186.04L80.61 -185.41L116.67 -186.36L132.23 -188.26L141.42 -186.04L143.54 -181.28L117.38 -170.81L92.63 -157.8L83.44 -151.14L98.29 -155.27L121.62 -165.1L141.42 -171.45L164.76 -181.28L185.26 -191.12L203.65 -201.9L222.74 -211.1L231.93 -217.77L216.38 -213.32L189.5 -203.17L164.76 -190.8L154.15 -191.75L149.2 -195.88L153.44 -202.85L155.56 -219.04L154.15 -226.65L149.91 -226.01L146.37 -214.91L141.42 -201.27L132.94 -198.73L128.69 -200.0Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--bg)" d="M140.01 -192.65L125.86 -191.38L132.94 -190.12L144.25 -190.75L145.66 -195.83L142.84 -199.0L140.01 -192.65Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M98.29 -140.63L101.82 -139.04L258.8 -209.47L255.27 -211.06L98.29 -140.63Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M109.6 -136.87L121.62 -131.47L126.93 -139.24L109.6 -136.87Z" />
+<path stroke="none" fill-rule="evenodd" fill="var(--plan-mid)" d="M134.35 -143.44L135.76 -142.8L267.99 -202.13L266.58 -202.77L134.35 -143.44Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M134.35 -143.79L135.76 -143.16L193.04 -168.86L191.63 -169.49L134.35 -143.79Z" />
+<path stroke="none" fill-rule="evenodd" fill="currentColor" d="M196.58 -171.44L195.62 -171.79L194.52 -172.04L193.33 -172.19L192.1 -172.22L190.88 -172.15L189.72 -171.96L188.67 -171.67L187.78 -171.28L187.07 -170.83L186.59 -170.32L186.36 -169.78L186.37 -169.22L186.64 -168.68L187.15 -168.18L187.88 -167.73L188.79 -167.36L189.86 -167.08L191.03 -166.91L192.25 -166.84L193.48 -166.89L194.66 -167.05L195.74 -167.32L196.68 -167.68L197.43 -168.12L197.97 -168.62L198.27 -169.15L198.32 -169.71L198.12 -170.25L197.67 -170.77L196.99 -171.23L196.58 -171.44Z" /></g></g>
+<g transform="translate(298.40 -202.28)"><circle r="1.55" fill="currentColor" stroke="none" />
+<path d="M0 0l24 -12h22" stroke-width=".8" /><text x="50" y="-8" font-size="10.5" font-family="var(--font-label)" stroke="none" fill="currentColor">01</text></g></g>
+<g stroke-width=".7" stroke-dasharray="3 3" opacity=".8">
+<path d="M115.97 64.54L115.97 -130.28" /></g></g>
+<path d="M26 20h12m-6 -6v12M349 322h12m-6 -6v12" stroke-width=".7" /></svg>

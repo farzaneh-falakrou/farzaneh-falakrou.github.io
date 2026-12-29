@@ -19,6 +19,7 @@ export const projects = [
   },
   {
     slug: 'cutline',
+    plan: { asset: 'Cutline', layers: ['Replay', 'Timeline', 'Review'] },
     name: '*Cutline*',
     summary: 'How I designed and built a workspace for experts to check AI suggestions, correct labels and find missed events in recordings.',
     year: '2026',
