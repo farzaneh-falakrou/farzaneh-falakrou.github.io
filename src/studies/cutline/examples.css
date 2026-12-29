@@ -87,11 +87,10 @@
 /* Keep the landing and the judge’s decision together at intermediate widths. */
 .case-study .judge {
   container: landing / inline-size;
-  max-width: var(--width-article);
 }
 .judge-body {
   display: grid;
-  grid-template-columns: 47% 1fr;
+  grid-template-columns: min(47%, 340px) 1fr;
   align-items: center;
   background: var(--surface);
   border-radius: var(--radius-panel);
@@ -592,9 +591,6 @@
 .compare-review figcaption {
   grid-column: 1/-1;
   margin: 0;
-}
-.review-copy {
-  padding-top: 0;
 }
 .review-switch {
   display: flex;
