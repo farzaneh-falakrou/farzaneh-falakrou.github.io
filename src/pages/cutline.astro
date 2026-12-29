@@ -16,7 +16,7 @@ const metadata = {
 };
 const sections = {
   "context": "Context",
-  "problem": "The task",
+  "problem": "The problem",
   "research": "Label Studio",
   "assumptions": "Design direction",
   "flow": "Flow and sketch",
@@ -65,15 +65,25 @@ const sections = {
   </Fragment>
 
   <Fragment slot="problem">
-    <h2>What happened, <em>and when?</em></h2>
-    <p>A model can recognise a bird call and still cut off the first note. That’s why an expert needs to check both <strong>the label</strong> and <strong>the stretch of recording it covers.</strong></p>
-    <p>I chose gymnastics to explore that task. Imagine two jumps in quick succession on a balance beam. A judge has to identify each jump and pinpoint where one ends and the next begins.</p>
-    <p>To see what that takes, I tried reviewing a routine myself.</p>
+    <h2>AI labels are fast, <em>but someone has to check them.</em></h2>
+    <p>An AI model can suggest what happened in a recording and when. It can also misidentify an event, get its timing wrong or miss it altogether.</p>
+    <p>When those labels become training data, the next model can learn the same mistakes.</p>
+    <h3>Take gymnastics, for example.</h3>
+    <p>Cutline works with different kinds of recordings. I chose gymnastics to explore what reviewing AI predictions looks like in practice.</p>
+    <p>Imagine you’re a judge reviewing a beam routine. The model suggests a name for each movement it spots, when it starts and ends, and a possible score deduction.</p>
+    <p>As you watch the routine, you have four ways to respond.</p>
+    <ul class="review-actions">
+      <li><strong>Approve</strong> suggestions that are correct.</li>
+      <li><strong>Correct</strong> the movement name, timing or deduction.</li>
+      <li><strong>Reject</strong> a suggestion if there’s no movement to score.</li>
+      <li><strong>Add</strong> movements the model missed.</li>
+    </ul>
+    <div class="b-quote">How might we help experts check AI suggestions quickly and correct them easily, so the labels can train better models?</div>
   </Fragment>
 
   <Fragment slot="research">
     <h2>Two jumps. <em>One suggestion.</em></h2>
-    <p>I started in Label Studio, a tool for labelling recordings. Each label had its own row on the timeline, and I kept losing my place. What if I just followed the list of suggestions?</p>
+    <p>I tried reviewing a beam routine in Label Studio, a tool for labelling recordings. Each label had its own row on the timeline, and I kept losing my place. What if I just followed the list of suggestions?</p>
   <div class="jump-story cut-example">
     <figure class="jump-pair">
       <div class="flight">
