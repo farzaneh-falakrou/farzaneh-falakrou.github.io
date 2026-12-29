@@ -36,9 +36,11 @@ sheet.src = '/cutline/visuals/jumps.webp';
 const theme = getComputedStyle(root);
 const token = (name) => theme.getPropertyValue('--' + name).trim();
 const ink = token('ink'),
-  bg = token('bg'),
-  rust = token('accent-text'),
-  green = '#305743';
+  bg = token('bg');
+// Match the light Cutline workspace, independent of the portfolio theme.
+const suggestion = { fill: '#dfe9f6', edge: '#6d90c4', ink: '#3d5d8b' };
+const possible = { fill: '#fff', edge: '#c06a2b', ink: '#8a4a20' };
+const approved = { fill: '#dcf0e5', edge: '#378260', ink: '#205f43' };
 const clamp = (t) => Math.max(0, Math.min(1, t));
 const ease = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
 const phase = (t, a, b) => ease((t - a) / (b - a));
@@ -71,24 +73,26 @@ function box(x, y, w, h, color) {
   c.fillStyle = color;
   c.fillRect(x, y, w, h);
 }
-function segment(a, b, title, who, color, progress) {
-  if (progress <= 0) return;
-  const x = X(a),
-    w = X(b) - x;
+function segment(center, title, caption, status, opacity) {
+  if (opacity <= 0) return;
+  const x = X(center);
   c.save();
+  c.globalAlpha = opacity;
   c.beginPath();
-  c.rect(x, 324, w * progress, 106);
-  c.clip();
-  box(x, 334, w, 52, color);
-  text(title, x + w / 2, 372, 35, 'white');
+  c.roundRect(x - 174, 334, 348, 54, 9);
+  c.fillStyle = status.fill;
+  c.fill();
+  c.lineWidth = canvas.clientWidth < 600 ? 4 : 2.5;
+  c.strokeStyle = status.edge;
+  if (status === possible) c.setLineDash([11, 6]);
+  c.stroke();
+  text(title, x, 373, 35, status.ink);
+  if (caption) text(caption, x, 424, canvas.clientWidth < 600 ? 32 : 25, status.ink);
   c.restore();
-  c.globalAlpha *= phase(progress, 0.75, 1);
-  text(who, x + w / 2, 424, canvas.clientWidth < 600 ? 32 : 25, color);
-  c.globalAlpha = 1;
 }
 function scene(t) {
-  const seek = phase(t, 5180, 6480),
-    drag = phase(t, 6810, 7810);
+  const seek = phase(t, 5180, 6480);
+  const confirm = phase(t, 7130, 7300);
   const elapsed = Math.min(5000, t) - 1500 * seek;
   const play = X(elapsed / 1000);
   const fade = phase(t, 0, 180) * (1 - phase(t, 9160, 9580));
@@ -102,12 +106,12 @@ function scene(t) {
     box(x, 287, 1, i % 10 === 0 ? 13 : i % 5 === 0 ? 9 : 5, token('muted'));
     if (i % 10 === 0) text(i / 10 + 's', x, 323, canvas.clientWidth < 600 ? 28 : 21, token('muted'));
   }
-  box(40, 334, 1000, 52, token('bg-3'));
+  box(40, 334, 1000, 54, token('bg-3'));
+  segment(1.5, 'Split jump', 'AI suggestion', suggestion, fade * phase(t, 720, 1190));
+  // The prompt and the decision refer to the same moment in the recording.
+  segment(3.5, 'Possible element?', '', possible, phase(t, 4090, 4510) * (1 - confirm));
+  segment(3.5, '✓ Sissone', 'Added by judge', approved, fade * confirm);
   c.save();
-  c.globalAlpha = fade;
-  segment(0.78, 2.22, 'Split jump', 'AI suggestion', green, phase(t, 720, 1190));
-  c.globalAlpha = fade;
-  segment(2.78, 4.22, 'Sissone', 'Added by judge', rust, drag);
   c.globalAlpha = fade * (1 - 0.85 * phase(t, 6480, 6840));
   box(play - 1, 286, 2, 48, ink);
   c.translate(play, 286);
@@ -117,10 +121,11 @@ function scene(t) {
   c.save();
   c.globalAlpha = fade * phase(t, 4750, 5100) * (1 - phase(t, 8040, 8420));
   c.translate(
-    1040 - 300 * seek - 144 * phase(t, 6480, 6790) + 288 * drag,
-    358 - 66 * phase(t, 4740, 5120) + 59 * phase(t, 6380, 6790) + 26 * phase(t, 7770, 8320),
+    1040 - 300 * seek + 149 * phase(t, 6480, 7020),
+    358 - 66 * phase(t, 4740, 5120) + 82 * phase(t, 6480, 7020) + 36 * phase(t, 7490, 8120),
   );
-  const scale = canvas.clientWidth < 600 ? 1.55 : 1.1;
+  const click = phase(t, 7020, 7130) - phase(t, 7130, 7300);
+  const scale = (canvas.clientWidth < 600 ? 1.55 : 1.1) * (1 - 0.25 * click);
   c.scale(scale, scale);
   const cursor = new Path2D('M0 0 L3 26 L9 20 L15 32 L20 29 L14 18 L23 17Z');
   c.strokeStyle = bg;
