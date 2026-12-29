@@ -1,0 +1,155 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import CaseOpening from '../components/CaseOpening.astro';
+import Clippings from '../studies/shortlist/Clippings.astro';
+import '../studies/shortlist/illustrations.css';
+
+const metadata = {
+  Role: ['Product designer', 'Developer'],
+  Team: 'Solo project',
+  Year: '2026',
+  Type: 'Web app',
+  Status: 'In personal use',
+};
+const sections = {
+  "vb-problem": "The problem",
+  "vb-dashboard": "The first dashboard",
+  "vb-questions": "The redesign",
+  "vb-control": "Staying in control",
+  "vb-use": "In use",
+  "vb-next": "What’s next"
+};
+---
+<Layout>
+<CaseStudy id="shortlist" metadata={metadata} sections={sections}>
+  <CaseOpening slot="opening" eyebrow="Case study · Shortlist · 2026" alt="A product design job for an editorial team rises to the top of a stack of newspaper clippings.">
+    <Fragment slot="title"><span class="b-sentence">I found more jobs.</span> <span class="b-sentence">Which ones were <em>worth reading?</em></span></Fragment>
+    <Clippings slot="artwork" />
+    I built Shortlist to bring job ads into one place. AI checks the requirements and ranks the matches. I can see why a job made the list or bring back one that didn’t.
+  </CaseOpening>
+
+  <Fragment slot="vb-problem">
+    <h2>Too many places <em>to look.</em></h2>
+    <p>Looking for a design job was starting to feel like a job of its own. The openings were scattered across job boards and company sites, so I kept doing the rounds: same sites, same searches, a lot of the same ads. And then I’d stumble on a good one I’d missed.</p>
+    <p>I wanted one place to look.</p>
+  </Fragment>
+
+  <Fragment slot="vb-dashboard">
+    <h2>One list, <em>too much noise.</em></h2>
+    <p>So I built one. My first dashboard collected the openings in a single list and filtered them by keyword. I stopped hopping between sites, but now I was scrolling past jobs that had nothing to do with me.</p>
+    <p>The trouble was the keywords. “Product designer” can mean someone who designs apps. In Germany, it can also mean someone who draws machine parts.</p>
+    <p>I could add a rule for that mix-up, then another for the next one. But my filters would still just be looking for matching words. I only had to read these two ads to know which was for me.</p>
+    <figure class="b-figure evidence">
+    <div class="cuttings">
+    <div class="cutting">
+    <div class="news">
+    <div class="mast">Alder Press</div>
+    <strong><mark>Product Designer</mark></strong>
+    <div class="sentence">Design software for<br><i>editors.<svg aria-hidden="true" viewBox="0 0 170 74" preserveAspectRatio="none"><path pathLength="1" stroke-dasharray="1 1" d="M142 10C105 -4 9 2 4 38S135 82 164 43C184 9 102 -4 45 12"/></svg></i></div>
+    </div>
+    <div class="verdict">Digital design<br><span>Software for editors.</span></div>
+    </div><div class="cutting">
+    <div class="news">
+    <div class="mast">Quill Works</div>
+    <strong>Technical<br><mark>Product Designer</mark></strong>
+    <div class="sentence">Draw parts for<br><i>machinery.<svg aria-hidden="true" viewBox="0 0 170 74" preserveAspectRatio="none"><path pathLength="1" stroke-dasharray="1 1" d="M5 61Q72 55 163 62"/></svg></i></div>
+    </div>
+    <div class="verdict">Mechanical design<br><span>Drawings for manufacturing.</span></div>
+    </div></div>
+    <figcaption>Both matched “product designer”. Only one was for me.</figcaption>
+    </figure>
+  </Fragment>
+
+  <Fragment slot="vb-questions">
+    <h2>I stopped matching words and <em>started asking questions.</em></h2>
+    <p>When I read an ad, I don’t look for the words “product designer”. I try to work out what the job really is. What would I be making? Could I do it from where I live? Would I be good at it?</p>
+    <p>A keyword can’t answer those questions, but AI can read the ad and try. So I wrote my questions down and had it answer them for each job. Here are a few.</p>
+    <div class="questions">
+    <div><h3><span>Filtering</span>Which jobs stay?</h3><ul><li>Do I meet the must-haves?</li><li>Going by the title and the years they ask for, is the level realistic for me?</li><li>If it says “remote”, can I really do it from where I live?</li><li>Based on the description, is the work in my field?</li></ul></div>
+    <div><h3><span>Ranking</span>Which do I read first?</h3><ul><li>How well do the daily tasks and tools match what I do?</li><li>Is it the kind of design work I want to do?</li></ul></div>
+    </div>
+    <p>This is what that looks like on one ad.</p>
+    <figure class="b-figure wide reading" aria-label="One job ad and four of the answers AI gave about it">
+    <div class="ad"><div class="ad-head"><div class="mast">Banking app</div><div class="ad-title">UI Designer</div></div>
+    <div class="ask"><p class="line"><mark>Design the interface</mark> for a mobile banking app.</p><div class="answer"><span class="job-of">Filtering</span><span class="q">Is the work in my field?</span><span class="a"><b>Yes.</b> Digital product design.</span></div></div>
+    <div class="ask"><p class="line">This role is remote, but <mark>you must be based in Germany.</mark></p><div class="answer"><span class="job-of">Filtering</span><span class="q">Can I work from where I live?</span><span class="a"><b>Yes.</b> I live in Germany.</span></div></div>
+    <div class="ask"><p class="line">Turn requirements into <mark>wireframes, user flows and prototypes,</mark> and look after the design system.</p><div class="answer rank"><span class="job-of ranking">Ranking</span><span class="q">How well do my skills match?</span><span class="a"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:19%"></i></span>Strong</span></span></div></div>
+    <div class="ask"><p class="line"><mark>Design polished screens for mobile and web,</mark> and improve them through user testing.</p><div class="answer rank"><span class="job-of ranking">Ranking</span><span class="q">How closely does this match the work I want?</span><span class="a"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:79%"></i></span>Strong</span></span></div></div>
+    </div>
+    <figcaption>Two answers determine whether the job stays. The other two help decide where it ranks.</figcaption>
+    </figure>
+    <p>This role passed both checks, so it went into <em class="tab-name">For you</em>. The two strong matches put it near the top. I kept jobs that didn’t pass in <em class="tab-name">Rejected</em> so I could still review them.</p>
+    <figure class="b-figure">
+    <div class="stage"><div class="app list"><div class="tabline"><strong><svg viewBox="0 0 36 32" width="32" height="30" fill="currentColor" aria-hidden="true"><path d="M7 2H36L32 9H3ZM7 12H29L25 19H3ZM7 22H22L18 29H3Z"/></svg>Shortlist</strong><div class="active">For you</div><div class="">Rejected</div><span class="by">↓ Best fit first</span></div>
+    <div class="two"><table><thead><tr><th scope="col">Role</th><th scope="col">Fit</th></tr></thead><tbody>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">LL</span><div>UX/UI Designer <span class="arrow" aria-hidden="true">↗</span><small>Language-learning app</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:34%"></i></span>Strong</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">SC</span><div>UI/UX Designer <span class="arrow" aria-hidden="true">↗</span><small>Software company</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:20%"></i></span>Strong</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">PS</span><div>UX/UI Designer <span class="arrow" aria-hidden="true">↗</span><small>Property software</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:14%"></i></span>Strong</span></td></tr>
+    <tr class="open"><th scope="row"><div class="who"><span class="mono" aria-hidden="true">BA</span><div>UI Designer <span class="arrow" aria-hidden="true">↗</span><small>Banking app</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:85%"></i><i style="--w:0%"></i></span>Strong</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">AS</span><div>Brand Designer <span class="arrow" aria-hidden="true">↗</span><small>AI startup</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:64%"></i><i style="--w:0%"></i></span>Strong</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">PS</span><div>UX Designer, design system <span class="arrow" aria-hidden="true">↗</span><small>Public sector</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:24%"></i><i style="--w:0%"></i></span>Good</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">CB</span><div>Creative Designer, motion <span class="arrow" aria-hidden="true">↗</span><small>Car brand</small></div></div></th><td data-label="Fit"><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:41%"></i><i style="--w:0%"></i><i style="--w:0%"></i></span>Fair</span></td></tr>
+    </tbody></table>
+    <div class="why"><div class="why-role">UI Designer</div><div class="why-co">Banking app</div><div class="why-label">How it fits me</div><dl class="parts"><div><dt>Tasks and tools</dt><dd><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:19%"></i></span>Strong</span></dd></div><div><dt>Design work</dt><dd><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:100%"></i><i style="--w:79%"></i></span>Strong</span></dd></div></dl><div class="acts"><span class="bring solid">Open ad</span><span class="bring">Dismiss</span></div></div></div></div></div>
+    <figcaption>In this proposed design, the list shows the overall fit. The panel explains how the job matches my skills and preferences.</figcaption>
+    </figure>
+    <p>It took a few rounds to get the questions right. I tried them on a small batch of ads first and reworded them where the answers were off.</p>
+    <p class="own">And they’re never final. If I can put it into words, I can ask it, like whether a job is in an industry I care about. When my search changes, I can <em>add a question, reword it or drop it.</em></p>
+  </Fragment>
+
+  <Fragment slot="vb-control">
+    <h2>When it’s wrong, <em>I correct it.</em></h2>
+    <p>Even a good question can get a wrong answer, and it can go wrong both ways.</p>
+    <p>Sometimes Shortlist turns down a job I’d want. Every job in the <em class="tab-name">Rejected</em> tab shows why it’s there and, where possible, the line in the ad behind it. If I disagree, I bring it back.</p>
+    <figure class="b-figure">
+    <div class="stage"><div class="app list no"><div class="tabline"><strong><svg viewBox="0 0 36 32" width="32" height="30" fill="currentColor" aria-hidden="true"><path d="M7 2H36L32 9H3ZM7 12H29L25 19H3ZM7 22H22L18 29H3Z"/></svg>Shortlist</strong><div class="">For you</div><div class="active">Rejected</div></div>
+    <div class="two"><table><thead><tr><th scope="col">Role</th><th scope="col">Why it was rejected</th><th><span class="vh">Action</span></th></tr></thead><tbody>
+    <tr class="open"><th scope="row"><div class="who"><span class="mono" aria-hidden="true">FW</span><div>Graphic Designer <span class="arrow" aria-hidden="true">↗</span><small>Furniture webshop</small></div></div></th><td>Outside your area<small>Office near Berlin</small></td><td><span class="bring">Bring back</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">AC</span><div>Product Designer <span class="arrow" aria-hidden="true">↗</span><small>Air cargo containers</small></div></div></th><td>Not your field<small>AI was 58% sure</small></td><td><span class="bring">Bring back</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">MA</span><div>Product Designer <span class="arrow" aria-hidden="true">↗</span><small>Mobile app agency</small></div></div></th><td>US only<small>Remote, but not from here</small></td><td><span class="bring">Bring back</span></td></tr>
+    <tr><th scope="row"><div class="who"><span class="mono" aria-hidden="true">XR</span><div>Product Designer <span class="arrow" aria-hidden="true">↗</span><small>X-ray detectors</small></div></div></th><td>Not your field<small>AI was 97% sure</small></td><td><span class="bring">Bring back</span></td></tr>
+    </tbody></table>
+    <div class="why"><div class="why-role">Graphic Designer</div><div class="why-co">Furniture webshop</div><div class="why-label">Why it was rejected</div><p>AI read it as tied to a place outside your area.</p><p class="listed">Listed as: a town near Berlin, <mark>Remote</mark></p><span class="bring solid">Bring back</span></div></div></div></div>
+    <figcaption>The location in the ad triggered the rejection. The highlighted word “Remote” gives me a reason to bring it back.</figcaption>
+    </figure>
+    <p>Here, the AI saw an office outside my area and missed that remote work is possible. One click puts it back on my list.</p>
+    <p>And sometimes it recommends a job I don’t want. Then I dismiss it from the <em class="tab-name">For you</em> tab and say why. I can pick a reason or write my own.</p>
+    <figure class="b-figure">
+    <div class="stage"><div class="app turn-down">
+    <div class="turn-job"><div class="who"><span class="mono" aria-hidden="true">CB</span><div>Creative Designer, motion <span class="arrow" aria-hidden="true">↗</span><small>Car brand</small></div></div><span class="score"><span class="bars" aria-hidden="true"><i style="--w:100%"></i><i style="--w:41%"></i><i style="--w:0%"></i><i style="--w:0%"></i></span>Fair</span></div>
+    <div class="turn-form"><div class="turn-label">Why not?</div><div class="reasons"><span>Not my field</span><span>Location</span><span>Contract or pay</span><span>Company</span><span>Not interesting</span><span>Filled or closed</span></div>
+    <div class="turn-own"><span class="typed">Mostly animation, not product design</span><span class="bring solid">Dismiss</span></div></div>
+    </div></div>
+    <figcaption>I can choose a reason for dismissing a job or explain it in my own words.</figcaption>
+    </figure>
+    <p>Either way, I check the original ad before I decide. It’s always one click away.</p>
+  </Fragment>
+
+  <Fragment slot="vb-use">
+    <h2>What changed <em>for me?</em></h2>
+    <p>I used to start by deciding where to look. Now I open Shortlist and decide which job to read first. I’m finding roles I missed on my usual boards.</p>
+    <dl class="volume">
+    <div><dt>Listings assessed in one day</dt><dd>9,434</dd></div>
+    <div><dt>Questions asked per listing</dt><dd>16</dd></div>
+    </dl>
+    <p>I couldn’t read that many ads in a day. Writing the questions once meant Shortlist could take a closer look at jobs I might have skipped because of the title.</p>
+  </Fragment>
+
+  <Fragment slot="vb-next">
+    <h2>Learning <em>from my corrections.</em></h2>
+    <p>Shortlist remembers why I dismiss jobs or bring them back. When the same reason keeps coming up, it’s a sign that one of my filtering questions needs revisiting.</p>
+    <p>For example, if I repeatedly bring back remote jobs because an office address was mistaken for a location requirement, the filter should learn to distinguish between the two.</p>
+    <p>The next step is to have AI spot these patterns, suggest a revised question and test it against jobs I’ve already reviewed. I’d still have the final say.</p>
+    <ol class="planned" aria-label="Planned feedback steps">
+      <li>My corrections</li>
+      <li>AI suggests a change</li>
+      <li>Test against past decisions</li>
+      <li>I approve</li>
+    </ol>
+    <h3>How would I know it’s getting better?</h3>
+    <p>I’d review a random sample of jobs from both lists without seeing Shortlist’s decisions. Then I’d compare our choices to see how many jobs I would have wanted to read but the filter had rejected.</p>
+  </Fragment>
+
+</CaseStudy>
+</Layout>
