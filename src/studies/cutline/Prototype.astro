@@ -1,0 +1,27 @@
+<section id="prototype" class="cut-demo"><h3 id="try-title">Try a review yourself.</h3>
+ <div class="try-layout">
+  <div class="try-copy">
+
+
+   <p>I built Cutline so each field can have its own labels, signals and review controls. Pick a recording to see how the workspace changes, then open the demo to review and export your own corrections.</p>
+   <div class="try-picks" role="group" aria-label="Choose a recording to preview">
+    <button aria-pressed="true" data-studio="beam"><span>Balance beam</span><span>Catch the landing</span></button>
+    <button aria-pressed="false" data-studio="birds"><span>Birdsong</span><span>Find the first note</span></button>
+    <button aria-pressed="false" data-studio="brain"><span>Brain signals</span><span>Compare start times</span></button>
+   </div>
+  </div>
+  <figure class="try-shot b-figure">
+   <div class="detail-image"><img src="/cutline/visuals/try-beam.jpg" alt="The beam editor shows a pose overlay and the timing of the first landing."></div>
+   <figcaption><span id="try-caption" aria-live="polite">After the guided landing, look for a missing leap around 01:00 in this new routine.</span></figcaption>
+  </figure>
+  <div class="try-access">
+   <a class="launch" href="https://cutline-review.vercel.app/beam/" target="_blank" rel="noopener noreferrer"><span>Open beam demo</span><span aria-hidden="true">↗</span></a>
+   <p>Desktop recommended · Password required<br><a href="mailto:farzaneh.falakrou@gmail.com?subject=Cutline%20demo%20access">Email me for access</a></p>
+  </div>
+ </div>
+ <div class="sources">  <details><summary>Where the recordings came from</summary>
+  <p>I simulated suggestions from <a href="https://sdolivia.github.io/FineGym/">FineGym</a> labels (CC BY-NC 4.0) and <a href="https://zenodo.org/records/14191524">WABAD</a> annotations (CC BY 4.0). The opening beam example uses routine 1 (MVLZz2J6tcE). For the demo I aligned FineGym labels to <a href="https://commons.wikimedia.org/wiki/File:Carlotta_FERLITO_beam_-_2013_Antwerp_worlds_EF.webm">Don Olivero’s recording of Carlotta Ferlito</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>), trimmed and muted with a pose overlay.</p>
+  <p>The workspace with the gap prompts shows a second WABAD recording from 10 February 2022, 05:01. The forest recording is from WABAD site QR, 7 February 2022, 09:07. The spectrogram excerpt covers seconds 7–17. The green-backed sparrow photo is a crop of <a href="https://commons.wikimedia.org/wiki/File:Arremonops_chloronotus.jpg">Dominic Sherony’s image</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>). The preview includes a cropped <a href="https://commons.wikimedia.org/wiki/File:Myiopagis_viridicata.jpg">greenish elaenia photo by Alastair Rae</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>).</p>
+  <p>The brain comparison uses recording two from <a href="https://github.com/nemarDatasets/nm000402">Multi-Expert Seizure Annotation</a> (NEMAR nm000402, CC BY 4.0) and a line-length threshold detector. Cutline is a research prototype.</p>
+ <p>The Label Studio examples use the same recording by Don Olivero (CC BY 3.0) with labels I simulated.</p></details></div>
+</section>

@@ -1,0 +1,285 @@
+---
+import Layout from '../layouts/Layout.astro';
+import CaseStudy from '../components/CaseStudy.astro';
+import CaseOpening from '../components/CaseOpening.astro';
+import CaseFigure from '../components/CaseFigure.astro';
+import Jump from '../studies/cutline/Jump.astro';
+import Prototype from '../studies/cutline/Prototype.astro';
+import '../studies/cutline/examples.css';
+
+const metadata = {
+  Role: ['Product designer', 'Developer'],
+  Team: 'Independent',
+  Year: '2026',
+  Type: 'Web app',
+  Status: 'Working prototype',
+};
+const sections = {
+  "context": "Context",
+  "problem": "The challenge",
+  "research": "Label Studio",
+  "assumptions": "Design direction",
+  "flow": "Flow and sketch",
+  "missed": "Design decisions",
+  "evidence": "Beyond gymnastics"
+};
+---
+<Layout>
+<CaseStudy id="cutline" metadata={metadata} sections={sections}>
+  <CaseOpening slot="opening" eyebrow="Case study · Cutline · 2026" alt="A gymnast performs two jumps" action={{href:'#prototype',label:'See the prototype'}}>
+    <Fragment slot="title">Helping experts review and correct <em>AI predictions.</em></Fragment>
+    <Jump slot="media" />
+    AI suggests what happened in a recording and when. I designed and built Cutline so experts can check those suggestions, correct mistakes and add what the model missed.
+  </CaseOpening>
+
+  <Fragment slot="context">
+    <h2>From recordings to <em>useful data</em></h2>
+  <div class="story-grid cut-example"><div>
+    <p>Whether they’re studying an athlete’s movements, identifying bird calls or detecting seizures, researchers need to know <strong>what happened, when it started and when it ended.</strong></p>
+    <p>Marking and labelling those moments is called annotation. Researchers use the labels to find patterns and train models.</p>
+    <h3>Where Cutline fits</h3>
+    <p>Labelling hours of recordings by hand takes time. A model can make a first pass, but someone who knows the field still needs to check its work.</p>
+    <p>Cutline is where that check happens. The corrections improve the dataset and can help train better models.</p>
+  </div>
+  <svg viewBox="0 0 460 408" role="img" aria-label="The feedback loop" aria-describedby="cycle-desc" text-anchor="middle">
+      <desc id="cycle-desc">People label recordings to train a model. AI predicts events in new recordings. Experts use Cutline to review and correct predictions. The updated labels can feed back into training.</desc>
+      <defs>
+        <marker id="cycle-tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+          <path d="M0 0 L7 4 L0 8 Z" fill="var(--accent-text)"></path>
+        </marker>
+      </defs>
+      <g fill="none" stroke="var(--accent-text)" stroke-width="2" marker-end="url(#cycle-tip)">
+        <path d="M307 69 A155 155 0 0 1 378 151"></path>
+        <path d="M378 253 A155 155 0 0 1 307 337"></path>
+        <path d="M153 337 A155 155 0 0 1 82 264"></path>
+        <path d="M82 141 A155 155 0 0 1 153 69"></path>
+      </g>
+      <text x="230" y="36">Human-labelled<tspan x="230" dy="23">recordings</tspan></text>
+      <text x="385" y="197">Model<tspan x="385" dy="23">training</tspan></text>
+      <text x="230" y="360">AI predictions on<tspan x="230" dy="23">new recordings</tspan></text>
+      <rect x="3" y="156" width="154" height="93" rx="14" fill="var(--accent-text)"></rect>
+      <text x="80" y="181" fill="white" font-size="14" font-weight="700" letter-spacing="2">CUTLINE</text>
+      <text x="80" y="207" fill="white">Expert review<tspan x="80" dy="22">&amp; corrections</tspan></text>
+      <text x="236" y="194" style="font:var(--style-emphasis) var(--text-28) var(--font-heading)">Feedback<tspan x="236" dy="30">loop</tspan></text>
+    </svg>
+  </div>
+  </Fragment>
+
+  <Fragment slot="problem">
+    <h2>Watch <em>the landing.</em></h2>
+  <p>Take gymnastics. Imagine you’re a judge reviewing a beam routine. The model has marked a movement as a split jump. In the air, a sissone can look very similar. In these examples, the deciding detail is whether the gymnast lands on one foot or two.</p>
+  <figure class="wide judge cut-example" id="judge">
+    <div class="judge-tabs" role="group" aria-label="Choose an example">
+      <button type="button" aria-pressed="true">1. The AI is right</button><button type="button" aria-pressed="false">2. The AI is unsure</button>
+    </div>
+    <div class="judge-body">
+      <div class="judge-video" role="img" aria-label="A gymnast jumping on the beam, shown frame by frame up to the landing"><img src="/cutline/visuals/landing-1.jpg" alt=""><img src="/cutline/visuals/landing-2.jpg" alt=""><img src="/cutline/visuals/landing-3.jpg" alt=""><img src="/cutline/visuals/landing-4.jpg" alt=""><img src="/cutline/visuals/landing-5.jpg" alt=""><img src="/cutline/visuals/landing-6.jpg" alt=""><i aria-hidden="true"></i></div>
+      <ol>
+        <li><small id="judge-state">Suggested by the AI</small><span id="judge-label"><span class="tag">Split jump</span><span class="tag" hidden>Sissone</span></span></li>
+        <li><small>The judge replays the jump</small><b id="judge-sees">It lands on two feet.</b></li>
+        <li><small>The judge decides</small><b id="judge-does">Approve it.</b></li>
+      </ol>
+    </div>
+    <figcaption><button type="button" id="judge-toggle">Pause</button></figcaption>
+  </figure>
+  <p class="hmw">How could I keep the judge’s attention on the movement while they corrected the label?</p>
+  </Fragment>
+
+  <Fragment slot="research">
+    <h2>Two jumps. <em>One suggestion.</em></h2>
+    <p>To see how a judge might review a routine, I first tried Label Studio, a tool for labelling recordings. I loaded a beam video and the model’s suggested movements. Each label had its own row on the timeline, and I kept losing my place. What if I just followed the list of suggestions?</p>
+  <div class="jump-story cut-example">
+    <figure class="jump-pair">
+      <div class="flight">
+        <img alt="The gymnast performs a split jump." src="/cutline/visuals/split-jump.webp">
+        <img alt="She immediately jumps again, landing on one foot." src="/cutline/visuals/sissone.webp">
+      </div>
+      <div class="predictions"><span>Split jump with a <span class="doubt">half turn<svg aria-hidden="true" viewBox="0 0 124 54" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M75 15C51 8 6 14 5 31S51 51 77 42C99 35 93 14 63 13C43 11 20 15 13 20"></path><path d="M96 15C96 5 114 1 116 10C119 19 103 20 104 29M104 35l-.4 1.3"></path></svg></span></span><span>No suggestion</span></div>
+      <figcaption>
+        <div><strong>Did she turn?</strong>The model is unsure about the turn. I can’t tell that from the label.</div>
+        <div><strong>Where’s the label?</strong>The second jump never made the list. I could check every suggestion and miss it.</div>
+      </figcaption>
+    </figure>
+  </div>
+  <details class="review-evidence">
+    <summary>See the three issues I found in Label Studio</summary>
+    <figure class="audit-example b-figure" id="audit-0">
+      <figcaption><strong class="question">What came after this jump?</strong>Clicking a jump took me straight to the replay. But each movement label had its own row, and I could see only five of the 40 rows at once. I kept scrolling up and down to follow movements that happened seconds apart.</figcaption>
+      <div class="detail-image"><img src="/cutline/visuals/rows.jpg" alt="Label Studio with label 5 selected in the list on the right. The timeline under the video shows only the lines for labels 36 to 40, and they look empty."><span class="audit-overlay" aria-hidden="true"><span class="mark" style="left:77%;top:80.6%;width:22.6%;height:5.2%"></span><span class="mark" style="left:0.4%;top:77%;width:11.5%;height:16%"></span></span></div>
+    </figure><figure class="audit-example b-figure" id="audit-1">
+      <figcaption><strong class="question">How do I find the right label?</strong>The same labels that filled the timeline also appeared above the video. With hundreds to choose from, the list pushed the player out of view. I had to rely on memory to tell two similar jumps apart.</figcaption>
+      <div class="detail-image"><img src="/cutline/visuals/labels.jpg" alt="In Label Studio, the list of movement labels pushes the video player below the screen."><span class="audit-overlay" aria-hidden="true"><span class="mark" style="left:0.6%;top:7.6%;width:74%;height:7.8%"></span><span class="mark" style="left:20%;top:61%;width:46%;height:4.7%"></span></span></div>
+    </figure><figure class="audit-example b-figure" id="audit-2">
+      <figcaption><strong class="question">What have I already checked?</strong><strong>Submit</strong> applied to the whole routine. A jump I’d checked and agreed with looked exactly like one I hadn’t watched yet. If I took a break, where would I pick up?</figcaption>
+      <div class="detail-image"><img src="/cutline/visuals/status.jpg" alt="Label Studio with a jump selected on the right and a single Submit button below the timeline."><span class="audit-overlay" aria-hidden="true"><span class="mark" style="left:77%;top:85%;width:22.7%;height:5.4%"></span><span class="mark" style="left:63.8%;top:94.5%;width:13.8%;height:5.4%"></span></span></div>
+    </figure>
+  </details>
+  </Fragment>
+
+  <Fragment slot="assumptions">
+    <h2>What needed to <em>change?</em></h2>
+    <p>A judge knows what to look for in a landing. I wanted them to bring that expertise to the review without having to understand how the model works.</p>
+  <dl class="intentions cut-example">
+    <div>
+      <dt>Keep the routine in view</dt>
+      <dd class="detail-art"><svg viewBox="0 0 306 100" role="img" aria-label="An outlined window on the full timeline expands to show two movements in detail.">
+        <path d="M92 29L9 63H297L170 29Z" fill="#262018" opacity=".045"></path>
+        <path d="M92 29L9 63M170 29L297 63" stroke="#958d81" stroke-dasharray="3 3" fill="none"></path>
+        <rect x="3" y="9" width="300" height="19" rx="4" fill="#dad6ce"></rect>
+        <path d="M14 18H27M36 18H56M65 18H75M181 18H197M207 18H226M237 18H244M261 18H281" stroke="#708bae" stroke-width="8"></path>
+        <path d="M99 18H128" stroke="#ce894b" stroke-width="8"></path><path d="M139 18H164" stroke="#468264" stroke-width="8"></path>
+        <rect x="92" y="4" width="78" height="29" rx="5" stroke="#302e28" stroke-width="1.7" fill="none"></rect>
+        <rect x="9" y="62" width="140" height="31" rx="4" class="maybe"></rect><rect x="180" y="62" width="117" height="31" rx="4" class="yes"></rect>
+        <text x="79" y="82">Split jump</text><text x="238" y="82">Sissone</text>
+        <path d="M131 55v42" stroke="#312e28" stroke-width="1.5"></path><path d="M126 53h10l-5 7z" fill="#312e28"></path>
+      </svg></dd>
+    </div>
+    <div>
+      <dt>Make uncertainty clear</dt>
+      <dd class="detail-art"><svg viewBox="0 0 306 100" role="img" aria-label="Split jump stays the same while the judge chooses between a half turn and no turn.">
+        <path d="M105 50H128Q140 50 140 38V32Q140 22 152 22H176M128 50Q140 50 140 62V68Q140 78 152 78H176" fill="none" stroke="#938e84" stroke-width="1.4"></path>
+        <rect x="5" y="33" width="103" height="34" rx="4" fill="#dedad1" stroke="#bdb6aa"></rect>
+        <text x="56" y="55">Split jump</text>
+        <rect x="176" y="7" width="116" height="30" rx="4" class="maybe"></rect>
+        <rect x="176" y="63" width="116" height="30" rx="4" fill="#f7f5ef" stroke="#bdb6aa"></rect>
+        <text x="234" y="27">Half turn</text><text x="234" y="83">No turn</text>
+        <path class="pencil" d="M279 61C246 52 166 57 164 78S268 104 294 83C314 66 273 54 220 58"></path>
+      </svg></dd>
+    </div>
+    <div>
+      <dt>Show what’s left to check</dt>
+      <dd class="detail-art"><svg viewBox="0 0 306 100" role="img" aria-label="An approved sissone followed by a rise in movement under a dashed Possible element prompt.">
+        <rect x="5" y="15" width="108" height="33" rx="4" class="yes"></rect>
+        <path d="M19 31l4 4 8-9" stroke="#205f43" stroke-width="2.4" fill="none"></path>
+        <text x="70" y="36">Sissone</text>
+        <rect x="149" y="15" width="152" height="33" rx="4" fill="#f8eee0" stroke="#a95a27" stroke-width="1.4" stroke-dasharray="5 4"></rect>
+        <text x="225" y="36">Possible element?</text>
+        <path d="M4 88H302" stroke="#c7c1b6"></path>
+        <path d="M5 87l9-2 7 1 5-7 6 1 8-9 4 3 6-10 5 1 5-5 5 10 5-2 8 11 8-2 7 6 12 3 15-1 6 2 12-1 13 1 12-3 6 1 6-5 6 1 7-6 7 2 5-9 4 2 7-11 5 5 6-8 6 12 6-4 5 7 4-2 8 10 5-3 5 6 7-1 9 4 10-1 8 2 7-1" fill="none" stroke="#596b57" stroke-width="1.7" stroke-linejoin="round"></path>
+      </svg></dd>
+    </div>
+  </dl>
+  </Fragment>
+
+  <Fragment slot="flow">
+    <h2>From review flow to <em>first sketch.</em></h2>
+    <p>I mapped how a judge would check a single movement, then sketched the screen around the replay so they could make corrections while watching.</p>
+  <div class="drafts cut-example">
+    <figure class="process-art b-figure">
+    <div class="detail-image"><img src="/cutline/visuals/flow.png" alt="Original event review flow. The reviewer selects a recording and a suggestion, dismisses false alarms, corrects the label and timing, then approves. A separate path adds missing events."></div>
+    <figcaption>The flow starts with a suggestion. The branch on the left lets the judge add a movement the model missed.</figcaption>
+  </figure>
+    <div id="wireframe"><figure class="process-art b-figure">
+    <div class="detail-image"><img src="/cutline/visuals/sketch.jpg" alt="My hand-drawn workspace with a central recording, an overview and a detailed strip of labelled events, a list of recordings on the left and editing controls on the right."></div>
+    <figcaption>My first sketch put the controls beside the video and the timeline below it.</figcaption>
+  </figure></div>
+  </div>
+  </Fragment>
+
+  <Fragment slot="missed">
+    <h2>The recording comes <em>first.</em></h2>
+    <p>In Label Studio, I kept moving between the video, the list of labels and the timeline. I wanted an expert to be able to follow a recording from start to finish and deal with each decision as it came up.</p>
+  <CaseFigure wide featured src="/cutline/visuals/review.jpg" alt="Cutline with a beam replay in the centre, two versions of a split jump at right and a continuous timeline underneath." caption="" />
+    <h3>1. Follow the whole recording on one timeline.</h3>
+    <p>In Label Studio, two movements seconds apart could sit dozens of rows apart. I put them on one continuous timeline. Reviewers can follow the sequence, see what they’ve approved and jump straight to anything that still needs attention.</p>
+    <p>Fitting everything on one line came at a cost. A one-second jump takes up barely 1% of this routine. So I kept the whole recording visible above a close-up where the judge can adjust the landing frame by frame.</p>
+  <figure class="wide live-timeline cut-example">
+    <cutline-view data-part="full"></cutline-view>
+    <figcaption>Drag the outlined window or use the arrow keys to explore the routine. Use + and − to change the scale.</figcaption>
+  </figure>
+  <details class="design-note"><summary>Read the timeline marks</summary>
+    <dl class="colour-key" aria-label="Timeline marks, from left to right">
+    <div><dt><i class="uncertain" aria-hidden="true">?</i>Unsure</dt><dd>Replay the jump to compare two possible movement labels.</dd></div>
+    <div><dt><i class="signed" aria-hidden="true">✓</i>Approved</dt><dd>The reviewer has confirmed this movement.</dd></div>
+    <div><dt><i class="pending" aria-hidden="true"></i>To check</dt><dd>The suggested label and timing still need review.</dd></div>
+    <div><dt><i class="hint" aria-hidden="true"></i>Possible element?</dt><dd>Replay the gap to decide whether to add a movement.</dd></div>
+  </dl>
+  </details>
+    <h3>2. Approve or correct in one place.</h3>
+    <p>I kept the review controls in one place, to the right of the replay. What changes is how much help the panel offers when the model is unsure.</p>
+  <figure class="wide compare-review cut-example">
+  <div class="review-copy">
+    <div class="review-switch" role="group" aria-label="Compare review scenarios">
+      <button type="button" aria-controls="review-example" aria-pressed="true" data-scenario="single">One suggestion</button>
+      <button type="button" aria-controls="review-example" aria-pressed="false" data-scenario="panel">Two possibilities</button>
+    </div>
+    <div aria-live="polite" aria-atomic="true" class="review-stories">
+      <div data-story="single">
+        <h4>A clear suggestion still needs a check.</h4>
+        <p>The model is fairly sure this is a switch leap. I kept the panel focused on that one suggestion. The judge can check the replay, adjust the timing or deduction, and approve it.</p>
+        <p><strong>To check</strong> stays visible until the judge approves the movement, however confident the model is.</p>
+      </div>
+      <div data-story="panel" hidden>
+        <h4>When two labels are a close call.</h4>
+        <p>Sometimes the model is unsure which of two closely related labels fits best. I put them side by side and highlighted the detail the reviewer needs to check.</p>
+        <p>Here, both suggestions describe a split jump. The only difference is a half turn. If the judge sees no turn on replay, changing <strong>Turn</strong> from ½ to None updates the label and leaves the rest of the movement intact.</p>
+      </div>
+    </div>
+  </div>
+  <cutline-view id="review-example" data-part="panel"></cutline-view>
+  <figcaption>Cutline saves edits automatically. Approval is a separate decision for the reviewer.</figcaption>
+</figure>
+    <h3>3. Flag what the model might have missed.</h3>
+    <p>A gap in the labels looks the same whether nothing happened or the model missed something.</p>
+    <p>So I brought two clues together on the timeline. The model’s labels suggest <strong>what happened</strong>. Activity in the recording points to <strong>where something might have happened</strong>, even when the model offers no label.</p>
+    <p>When activity stays high in a gap, Cutline flags that stretch for a closer look. The reviewer decides whether to add a label.</p>
+  <figure class="wide live-timeline cut-example">
+    <cutline-view data-part="hint"></cutline-view>
+    <figcaption>In gymnastics, the line tracks body movement. At 32 seconds it rises beneath a gap in the labels, so Cutline asks “Possible element?”</figcaption>
+  </figure>
+  </Fragment>
+
+  <Fragment slot="evidence">
+    <h2>Designed to <em>adapt.</em></h2>
+    <p>What does a gymnastics judge have in common with a bird researcher or a neurologist? Each needs to find a moment in a recording and decide whether the model got it right. I kept the timeline and review panel in place and changed what each expert could see, hear and label.</p>
+    <h3>Birdsong — making sound visible.</h3>
+    <p>A bird researcher may have less than a second to pick out a call against the noise of the forest.</p>
+    <p>I replaced the gymnastics video with a spectrogram so researchers could see the shape and pitch of each call as they listened. Where I’d used body movement to flag gaps in a routine, I used bursts of sound energy to flag possible calls.</p>
+  <CaseFigure wide featured src="/cutline/visuals/bird-gaps.jpg" alt="Cutline shows two dashed Possible call? markers just before a suggested green-backed sparrow call, with the spectrogram above and species choices on the right." caption="Just before the green-backed sparrow suggestion, the two dashed boxes mark sounds the researcher might otherwise skip." />
+  <details><summary>Listen to the forest</summary>
+    <figure id="forest">
+      <div class="forest-stage"><video id="birds" src="/cutline/visuals/forest.mp4" poster="/cutline/visuals/forest-poster.jpg" preload="none" controls="" playsinline="" aria-label="Forest calls and their frequencies over ten seconds"></video><div aria-hidden="true"><i style="left:64%;width:6%"><b>Greenish elaenia</b></i><i style="left:121.6%;width:18.4%"><b>Spot-breasted wren</b></i></div></div>
+      <p>Select a bird to listen. The solid lines mark the suggested call.</p>
+      <div class="forest-calls"><button type="button" data-start="1.40" data-end="2.00" aria-label="Play from Greenish elaenia suggestion">
+          <img alt="" src="/cutline/visuals/elaenia.jpg"><span>Greenish elaenia<small>1.40–2.00 s</small></span></button><button type="button" data-start="7.16" data-end="9.00" aria-label="Play from Spot-breasted wren suggestion">
+          <img alt="" src="/cutline/visuals/wren.jpg"><span>Spot-breasted wren<small>7.16–9.00 s</small></span></button></div>
+      <figcaption>Quintana Roo, Mexico<br>Bird photos (cropped) by <a href="https://commons.wikimedia.org/wiki/File:Myiopagis_viridicata.jpg">Alastair Rae</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Spot-breasted_Wren_-_Chiapas_-_Mexico_S4E7492_(16980542558).jpg">Francesco Veronesi from Italy</a> (<a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>).</figcaption>
+    </figure>
+  </details>
+    <h3>Brain signals — finding where it started.</h3>
+    <p>For a neurologist reviewing a seizure, timing is only part of the question. Where in the brain did it begin?</p>
+    <p>I paired the electrical signals with three views of the brain above the same timeline. A neurologist can compare activity across regions and correct both the suggested location and the start time.</p>
+  <CaseFigure wide featured src="/cutline/visuals/try-brain.jpg" alt="Cutline shows three views of the brain above the electrode traces. The review panel has Left and Mesial temporal selected." caption="The vertical line marks where the detector says the seizure began. A reviewer can follow it across the traces to see which signals changed earlier." />
+  <details><summary>See where the detector got it wrong</summary>
+    <p>Three experts placed the start of this seizure on the right side at about 60 seconds. The detector I built suggested the left side, almost seven seconds later.</p>
+  <figure class="signals" id="signals" data-side="right">
+    <div class="brainrow">
+      <div class="brain-views"><video id="brain" playsinline="" muted="" preload="metadata" src="/cutline/visuals/brain.mp4" poster="/cutline/visuals/brain-poster.jpg" aria-label="Activity on a template brain synchronized with the traces"></video>
+        <div class="sides"><span>Left</span><span>From below</span><span>Right</span></div>
+      </div>
+      <div><small>Where and when did it begin?</small>
+        <button aria-pressed="true" data-seek="4">Experts <b>Right side · 60.0 s</b></button>
+        <button aria-pressed="false" data-seek="10.8">Detector <b>Left side · 66.8 s</b></button>
+      </div>
+    </div>
+    <canvas id="eeg" role="img" aria-label="Six bipolar traces from 56 to 71 seconds. Right onset marked 6.8 seconds before the left-sided prediction."></canvas>
+    <div class="transport"><button id="review-play">▶ Play</button><input id="seek" type="range" min="0" max="15" step="0.01" value="4" aria-label="Explore the recording from 56 to 71 seconds"><output id="clock">60.00 s</output></div>
+    <figcaption>Each wavy line is the signal from one small area of the brain. This example shows 6 of the 113 lines in the recording. The green line marks the experts’ answer and the orange line marks the detector’s. Positions on the brain are approximate. I added this comparison for the case study.</figcaption>
+    <div class="correction">
+      <div><strong>Try correcting the detector</strong><p id="onset" role="status">Detector’s answer: left side, 66.8 s</p></div>
+      <button id="apply-mark">Use the experts’ answer</button>
+    </div>
+    <figcaption>This is a simplified example. In Cutline, the reviewer drags the start time and chooses the side.</figcaption>
+  </figure>
+  <p>I compared four recordings from one patient. The detector chose a different side from the experts in three of them. That’s too few to say how accurate it is.</p>
+  </details>
+    <Prototype />
+  </Fragment>
+
+</CaseStudy>
+</Layout>
+<script>
+  import '../studies/cutline/timeline.js';
+  import '../studies/cutline/forest.js';
+  import '../studies/cutline/review.js';
+</script>

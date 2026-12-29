@@ -76,3 +76,10 @@ CLAUDE.md
 # Local visual comparisons
 /tests/visual/baseline/
 /test-results/
+
+# Local Cutline previews. Keep recording excerpts and captures out of Git.
+/public/cutline/visuals/*
+!/public/cutline/visuals/jumps.webp
+!/public/cutline/visuals/flow.png
+!/public/cutline/visuals/sketch.jpg
+/src/studies/cutline/views.json

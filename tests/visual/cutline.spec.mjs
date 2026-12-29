@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+
+test('Cutline keeps the two jumps, review examples and prototype links usable', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/cutline/');
+  const hero = page.locator('.cut-jumps');
+  const control = hero.getByRole('slider');
+  await expect(control).toHaveAttribute('aria-valuetext', '8.6 seconds');
+  await hero.getByRole('button', { name: 'Play animation' }).click();
+  await expect(control).not.toHaveValue('8600');
+  await hero.getByRole('button', { name: 'Pause animation' }).click();
+  await control.press('Home');
+  await expect(control).toHaveValue('0');
+  await hero.locator('canvas').click();
+  await expect(control).not.toHaveValue('0');
+  await page.locator('.judge-tabs button').last().click();
+  await expect(page.locator('#judge-does')).toContainText('Sissone');
+  await page.locator('.review-evidence summary').click();
+  await expect(page.locator('.audit-example:visible')).toHaveCount(3);
+  const timeline = page.locator('cutline-view[data-part="full"]');
+  await timeline.locator('#zoomFit').click();
+  await expect(timeline.locator('#overview')).toHaveAttribute('aria-valuemax', '0.00');
+  await timeline.locator('#zoomIn').click();
+  await expect(timeline.locator('#overview')).not.toHaveAttribute('aria-valuemax', '0.00');
+  await page.locator('[data-scenario="panel"]').click();
+  await expect(page.locator('[data-story="panel"]')).toBeVisible();
+  await page.getByText('Listen to the forest', { exact: true }).click();
+  await page.locator('#birds').evaluate((el) => (el.muted = true));
+  for (const bird of await page.locator('.forest-calls button').all()) {
+    await bird.click();
+    await expect(bird).toHaveClass(/sounding/);
+    await page.locator('#birds').evaluate((el) => el.pause());
+  }
+  await page.locator('summary').filter({ hasText: 'detector' }).click();
+  await page.locator('[data-seek="10.8"]').click();
+  await page.locator('#apply-mark').click();
+  await expect(page.locator('#apply-mark')).toHaveText('Undo');
+  await page.locator('.b-hero-cta').click();
+  await expect(page).toHaveURL(/#prototype$/);
+  for (const field of ['birds', 'brain', 'beam']) {
+    await page.locator('[data-studio="' + field + '"]').click();
+    await expect(page.locator('.try-access .launch')).toHaveAttribute(
+      'href',
+      'https://cutline-review.vercel.app/' + field + '/',
+    );
+    await expect
+      .poll(() => page.locator('.try-shot img').evaluate((el) => el.currentSrc))
+      .toContain('try-' + field);
+  }
+  await page.locator('.try-shot img').click();
+  await expect(page.locator('.pswp')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.try-shot img')).toBeFocused();
+  expect(errors).toEqual([]);
+});

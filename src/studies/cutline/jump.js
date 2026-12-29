@@ -1,0 +1,193 @@
+// The original paper study has 12 cutouts per jump. Each pair is the source
+// frame and its horizontal position at 2x. Keep the holds at both apexes.
+const poses = [
+  [0, 192],
+  [12, 174],
+  [17, 159],
+  [22, 196],
+  [25, 267],
+  [29, 351],
+  [37, 508],
+  [41, 582],
+  [45, 665],
+  [48, 741],
+  [51, 820],
+  [55, 778],
+  [60, 798],
+  [66, 783],
+  [71, 820],
+  [75, 905],
+  [79, 978],
+  [83, 1055],
+  [87, 1132],
+  [94, 1273],
+  [97, 1357],
+  [100, 1444],
+  [104, 1402],
+  [112, 1440],
+];
+const root = document.querySelector('.cut-jumps');
+const canvas = root.querySelector('canvas'),
+  c = canvas.getContext('2d');
+const btn = root.querySelector('button'),
+  slider = root.querySelector('input');
+const sheet = new Image();
+sheet.src = '/cutline/visuals/jumps.webp';
+const theme = getComputedStyle(root);
+const token = (name) => theme.getPropertyValue('--' + name).trim();
+const ink = token('ink'),
+  bg = token('bg'),
+  rust = token('accent-text'),
+  green = '#305743';
+const clamp = (t) => Math.max(0, Math.min(1, t));
+const ease = (t) => clamp(t) ** 2 * (3 - 2 * clamp(t));
+const phase = (t, a, b) => ease((t - a) / (b - a));
+const X = (t) => 40 + 200 * t;
+c.scale(2, 2);
+function figure(frame, opacity) {
+  if (opacity <= 0) return;
+  const i = poses.findIndex(([f]) => f === frame);
+  c.save();
+  c.globalAlpha = opacity;
+  c.drawImage(sheet, 520 * (i % 6), 600 * Math.floor(i / 6), 520, 600, poses[i][1] / 2, 0, 260, 300);
+  c.restore();
+}
+function drawing(t) {
+  for (let i = 1; i < poses.length; i++) {
+    const a = poses[i - 1][0],
+      b = poses[i][0];
+    const hold = a === 37 || a === 87 ? 20 : b === 37 || b === 87 ? -20 : 0;
+    if (t < (a + b) * 20 + hold) return a;
+  }
+  return poses.at(-1)[0];
+}
+function text(str, x, y, size, color = ink) {
+  c.font = '500 ' + size + 'px ' + token('font-body');
+  c.fillStyle = color;
+  c.textAlign = 'center';
+  c.fillText(str, x, y);
+}
+function box(x, y, w, h, color) {
+  c.fillStyle = color;
+  c.fillRect(x, y, w, h);
+}
+function segment(a, b, title, who, color, progress) {
+  if (progress <= 0) return;
+  const x = X(a),
+    w = X(b) - x;
+  c.save();
+  c.beginPath();
+  c.rect(x, 324, w * progress, 106);
+  c.clip();
+  box(x, 334, w, 52, color);
+  text(title, x + w / 2, 372, 35, 'white');
+  c.restore();
+  c.globalAlpha *= phase(progress, 0.75, 1);
+  text(who, x + w / 2, 424, canvas.clientWidth < 600 ? 32 : 25, color);
+  c.globalAlpha = 1;
+}
+function scene(t) {
+  const seek = phase(t, 5180, 6480),
+    drag = phase(t, 6810, 7810);
+  const elapsed = Math.min(5000, t) - 1500 * seek;
+  const play = X(elapsed / 1000);
+  const fade = phase(t, 0, 180) * (1 - phase(t, 9160, 9580));
+  c.clearRect(0, 0, 1080, 430);
+  figure(37, 0.19 * phase(elapsed, 1800, 2020) * fade);
+  figure(87, 0.19 * phase(elapsed, 3800, 4020) * fade);
+  figure(drawing(elapsed), fade);
+  box(40, 285, 1000, 2, ink);
+  for (let i = 0; i <= 50; i++) {
+    const x = X(i / 10);
+    box(x, 287, 1, i % 10 === 0 ? 13 : i % 5 === 0 ? 9 : 5, token('muted'));
+    if (i % 10 === 0) text(i / 10 + 's', x, 323, canvas.clientWidth < 600 ? 28 : 21, token('muted'));
+  }
+  box(40, 334, 1000, 52, token('bg-3'));
+  c.save();
+  c.globalAlpha = fade;
+  segment(0.78, 2.22, 'Split jump', 'AI suggestion', green, phase(t, 720, 1190));
+  c.globalAlpha = fade;
+  segment(2.78, 4.22, 'Sissone', 'Added by judge', rust, drag);
+  c.globalAlpha = fade * (1 - 0.85 * phase(t, 6480, 6840));
+  box(play - 1, 286, 2, 48, ink);
+  c.translate(play, 286);
+  c.fillStyle = ink;
+  c.fill(new Path2D('M-6 0 L6 0 L0 9Z'));
+  c.restore();
+  c.save();
+  c.globalAlpha = fade * phase(t, 4750, 5100) * (1 - phase(t, 8040, 8420));
+  c.translate(
+    1040 - 300 * seek - 144 * phase(t, 6480, 6790) + 288 * drag,
+    358 - 66 * phase(t, 4740, 5120) + 59 * phase(t, 6380, 6790) + 26 * phase(t, 7770, 8320),
+  );
+  const scale = canvas.clientWidth < 600 ? 1.55 : 1.1;
+  c.scale(scale, scale);
+  const cursor = new Path2D('M0 0 L3 26 L9 20 L15 32 L20 29 L14 18 L23 17Z');
+  c.strokeStyle = bg;
+  c.lineWidth = 3;
+  c.stroke(cursor);
+  c.fillStyle = ink;
+  c.fill(cursor);
+  c.restore();
+}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let time = reduced.matches ? 8600 : 0,
+  running = !reduced.matches,
+  visible = false,
+  last = 0,
+  request;
+function draw() {
+  scene(time);
+  slider.value = time;
+  slider.setAttribute('aria-valuetext', (time / 1000).toFixed(1) + ' seconds');
+}
+function tick(now) {
+  if (now - last >= 32) {
+    time = (time + Math.min(60, now - last)) % 9600;
+    last = now;
+    draw();
+  }
+  request = requestAnimationFrame(tick);
+}
+function update() {
+  cancelAnimationFrame(request);
+  btn.textContent = running ? 'Pause' : 'Play';
+  btn.setAttribute('aria-label', btn.textContent + ' animation');
+  draw();
+  if (visible && running) {
+    last = performance.now();
+    request = requestAnimationFrame(tick);
+  }
+}
+function seek(t) {
+  running = false;
+  time = t;
+  update();
+}
+function scrub(e) {
+  seek(9500 * clamp(e.offsetX / canvas.clientWidth));
+}
+sheet.decode().then(() => {
+  btn.onclick = () => {
+    running = !running;
+    update();
+  };
+  slider.oninput = () => seek(slider.valueAsNumber);
+  canvas.onpointerdown = (e) => {
+    canvas.setPointerCapture(e.pointerId);
+    scrub(e);
+  };
+  canvas.onpointermove = (e) => {
+    if (canvas.hasPointerCapture(e.pointerId)) scrub(e);
+  };
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) seek(8600);
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(root);
+  new ResizeObserver(draw).observe(canvas);
+  document.fonts.ready.then(draw);
+  update();
+});
